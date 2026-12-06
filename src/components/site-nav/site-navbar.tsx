@@ -56,8 +56,9 @@ export function SiteNavbar() {
 
   function hoverSection(id: string) {
     cancelHoverTimer();
-    if (section) changeSection(id);
-    else hoverTimer.current = window.setTimeout(() => changeSection(id), 200);
+    if (section !== id) {
+      hoverTimer.current = window.setTimeout(() => changeSection(id), 90);
+    }
   }
 
   useEffect(() => {
@@ -85,6 +86,9 @@ export function SiteNavbar() {
         activationMode="manual"
         value={section}
         onValueChange={changeSection}
+        onKeyDownCapture={(event) => {
+          if (event.key === "Escape") cancelHoverTimer();
+        }}
         onPointerEnter={cancelHoverTimer}
         onPointerLeave={(event) => {
           if (event.pointerType !== "mouse") return;

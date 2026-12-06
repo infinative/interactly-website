@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import * as Menu from "@radix-ui/react-navigation-menu";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap } from "gsap";
-import { CustomEase } from "gsap/CustomEase";
 import {
   menuEntries,
   payerCards,
@@ -19,10 +18,6 @@ import {
   type MenuId,
   type NavEntry,
 } from "./content";
-
-gsap.registerPlugin(CustomEase);
-const panelEase = CustomEase.create("nav-panel", ".33,1,.68,1");
-const imageEase = CustomEase.create("nav-image", ".4,0,.2,1");
 
 type PanelProps = { menu: MenuId; onNavigate: () => void };
 
@@ -99,11 +94,10 @@ function ProviderPanel({ onNavigate }: Pick<PanelProps, "onNavigate">) {
     active.current = index;
     gsap.to(Array.from(stage.current.children), {
       opacity: (i: number) => Number(i === index),
-      y: (i: number) => (i === index ? 0 : 80),
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 0
-        : 0.6,
-      ease: imageEase,
+        : 0.2,
+      ease: "power2.out",
       overwrite: "auto",
     });
   }
@@ -240,13 +234,12 @@ export function DesktopPanel({ menu, onNavigate }: PanelProps) {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         content.current,
-        { opacity: 0, y: -24 },
+        { opacity: 0 },
         {
           opacity: 1,
-          y: 0,
-          duration: 0.35,
-          ease: panelEase,
-          clearProps: "transform,opacity",
+          duration: 0.18,
+          ease: "power2.out",
+          clearProps: "opacity",
         },
       );
     });
