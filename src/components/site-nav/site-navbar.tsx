@@ -1,0 +1,182 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import * as Accordion from "@radix-ui/react-accordion";
+import * as Dialog from "@radix-ui/react-dialog";
+import * as Menu from "@radix-ui/react-navigation-menu";
+import {
+  ChevronDown,
+  ChevronRight,
+  Layers2,
+  Menu as MenuIcon,
+  X,
+} from "lucide-react";
+import { demoLink, menus } from "./content";
+import { DesktopPanel, MobilePanel } from "./panels";
+import "./site-navbar.css";
+
+function Brand({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link
+      href="/"
+      aria-label="Interactly home"
+      className="nav-brand"
+      onClick={onClick}
+    >
+      <Layers2 size={26} strokeWidth={1.8} aria-hidden="true" />
+      <span>Interactly</span>
+    </Link>
+  );
+}
+
+function DemoLink({ onNavigate }: { onNavigate: () => void }) {
+  return (
+    <Link href={demoLink.href} className="nav-demo" onNavigate={onNavigate}>
+      {demoLink.title} <ChevronRight size={16} aria-hidden="true" />
+    </Link>
+  );
+}
+
+export function SiteNavbar() {
+  const [section, setSection] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const clickedTrigger = useRef("");
+  const hoverTimer = useRef<number | undefined>(undefined);
+
+  function cancelHoverTimer() {
+    window.clearTimeout(hoverTimer.current);
+  }
+
+  function changeSection(next: string) {
+    cancelHoverTimer();
+    if (clickedTrigger.current !== next) clickedTrigger.current = "";
+    setSection(next);
+  }
+
+  function hoverSection(id: string) {
+    cancelHoverTimer();
+    if (section) changeSection(id);
+    else hoverTimer.current = window.setTimeout(() => changeSection(id), 200);
+  }
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    function resetNavigation() {
+      cancelHoverTimer();
+      clickedTrigger.current = "";
+      setSection("");
+      setMobileOpen(false);
+    }
+    desktop.addEventListener("change", resetNavigation);
+    window.addEventListener("popstate", resetNavigation);
+    return () => {
+      cancelHoverTimer();
+      desktop.removeEventListener("change", resetNavigation);
+      window.removeEventListener("popstate", resetNavigation);
+    };
+  }, []);
+
+  return (
+    <header className="site-navbar">
+      <Menu.Root
+        className="nav-desktop"
+        aria-label="Main navigation"
+        activationMode="manual"
+        value={section}
+        onValueChange={changeSection}
+        onPointerEnter={cancelHoverTimer}
+        onPointerLeave={(event) => {
+          if (event.pointerType !== "mouse") return;
+          cancelHoverTimer();
+          hoverTimer.current = window.setTimeout(() => changeSection(""), 150);
+        }}
+      >
+        <div className="nav-inner nav-bar">
+          <Brand onClick={() => changeSection("")} />
+          <Menu.List className="nav-links">
+            {menus.map(({ id, title }) => (
+              <Menu.Item key={id} value={id}>
+                <Menu.Trigger
+                  className="nav-control"
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") hoverSection(id);
+                  }}
+                  onPointerLeave={cancelHoverTimer}
+                  onClick={(event) => {
+                    cancelHoverTimer();
+                    if (event.detail === 0) return;
+                    // A first pointer click confirms a menu already opened by hover.
+                    if (section === id && clickedTrigger.current !== id) {
+                      event.preventDefault();
+                    }
+                    clickedTrigger.current = id;
+                  }}
+                >
+                  {title} <ChevronDown size={12} aria-hidden="true" />
+                </Menu.Trigger>
+                <Menu.Content className="nav-menu-content">
+                  <DesktopPanel menu={id} onNavigate={() => changeSection("")} />
+                </Menu.Content>
+              </Menu.Item>
+            ))}
+          </Menu.List>
+          <DemoLink onNavigate={() => changeSection("")} />
+        </div>
+        <div className="nav-viewport-wrap">
+          <Menu.Viewport className="nav-viewport" />
+        </div>
+      </Menu.Root>
+
+      <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
+        <div className="nav-inner nav-mobile-bar">
+          <Brand />
+          <Dialog.Trigger className="nav-toggle" aria-label="Open navigation">
+            <MenuIcon size={20} aria-hidden="true" />
+          </Dialog.Trigger>
+        </div>
+        <Dialog.Portal>
+          <Dialog.Overlay className="nav-sheet-overlay" />
+          <Dialog.Content className="nav-sheet" aria-describedby={undefined}>
+            <Dialog.Title className="sr-only">Mobile Navigation</Dialog.Title>
+            <div className="nav-inner nav-mobile-bar">
+              <Brand onClick={() => setMobileOpen(false)} />
+              <Dialog.Close
+                className="nav-toggle"
+                aria-label="Close navigation"
+              >
+                <X size={20} aria-hidden="true" />
+              </Dialog.Close>
+            </div>
+            <nav className="nav-sheet-links" aria-label="Mobile navigation">
+              <Accordion.Root type="multiple">
+                {menus.map(({ id, title }) => (
+                  <Accordion.Item
+                    key={id}
+                    value={id}
+                    className="nav-accordion-item"
+                  >
+                    <Accordion.Header>
+                      <Accordion.Trigger className="nav-accordion-trigger">
+                        {title} <ChevronDown size={16} aria-hidden="true" />
+                      </Accordion.Trigger>
+                    </Accordion.Header>
+                    <Accordion.Content className="nav-accordion-content">
+                      <div className="nav-mobile-entries">
+                        <MobilePanel
+                          menu={id}
+                          onNavigate={() => setMobileOpen(false)}
+                        />
+                      </div>
+                    </Accordion.Content>
+                  </Accordion.Item>
+                ))}
+              </Accordion.Root>
+              <DemoLink onNavigate={() => setMobileOpen(false)} />
+            </nav>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </header>
+  );
+}
