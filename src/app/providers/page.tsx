@@ -25,7 +25,8 @@ export default function Page() {
             <>
               <p>A patient may need to book, confirm, or move a visit. Give the scheduling team a clear record of the request and its outcome.</p>
               <p className="mt-3">
-                Capital Nephrology reported an appointment no-show rate of about 15% in January 2026 and 6.6% in June.{" "}
+                Capital Nephrology reported an appointment no-show rate of about
+                15% in January 2026 and 6.6% for June 8–19, 2026.{" "}
                 <a className="text-foreground underline underline-offset-4" href="https://www.interactly.ai/case-studies/capital-nephrology-no-show-reduction">
                   Read the Capital Nephrology story
                 </a>

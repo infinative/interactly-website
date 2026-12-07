@@ -87,6 +87,7 @@
 
 .site-frame {
   inline-size: 90%;
+  max-inline-size: 105rem;
   margin-inline: auto;
 }
 

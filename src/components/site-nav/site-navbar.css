@@ -2,8 +2,9 @@
   container: site-header / inline-size;
   position: relative;
   z-index: 40;
-  background: var(--background);
-  color: var(--foreground);
+  background: #fbfbf5;
+  color: #172e24;
+  box-shadow: inset 0 -1px #dce3d6;
 }
 .nav-desktop {
   display: none;
@@ -12,8 +13,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 1.4rem;
+  font-weight: 650;
   letter-spacing: -0.045em;
 }
 .nav-links {
@@ -36,11 +37,11 @@
     color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .nav-control {
-  height: 2.25rem;
+  min-height: 2.75rem;
   padding: 0 1rem;
   font-size: 0.875rem;
   font-weight: 400;
-  color: color-mix(in oklab, var(--foreground) 60%, transparent);
+  color: #3e5347;
 }
 a.nav-control {
   padding-inline: 1.125rem;
@@ -63,8 +64,11 @@ a.nav-control {
   transform: rotate(180deg);
 }
 .nav-demo {
-  height: 2.25rem;
-  padding-inline: 0.875rem;
+  min-height: 2.75rem;
+  background: #194c3b;
+  color: white;
+  border-radius: 3rem;
+  padding-inline: 1.1rem;
   gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
@@ -488,3 +492,6 @@ a.nav-control {
 .nav-provider-list:has(a:focus-visible) a:not(:focus-visible) {
   opacity: 0.5;
 }
+
+.nav-demo:hover, .nav-demo:focus-visible { background: #123c2c; color: white; }
+.nav-brand svg { color: #28523c; }

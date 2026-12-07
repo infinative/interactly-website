@@ -4,7 +4,7 @@ import { demoLink, menuEntries, menus } from "@/components/site-nav/content";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t bg-background">
+    <footer className="mt-auto border-t border-[#dce3d6] bg-[#f5f6ed] text-[#172e24]">
       <nav
         aria-label="Footer navigation"
         className="site-frame grid gap-x-[4%] gap-y-8 py-(--section-space) sm:grid-cols-2 lg:grid-cols-4"
@@ -12,7 +12,7 @@ export function SiteFooter() {
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight"
+            className="inline-flex items-center gap-2 text-2xl font-semibold tracking-tight"
             aria-label="Interactly home"
           >
             <Layers2 size={24} aria-hidden="true" /> Interactly
@@ -34,7 +34,7 @@ export function SiteFooter() {
                 <li key={entry.href}>
                   <Link
                     href={entry.href}
-                    className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                    className="text-sm text-[#485e50] underline-offset-4 hover:text-foreground hover:underline"
                   >
                     {entry.title}
                   </Link>

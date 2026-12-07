@@ -1,104 +1,89 @@
-.hero {
-  border-block-start: 1px solid var(--border);
-}
-
-.layout {
+.hero { background: var(--paper); }
+.intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
-  align-items: center;
-  gap: clamp(2rem, 7vw, 10rem);
-  padding-block: clamp(3rem, 10svh, 9rem);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .86fr);
+  align-items: end;
+  gap: 6%;
+  padding: clamp(2.7rem, 5.8vw, 6.2rem) 0 clamp(2rem, 3.9vw, 4.3rem);
 }
-
 .intro h1 {
-  max-inline-size: 16ch;
-  font-size: clamp(2.65rem, 1.6rem + 3.7vw, 6.75rem);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.06em;
+  max-width: 16ch;
+  font-size: clamp(3.3rem, 6.15vw, 7.5rem);
+  font-weight: 450;
+  letter-spacing: -.071em;
+  line-height: .99;
   text-wrap: balance;
 }
-
-.intro h1 span {
-  display: inline-block;
-  max-inline-size: 100%;
+.intro h1 em {
+  color: #345e45;
+  font-family: var(--editorial-serif);
+  font-size: 1.13em;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  white-space: nowrap;
 }
+.summary { max-width: 45ch; padding-bottom: .25rem; }
+.summary p { color: #374c40; font-size: clamp(1rem, 1.22vw, 1.33rem); line-height: 1.54; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.4rem; margin-top: clamp(1rem, 1.9vw, 2rem); }
+.actions a { min-height: 2.8rem; height: auto; font-size: .93rem; }
+.actions .primary { gap: .8rem; border-radius: 3rem; padding: .73rem 1.25rem; background: var(--forest); color: white; }
+.actions .primary:hover { background: #14392c; }
+.secondary { display: inline-flex; align-items: center; font-weight: 550; text-decoration: underline; text-underline-offset: .28em; text-decoration-color: #89998c; }
+.secondary:hover { text-decoration-color: currentColor; }
 
-.intro p {
-  max-inline-size: 52ch;
-  margin-block-start: clamp(1rem, 2vw, 2rem);
-  color: var(--muted-foreground);
-  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.35rem);
-  line-height: 1.55;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  margin-block-start: clamp(1.25rem, 3vw, 2.75rem);
-}
-
-.actions a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  height: auto;
-  white-space: normal;
-}
-
-.secondary {
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-}
-
-.workflow {
-  min-inline-size: 0;
-  padding: clamp(1rem, 2vw, 2rem);
-  border: 1px solid var(--border);
-}
-
-.workflow figcaption {
-  font-weight: 550;
-  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.4rem);
-}
-
-.workflow ol {
-  --connector: clamp(1rem, 2.8vh, 2rem);
-  display: grid;
-  gap: var(--connector);
-  max-inline-size: 22rem;
-  margin: 1.25rem auto 0;
-}
-
-.workflow li {
+.scene { display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; }
+.picture, .record { grid-area: 1 / 1; }
+.picture { position: relative; overflow: hidden; border-radius: 1rem; background: #c5af89; min-height: clamp(21rem, 27vw, 35rem); }
+.picture img { object-fit: cover; object-position: 50% 49%; }
+.record {
   position: relative;
-  border: 1px solid var(--ring);
-  padding: 0.65em 1em;
-  text-align: center;
-  line-height: 1.4;
+  align-self: center;
+  justify-self: start;
+  width: min(21rem, 75%);
+  margin: 1.7rem 0 1.7rem clamp(1.5rem, 4vw, 5rem);
+  padding: 1.05rem 1.25rem;
+  background: #fcfcf2;
+  border: 1px solid #e9edde;
+  border-radius: .8rem;
+  box-shadow: 0 .65rem 2.4rem #172e2426;
+}
+.record figcaption { display: flex; align-items: center; gap: .55rem; font-size: .99rem; font-weight: 620; padding-bottom: .85rem; border-bottom: 1px solid #d9dfcf; }
+.record small { margin-left: auto; font-size: .78rem; font-weight: 500; padding: .15em .6em; border: 1px solid #ccd6c6; border-radius: 2rem; color: #445b47; }
+.record ol { display: grid; gap: .8rem; margin-top: 1rem; }
+.record li { display: flex; align-items: center; gap: .85rem; position: relative; }
+.record li > svg { flex: none; width: 1.6rem; height: 1.6rem; padding: .32rem; background: #e3ecda; color: #3e6248; border-radius: 50%; }
+.record li + li::before { content:""; position: absolute; left: .77rem; bottom: calc(50% + .82rem); height: calc(100% - .84rem); border-left: 1px solid #bdccb6; }
+.record li:nth-child(2) > svg { background: #f7e5c0; color: #78551c; }
+.record li:last-child > svg { color: #e9f3d2; background: var(--forest); }
+.record li span, .record li strong { display: block; }
+.record li span { color: #516753; font-size: .82rem; line-height: 1.4; }
+.record li strong { font-size: .9rem; font-weight: 550; }
+@container home (max-width: 57em) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .intro h1 { max-width: 17ch; font-size: clamp(3.2rem, 8vw, 5.8rem); }
+  .summary { max-width: 55ch; }
+}
+@container home (max-width: 40em) {
+  .intro { padding-block: 2.3rem 1.7rem; }
+  .picture, .record { grid-area: auto; }
+  .picture { min-height: 0; aspect-ratio: 1.95; }
+  .picture img { object-position: 83% 50%; }
+  .record { width: auto; justify-self: stretch; margin: .55rem 0 0; padding: .9rem 1rem; box-shadow: 0 .25rem .65rem #172e240a; }
+  .record ol { gap: .65rem; margin-top: .75rem; }
+  .record li { gap: .65rem; }
+  .record li div { display: grid; grid-template-columns: minmax(5.7rem, auto) 1fr; gap: .4rem; align-items: baseline; }
+  .record li + li::before { height: .68rem; }
+}
+@container home (max-width: 22em) {
+  .intro h1 { font-size: 2.75rem; }
+  .actions { gap: .25rem .85rem; }
 }
 
-.workflow li + li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-end: 100%;
-  block-size: var(--connector);
-  border-inline-start: 1px solid var(--ring);
-}
-
-.hero a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
-@container home (max-width: 50em) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: var(--section-space);
-  }
+@container home (max-width: 19em) {
+  .intro h1 { font-size: 2.1rem; }
+  .intro h1 em { white-space: normal; }
+  .record { min-width: 0; padding: .75rem; }
+  .record figcaption { flex-wrap: wrap; }
+  .record small { margin-left: 0; }
+  .record li div { display: block; }
 }

@@ -5,9 +5,22 @@ import { SiteNavbar } from "@/components/site-nav/site-navbar";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
+const headline = "Build the systems your care team runs on.";
+const description =
+  "Coordinate referrals, prepare for visits, and follow up with patients. Your team decides what an AI agent can handle and when staff take over.";
+
 export const metadata: Metadata = {
-  title: "Interactly",
-  description: "Interactly website",
+  metadataBase: new URL("https://infinative.github.io/interactly-website/"),
+  title: "Interactly | AI workflows for care teams",
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "Interactly",
+    title: headline,
+    description,
+    images: [{ url: "/interactly-social.jpg", alt: `Interactly. ${headline}` }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

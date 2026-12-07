@@ -33,7 +33,7 @@ export const customerStories = [
   },
   {
     name: "Aditya Bansod",
-    role: "Co-founder, Luma Health",
+    role: "Co-founder & CTO, Luma Health",
     quote: "It adapts to our workflows, scales with our needs, and helps us deliver for providers and patients faster than ever.",
     source: "https://www.interactly.ai/case-studies/luma-health-voice-ai",
     link: "Read the Luma Health story",
