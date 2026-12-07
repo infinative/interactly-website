@@ -230,16 +230,24 @@ const desktopPanels = {
 export function DesktopPanel({ menu, onNavigate }: PanelProps) {
   const content = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    const panel = content.current!;
+    // Reveal whole columns and cards so a link and its description arrive together.
+    const groups = panel.querySelectorAll(
+      ".nav-provider-overview, .nav-platform-list, .nav-image-stage, .nav-feature, .nav-secondary-links",
+    );
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
-        content.current,
-        { opacity: 0 },
+        groups,
+        { opacity: 0, y: 5 },
         {
           opacity: 1,
-          duration: 0.18,
+          y: 0,
+          delay: 0.03,
+          stagger: 0.028,
+          duration: 0.26,
           ease: "power2.out",
-          clearProps: "opacity",
+          clearProps: "opacity,transform",
         },
       );
     });

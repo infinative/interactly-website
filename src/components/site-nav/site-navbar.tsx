@@ -40,6 +40,7 @@ function DemoLink({ onNavigate }: { onNavigate: () => void }) {
 
 export function SiteNavbar() {
   const [section, setSection] = useState("");
+  const [mountedSections, setMountedSections] = useState<string[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const clickedTrigger = useRef("");
   const hoverTimer = useRef<number | undefined>(undefined);
@@ -51,6 +52,13 @@ export function SiteNavbar() {
   function changeSection(next: string) {
     cancelHoverTimer();
     if (clickedTrigger.current !== next) clickedTrigger.current = "";
+    if (next) {
+      setMountedSections((current) =>
+        current.includes(next) ? current : [...current, next],
+      );
+    } else {
+      setMountedSections([]);
+    }
     setSection(next);
   }
 
@@ -67,6 +75,7 @@ export function SiteNavbar() {
       cancelHoverTimer();
       clickedTrigger.current = "";
       setSection("");
+      setMountedSections([]);
       setMobileOpen(false);
     }
     desktop.addEventListener("change", resetNavigation);
@@ -119,7 +128,31 @@ export function SiteNavbar() {
                 >
                   {title} <ChevronDown size={12} aria-hidden="true" />
                 </Menu.Trigger>
-                <Menu.Content className="nav-menu-content">
+                <Menu.Content
+                  className="nav-menu-content"
+                  inert={section !== id}
+                  forceMount={mountedSections.includes(id) || undefined}
+                  onEscapeKeyDown={(event) => {
+                    // During a reversal Radix may deliver Escape to the fading layer.
+                    if (event.target instanceof Element) {
+                      const triggerId = event.target
+                        .closest(".nav-menu-content")
+                        ?.getAttribute("aria-labelledby");
+                      if (triggerId) document.getElementById(triggerId)?.focus();
+                    }
+                  }}
+                  onAnimationEnd={(event) => {
+                    if (
+                      event.target === event.currentTarget &&
+                      event.animationName === "nav-panel-exit" &&
+                      section !== id
+                    ) {
+                      setMountedSections((current) =>
+                        current.filter((value) => value !== id),
+                      );
+                    }
+                  }}
+                >
                   <DesktopPanel menu={id} onNavigate={() => changeSection("")} />
                 </Menu.Content>
               </Menu.Item>
