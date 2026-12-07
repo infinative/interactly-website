@@ -1,9 +1,9 @@
-.section { background: var(--paper); padding: clamp(1.8rem, 3vw, 3.25rem) 0; }
+.section { border-block: 1px solid var(--border); background: var(--background); padding: clamp(1.8rem, 3vw, 3.25rem) 0; }
 .section > div { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); gap: 4%; align-items: center; }
-.section h2 { color: #4d6253; max-width: 11ch; font-size: 1rem; line-height: 1.35; font-weight: 500; }
+.section h2 { color: var(--muted-foreground); max-width: 11ch; font-size: 1rem; line-height: 1.35; font-weight: 500; }
 .logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 1.1rem 3.5%; }
 .logos li { display: grid; place-items: center; }
-.logos img { inline-size: min(100%, 8rem); block-size: 2.1rem; object-fit: contain; filter: grayscale(1); }
+.logos img { inline-size: min(92%, 8rem); block-size: 2.1rem; object-fit: contain; filter: grayscale(1); }
 @container home (max-width: 45em) {
   .section > div { display: block; }
   .section h2 { max-width: none; margin-bottom: 1.2rem; }

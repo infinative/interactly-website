@@ -4,7 +4,7 @@ import { demoLink, menuEntries, menus } from "@/components/site-nav/content";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-[#dce3d6] bg-[#f5f6ed] text-[#172e24]">
+    <footer className="mt-auto border-t border-border bg-background text-foreground">
       <nav
         aria-label="Footer navigation"
         className="site-frame grid gap-x-[4%] gap-y-8 py-(--section-space) sm:grid-cols-2 lg:grid-cols-4"
@@ -34,7 +34,7 @@ export function SiteFooter() {
                 <li key={entry.href}>
                   <Link
                     href={entry.href}
-                    className="text-sm text-[#485e50] underline-offset-4 hover:text-foreground hover:underline"
+                    className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                   >
                     {entry.title}
                   </Link>

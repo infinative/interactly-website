@@ -2,9 +2,9 @@
   container: site-header / inline-size;
   position: relative;
   z-index: 40;
-  background: #fbfbf5;
-  color: #172e24;
-  box-shadow: inset 0 -1px #dce3d6;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: inset 0 -1px var(--border);
 }
 .nav-desktop {
   display: none;
@@ -41,7 +41,7 @@
   padding: 0 1rem;
   font-size: 0.875rem;
   font-weight: 400;
-  color: #3e5347;
+  color: var(--foreground);
 }
 a.nav-control {
   padding-inline: 1.125rem;
@@ -49,7 +49,6 @@ a.nav-control {
 .nav-control[aria-current="page"],
 .nav-control:hover,
 .nav-control[data-state="open"],
-.nav-demo:hover,
 .nav-toggle:hover {
   background: var(--accent);
 }
@@ -62,16 +61,6 @@ a.nav-control {
 .nav-control[data-state="open"] svg,
 .nav-accordion-trigger[data-state="open"] svg {
   transform: rotate(180deg);
-}
-.nav-demo {
-  min-height: 2.75rem;
-  background: #194c3b;
-  color: white;
-  border-radius: 3rem;
-  padding-inline: 1.1rem;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 .nav-viewport-wrap {
   position: absolute;
@@ -492,6 +481,3 @@ a.nav-control {
 .nav-provider-list:has(a:focus-visible) a:not(:focus-visible) {
   opacity: 0.5;
 }
-
-.nav-demo:hover, .nav-demo:focus-visible { background: #123c2c; color: white; }
-.nav-brand svg { color: #28523c; }

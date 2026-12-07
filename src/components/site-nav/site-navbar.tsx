@@ -12,6 +12,8 @@ import {
   Menu as MenuIcon,
   X,
 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { demoLink, menus } from "./content";
 import { DesktopPanel, MobilePanel } from "./panels";
 import "./site-navbar.css";
@@ -32,7 +34,7 @@ function Brand({ onClick }: { onClick?: () => void }) {
 
 function DemoLink({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <Link href={demoLink.href} className="nav-demo" onNavigate={onNavigate}>
+    <Link href={demoLink.href} className={cn(buttonVariants({ size: "marketing", className: "nav-demo" }))} onNavigate={onNavigate}>
       {demoLink.title} <ChevronRight size={16} aria-hidden="true" />
     </Link>
   );

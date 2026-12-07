@@ -1,10 +1,8 @@
-.section { background: #d9eaab; color: #183b2b; }
-.layout { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(3.3rem, 6.9vw, 8rem); }
-.title { font: 400 clamp(3.4rem, 6.4vw, 7.1rem)/.97 var(--editorial-serif); max-width: min(100%, 17ch); text-wrap: balance; letter-spacing: -.045em; }
-.layout .action { flex: none; height: auto; min-height: 3rem; padding: .75rem 1.45rem; border-radius: 3rem; background: var(--forest); color: #fff; font-size: 1rem; }
-.layout .action:hover { background: #123c2c; }
-@container home (max-width: 42em) {
-  .layout { flex-direction: column; align-items: start; gap: 1.35rem; }
+.section { color: var(--primary-foreground); background: var(--primary); }
+.layout {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1.5rem; padding-block: clamp(3.5rem, 6vw, 6rem);
 }
-
-@container home (max-width: 19em) { .title { font-size: 2.4rem; } }
+.title { max-width: 18ch; font-size: var(--home-section-title); font-weight: var(--home-heading-weight); line-height: 1.06; letter-spacing: -.047em; text-wrap: balance; }
+.layout a { color: var(--foreground); }
+@container home (max-width: 36em) { .layout { flex-direction: column; align-items: start; } }

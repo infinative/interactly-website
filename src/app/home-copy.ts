@@ -5,6 +5,5 @@ export const homeCopy = {
     secondary: "Explore the platform",
   },
   customers: { title: "Customers and partners" },
-  testimonials: { title: "In their words" },
   demo: { title: "Bring a workflow to the demo.", link: "Book a demo" },
 } as const;

@@ -1,48 +1,14 @@
 .home {
-  --paper: #fbfbf5;
-  --ink: #172e24;
-  --forest: #194c3b;
-  --editorial-serif: var(--font-instrument), Georgia, serif;
+  --home-section-title: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --home-heading-weight: 600;
+  --home-copy: clamp(1rem, .96rem + .24vw, 1.125rem);
   container: home / inline-size;
   flex: 1;
+  background: var(--background);
+  color: var(--foreground);
   overflow-wrap: anywhere;
-  color: var(--ink);
-  background: var(--paper);
 }
-.home :where(a):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.providers { padding-block: clamp(3.5rem, 7vw, 8rem); background: #fff; border-top: 1px solid #dce3d6; }
-.providerLayout { display: grid; grid-template-columns: 1fr .85fr; gap: 10%; align-items: center; }
-.kicker { color: #45624f; font-size: .8rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
-.providers h2, .payers h2 { font: 400 clamp(3.1rem, 6.5vw, 6.8rem)/.97 var(--editorial-serif); letter-spacing: -.048em; max-inline-size: 13ch; margin-top: 1.15rem; text-wrap: balance; }
-.body { color: #466050; font-size: clamp(1.05rem, 1.25vw, 1.3rem); line-height: 1.52; max-width: 41ch; margin-top: 1.35rem; }
-.link { display: inline-flex; gap: .6rem; align-items: center; color: var(--forest); min-height: 2.75rem; margin-top: 1.3rem; font-size: .98rem; font-weight: 600; text-decoration: underline; text-underline-offset: .32em; text-decoration-color: #9cae9e; }
-.link:hover { text-decoration-color: currentColor; }
-.link svg { flex: none; width: 1.02em; height: 1.02em; }
-.outcome { padding: clamp(1.35rem, 3.4vw, 4rem); border-radius: 1rem; background: #ecf2e5; }
-.outcome figcaption { color: #486453; font-size: .87rem; font-weight: 550; }
-.measure { margin-top: .3rem; font-size: clamp(1.15rem, 1.6vw, 1.6rem); font-weight: 550; letter-spacing: -.035em; }
-.numbers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; margin-top: clamp(1.5rem, 2.8vw, 3rem); }
-.numbers > div { display: flex; flex-direction: column-reverse; align-items: flex-start; }
-.numbers dd { font: 400 clamp(3.05rem, 5.5vw, 5.8rem)/1 var(--editorial-serif); letter-spacing: -.045em; }
-.numbers dd span { font-size: .6em; }
-.numbers dt { width: 100%; margin-top: .4rem; padding-top: .45rem; border-top: 2px solid #85a78a; font-size: .78rem; color: #4a6351; }
-.numbers > div + div dt { border-color: #376945; }
-.detail { font-size: .94rem; color: #45604f; line-height: 1.45; margin-top: 1.2rem; max-width: 39ch; }
-.outcome .link { margin-top: .65rem; font-size: .85rem; }
-.payers { padding-block: clamp(3rem, 6vw, 6rem); }
-.payerLayout { display: grid; grid-template-columns: .6fr 1.9fr auto; gap: 4%; align-items: center; }
-.payers h2 { margin: 0; font-size: clamp(2.45rem, 4.1vw, 4.5rem); max-width: 23ch; }
-.payers .body { max-width: 54ch; margin-top: .7rem; font-size: 1.02rem; }
-.payers .link { margin: 0; }
-@container home (max-width: 52em) {
-  .providerLayout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .providers h2 { max-width: 17ch; }
-  .outcome { max-width: 37rem; }
-  .payerLayout { grid-template-columns: minmax(0,1fr); gap: 1rem; justify-items: start; }
-}
-
-@container home (max-width: 19em) {
-  .providers h2, .payers h2 { font-size: 2.25rem; }
-  .numbers { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
-  .link { max-width: 100%; }
+.home :where(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
