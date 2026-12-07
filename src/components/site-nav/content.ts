@@ -45,21 +45,23 @@ const providerOverview: IllustratedEntry = {
   steps: ["Referral intake", "Visit preparation", "Patient follow-up"],
 };
 
+export const referralIntake: IllustratedEntry = {
+  title: "Referral intake",
+  href: "/providers#referral-intake",
+  detail: "Get a referral ready for the receiving team.",
+  icon: ClipboardList,
+  steps: [
+    "Receive the referral",
+    "Check for missing details",
+    "Route to intake",
+  ],
+};
+
 export const providerGroups = [
   {
     label: "Before the visit",
     entries: [
-      {
-        title: "Referral intake",
-        href: "/providers#referral-intake",
-        detail: "Get a referral ready for the receiving team.",
-        icon: ClipboardList,
-        steps: [
-          "Receive the referral",
-          "Check for missing details",
-          "Route to intake",
-        ],
-      },
+      referralIntake,
       {
         title: "Appointment scheduling",
         href: "/providers#appointments",

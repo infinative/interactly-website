@@ -4,10 +4,10 @@ import { demoLink, menuEntries, menus } from "@/components/site-nav/content";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t bg-[#f6f8f7]">
+    <footer className="mt-auto border-t bg-background">
       <nav
         aria-label="Footer navigation"
-        className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-6 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:py-16"
+        className="site-frame grid gap-x-[4%] gap-y-8 py-(--section-space) sm:grid-cols-2 lg:grid-cols-4"
       >
         <div>
           <Link

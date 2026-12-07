@@ -18,8 +18,8 @@ type Props = {
 
 export function SitemapPage({ title, children, action, sections = [] }: Props) {
   return (
-    <main className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-8 md:py-20">
-      <h1 className="max-w-3xl text-balance text-4xl font-medium tracking-tight md:text-6xl">
+    <main className="site-frame flex-1 py-(--section-space)">
+      <h1 className="max-w-[24ch] text-balance text-[clamp(2.25rem,1.55rem+3vw,5rem)] leading-[1.06] font-medium tracking-tight">
         {title}
       </h1>
       <div className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -34,18 +34,18 @@ export function SitemapPage({ title, children, action, sections = [] }: Props) {
         </Link>
       )}
       {sections.length > 0 && (
-        <div className="mt-14 max-w-4xl divide-y border-y">
+        <div className="mt-(--section-space) divide-y border-y">
           {sections.map((section) => (
             <section
               key={section.id}
               id={section.id}
               tabIndex={-1}
-              className="grid scroll-mt-8 gap-3 py-7 sm:grid-cols-[1fr_1.7fr]"
+              className="grid scroll-mt-8 gap-x-[5%] gap-y-3 py-[clamp(1.25rem,3.5svh,2.75rem)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]"
             >
               <h2 className="text-xl font-medium tracking-tight">
                 {section.title}
               </h2>
-              <div className="leading-relaxed text-muted-foreground">
+              <div className="max-w-prose leading-relaxed text-muted-foreground">
                 <div>{section.body}</div>
                 {section.link && (
                   <Link

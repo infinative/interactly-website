@@ -1,41 +1,52 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Workflow } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { demoLink } from "@/components/site-nav/content";
+import { demoLink, referralIntake } from "@/components/site-nav/content";
+import styles from "./home.module.css";
 
 export default function Home() {
   return (
     <main id="preview" className="flex-1">
-      <section
-        aria-labelledby="home-title"
-        className="border-y border-[#dee7e2] bg-[#f2f6f3]"
-      >
-        <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:py-28">
-          <h1
-            id="home-title"
-            className="max-w-[17ch] text-balance text-[clamp(2.8rem,5.7vw,5.25rem)] leading-[1.02] font-medium tracking-[-.065em] text-[#173b33]"
-          >
-            Build the systems your care team runs on.
-          </h1>
-          <p className="mt-6 max-w-[58ch] text-pretty text-lg leading-relaxed text-[#38534a] sm:text-xl">
-            With Interactly, your team builds workflows for referral intake,
-            visit preparation, and follow-up. You decide which steps an AI agent
-            handles and when a coordinator or clinician takes over.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={demoLink.href}
-              className={buttonVariants({ size: "lg" })}
-            >
-              {demoLink.title}
-            </Link>
-            <Link
-              href="/platform"
-              className={buttonVariants({ variant: "ghost", size: "lg" })}
-            >
-              See how it works <ArrowRight />
-            </Link>
+      <section aria-labelledby="home-title" className={styles.hero}>
+        <div className={`site-frame ${styles.layout}`}>
+          <div className={styles.copy}>
+            <h1 id="home-title">
+              <span>Build the systems</span>{" "}
+              <span>your care team</span>{" "}
+              <span>runs on.</span>
+            </h1>
+            <p>
+              With Interactly, your team builds workflows for referral intake,
+              visit preparation, and follow-up. You decide which steps an AI agent
+              handles and when a coordinator or clinician takes over.
+            </p>
+            <div className={styles.actions}>
+              <Link
+                href={demoLink.href}
+                className={buttonVariants({ size: "lg" })}
+              >
+                {demoLink.title}
+              </Link>
+              <Link
+                href="/platform"
+                className={buttonVariants({ variant: "ghost", size: "lg" })}
+              >
+                See how it works <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
+
+          <figure className={styles.diagram}>
+            <figcaption>
+              <Workflow aria-hidden="true" />
+              {referralIntake.title}
+            </figcaption>
+            <ol role="list">
+              {referralIntake.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </figure>
         </div>
       </section>
     </main>

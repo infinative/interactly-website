@@ -42,6 +42,7 @@ export function SiteNavbar() {
   const [section, setSection] = useState("");
   const [mountedSections, setMountedSections] = useState<string[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileBar = useRef<HTMLDivElement>(null);
   const clickedTrigger = useRef("");
   const hoverTimer = useRef<number | undefined>(undefined);
 
@@ -70,7 +71,8 @@ export function SiteNavbar() {
   }
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 48rem)");
+    const bar = mobileBar.current!;
+    let mobileVisible = bar.getClientRects().length > 0;
     function resetNavigation() {
       cancelHoverTimer();
       clickedTrigger.current = "";
@@ -78,11 +80,18 @@ export function SiteNavbar() {
       setMountedSections([]);
       setMobileOpen(false);
     }
-    desktop.addEventListener("change", resetNavigation);
+    const layoutObserver = new ResizeObserver(() => {
+      const visible = bar.getClientRects().length > 0;
+      if (visible !== mobileVisible) {
+        mobileVisible = visible;
+        resetNavigation();
+      }
+    });
+    layoutObserver.observe(bar);
     window.addEventListener("popstate", resetNavigation);
     return () => {
       cancelHoverTimer();
-      desktop.removeEventListener("change", resetNavigation);
+      layoutObserver.disconnect();
       window.removeEventListener("popstate", resetNavigation);
     };
   }, []);
@@ -105,7 +114,7 @@ export function SiteNavbar() {
           hoverTimer.current = window.setTimeout(() => changeSection(""), 150);
         }}
       >
-        <div className="nav-inner nav-bar">
+        <div className="site-frame nav-bar">
           <Brand onClick={() => changeSection("")} />
           <Menu.List className="nav-links">
             {menus.map(({ id, title }) => (
@@ -166,7 +175,7 @@ export function SiteNavbar() {
       </Menu.Root>
 
       <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
-        <div className="nav-inner nav-mobile-bar">
+        <div ref={mobileBar} className="site-frame nav-mobile-bar">
           <Brand />
           <Dialog.Trigger className="nav-toggle" aria-label="Open navigation">
             <MenuIcon size={20} aria-hidden="true" />
@@ -176,7 +185,7 @@ export function SiteNavbar() {
           <Dialog.Overlay className="nav-sheet-overlay" />
           <Dialog.Content className="nav-sheet" aria-describedby={undefined}>
             <Dialog.Title className="sr-only">Mobile Navigation</Dialog.Title>
-            <div className="nav-inner nav-mobile-bar">
+            <div className="site-frame nav-mobile-bar">
               <Brand onClick={() => setMobileOpen(false)} />
               <Dialog.Close
                 className="nav-toggle"
@@ -185,7 +194,7 @@ export function SiteNavbar() {
                 <X size={20} aria-hidden="true" />
               </Dialog.Close>
             </div>
-            <nav className="nav-sheet-links" aria-label="Mobile navigation">
+            <nav className="site-frame nav-sheet-links" aria-label="Mobile navigation">
               <Accordion.Root type="multiple">
                 {menus.map(({ id, title }) => (
                   <Accordion.Item

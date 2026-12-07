@@ -255,7 +255,7 @@ export function DesktopPanel({ menu, onNavigate }: PanelProps) {
   }, []);
   const Panel = desktopPanels[menu];
   return (
-    <div ref={content} className="nav-inner nav-panel">
+    <div ref={content} className="site-frame nav-panel">
       <Panel onNavigate={onNavigate} />
     </div>
   );
