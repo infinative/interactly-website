@@ -94,12 +94,6 @@ a.nav-control {
     0 5px 20px rgb(16 25 36 / 0.1);
   transition: height 0.26s cubic-bezier(0.22, 0.68, 0.16, 1);
 }
-.nav-viewport[data-state="open"] {
-  animation: nav-fade-in 0.14s ease-out;
-}
-.nav-viewport[data-state="closed"] {
-  animation: nav-fade-out 0.1s ease-out both;
-}
 .nav-menu-content {
   width: 100%;
   transition: opacity 0.15s ease-in-out;
@@ -444,6 +438,12 @@ a.nav-control {
 @media (min-width: 48rem) {
   .nav-desktop {
     display: block;
+  }
+  .nav-viewport[data-state="open"] {
+    animation: nav-fade-in 0.14s ease-out;
+  }
+  .nav-viewport[data-state="closed"] {
+    animation: nav-fade-out 0.1s ease-out both;
   }
   .nav-bar {
     display: grid;
