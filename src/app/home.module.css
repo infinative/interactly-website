@@ -289,7 +289,16 @@
 
 @container (min-width: 54em) {
   .logoGrid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .logoGrid li:nth-child(-n + 2) {
+    grid-column: span 2;
+  }
+
+  .logoGrid li:nth-child(-n + 2) .customerLogo {
+    max-inline-size: 14rem;
+    block-size: clamp(3.25rem, 4vw, 4.5rem);
   }
 }
 
