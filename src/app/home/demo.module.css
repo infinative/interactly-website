@@ -20,14 +20,8 @@
   text-wrap: balance;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: .625rem;
-}
-
 .action {
+  justify-self: start;
   height: auto;
   min-height: 2.75rem;
   max-inline-size: 100%;

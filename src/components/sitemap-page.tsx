@@ -6,6 +6,7 @@ type Section = {
   id: string;
   title: string;
   body: ReactNode;
+  steps?: readonly string[];
   link?: { href: string; label: string };
 };
 
@@ -47,6 +48,11 @@ export function SitemapPage({ title, children, action, sections = [] }: Props) {
               </h2>
               <div className="max-w-prose leading-relaxed text-muted-foreground">
                 <div>{section.body}</div>
+                {section.steps && (
+                  <ol className="mt-3 list-decimal space-y-1 ps-5 text-foreground">
+                    {section.steps.map((step) => <li key={step}>{step}</li>)}
+                  </ol>
+                )}
                 {section.link && (
                   <Link
                     href={section.link.href}

@@ -3,3 +3,97 @@
   flex: 1;
   overflow-wrap: anywhere;
 }
+
+.band {
+  padding-block: var(--section-space);
+  border-block-start: 1px solid var(--border);
+}
+
+.audiences {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(1.5rem, 6vw, 6rem);
+}
+
+.audiences section + section {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: clamp(1.5rem, 5vw, 5rem);
+}
+
+.audiences h2,
+.sectionTitle {
+  font-size: clamp(2rem, 1.4rem + 2vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+
+.introLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  gap: .35em;
+}
+
+.introLink svg {
+  flex: none;
+  inline-size: .65em;
+  block-size: .65em;
+}
+
+.introLink:hover { text-decoration: underline; text-underline-offset: .15em; }
+.introLink:focus-visible { outline: 2px solid currentColor; outline-offset: .15rem; }
+
+.audiences p,
+.products p {
+  max-inline-size: 44ch;
+  margin-block-start: .65rem;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, .92rem + .3vw, 1.22rem);
+  line-height: 1.5;
+}
+
+@container home (max-width: 48em) {
+  .audiences { grid-template-columns: minmax(0, 1fr); }
+
+  .audiences section + section {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--border);
+    padding-block-start: 1.5rem;
+  }
+}
+
+.platform {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 2fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+}
+
+.products li {
+  padding-block-start: .35rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.products h3 {
+  font-size: clamp(1.35rem, 1rem + 1.1vw, 2.35rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.products p { margin-block-start: .2rem; }
+
+@container home (max-width: 60em) {
+  .platform { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container home (max-width: 38em) {
+  .products { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,6 +1,11 @@
+import { providerGroups } from "@/components/site-nav/content";
 import { SitemapPage } from "@/components/sitemap-page";
 
 export const metadata = { title: "For Providers | Interactly" };
+
+const workflowSteps = new Map(
+  providerGroups.flatMap(({ entries }) => entries.map(({ href, steps }) => [href, steps] as const)),
+);
 
 export default function Page() {
   return (
@@ -16,7 +21,17 @@ export default function Page() {
         {
           id: "appointments",
           title: "Appointment scheduling",
-          body: "A patient may need to book, confirm, or move a visit. Give the scheduling team a clear record of the request and its outcome.",
+          body: (
+            <>
+              <p>A patient may need to book, confirm, or move a visit. Give the scheduling team a clear record of the request and its outcome.</p>
+              <p className="mt-3">
+                Capital Nephrology reported an appointment no-show rate of about 15% in January 2026 and 6.6% in June.{" "}
+                <a className="text-foreground underline underline-offset-4" href="https://www.interactly.ai/case-studies/capital-nephrology-no-show-reduction">
+                  Read the Capital Nephrology story
+                </a>
+              </p>
+            </>
+          ),
           link: {
             href: "/platform#appointment-request",
             label: "Follow an appointment request",
@@ -43,7 +58,7 @@ export default function Page() {
           title: "Patient follow-up",
           body: "After a visit, decide what the team needs to check, who will review the patient’s response, and who owns the next step.",
         },
-      ]}
+      ].map((section) => ({ ...section, steps: workflowSteps.get(`/providers#${section.id}`) }))}
     >
       For practices, medical groups, and other organizations that deliver care.
       Explore the work your coordinators, field staff, and clinicians share

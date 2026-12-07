@@ -4,14 +4,22 @@ export const homeCopy = {
     primary: "Book a demo",
     secondary: "Explore the platform",
   },
-  providers: {
-    eyebrow: "For providers",
-    title: "A patient visit, from referral to follow-up",
-    link: "All provider workflows",
-  },
+  audiences: [
+    {
+      id: "providers",
+      title: "For providers",
+      body: "Give coordinators and clinicians the patient history and visit notes they need when care changes hands.",
+      href: "/providers",
+    },
+    {
+      id: "payers",
+      title: "For payers",
+      body: "Help health plan members get answers about coverage and reach the right specialist.",
+      href: "/health-plans",
+    },
+  ],
   platform: {
     title: "The platform",
-    exampleLink: "Follow an appointment change",
   },
   customers: {
     title: "Healthcare organizations we work with",
@@ -19,13 +27,8 @@ export const homeCopy = {
   testimonials: {
     title: "Customer stories",
   },
-  payers: {
-    eyebrow: "For payers",
-    title: "Member services for health plans",
-  },
   demo: {
     title: "Bring a workflow to the demo",
-    providerLink: "Provider walkthrough",
-    payerLink: "Payer walkthrough",
+    link: "Plan a walkthrough",
   },
 } as const;
