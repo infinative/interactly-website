@@ -174,23 +174,27 @@ export const platformOverview: NavEntry = {
   icon: Route,
 };
 
+export const platformProducts = [
+  {
+    title: "Workflow Builder",
+    href: "/platform/workflow-builder",
+    detail: "Design the steps agents and staff follow.",
+    icon: Workflow,
+    example: "Set the rules for an appointment change. An agent can update a routine booking and pass a patient’s clinical question to the right person.",
+  },
+  {
+    title: "Pulse",
+    href: "/platform/pulse",
+    detail: "Prepare for visits, find answers, and review notes.",
+    icon: Activity,
+    example: "Before a home visit, review the patient’s history. During the visit, look up your team’s guidance. Afterward, review and document the notes.",
+  },
+] satisfies (NavEntry & { example: string })[];
+
 export const platformGroups = [
   {
     label: "Products",
-    entries: [
-      {
-        title: "Workflow Builder",
-        href: "/platform/workflow-builder",
-        detail: "Design the steps agents and staff follow.",
-        icon: Workflow,
-      },
-      {
-        title: "Pulse",
-        href: "/platform/pulse",
-        detail: "Prepare for visits, find answers, and review notes.",
-        icon: Activity,
-      },
-    ],
+    entries: platformProducts,
   },
   {
     label: "Inside a workflow",

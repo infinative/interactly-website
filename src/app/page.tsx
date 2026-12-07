@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Workflow } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { demoLink, referralIntake } from "@/components/site-nav/content";
+import { HomeSections } from "./home-sections";
 import styles from "./home.module.css";
 
 export default function Home() {
@@ -49,6 +50,7 @@ export default function Home() {
           </figure>
         </div>
       </section>
+      <HomeSections />
     </main>
   );
 }
