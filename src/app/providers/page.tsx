@@ -1,3 +1,4 @@
+import { ReferralDesk } from "./referral-desk";
 import { providerGroups } from "@/components/site-nav/content";
 import { SitemapPage } from "@/components/sitemap-page";
 
@@ -16,7 +17,12 @@ export default function Page() {
         {
           id: "referral-intake",
           title: "Referral intake",
-          body: "An intake coordinator needs to know who referred the patient, why they need a visit, and which details are missing before scheduling.",
+          body: (
+            <>
+              <p>An intake coordinator needs to know who referred the patient, why they need a visit, and which details are missing before scheduling.</p>
+              <ReferralDesk />
+            </>
+          ),
         },
         {
           id: "appointments",

@@ -1,4 +1,9 @@
 .home {
+  --home-paper: #faf8f2;
+  --home-ink: #212621;
+  --home-blue: #233f68;
+  --home-thread: #a93622;
+  --home-rule: #d8d5cc;
   --home-section-title: clamp(2rem, 1.6rem + 2vw, 3rem);
   --home-heading-weight: 600;
   --home-copy: clamp(1rem, .96rem + .24vw, 1.125rem);

@@ -7,8 +7,6 @@ const noShowRates = [
   { period: "June 8–19, 2026", rate: 6.6, approximate: false, visits: "30 of 456 visits" },
 ];
 
-const axisMaximum = 20;
-
 function numericParts(text: string) {
   return text.split(/(\d+(?:[.–]\d+)*)/).map((part, index) =>
     index % 2 === 1 ? <span className={styles.digits} key={index}>{part}</span> : part
@@ -37,26 +35,16 @@ export function ProvidersSection() {
             {noShowRates.map(({ period, rate, approximate, visits }) => (
               <div className={styles.measurement} key={period}>
                 <dt>{numericParts(period)}</dt>
-                <dd>
-                  <div className={styles.valueLine}>
-                    <data value={rate} className={styles.rate}>
-                      {approximate && <><span aria-hidden="true">≈</span><span className="sr-only">About </span></>}
-                      <span className={styles.digits}>{rate}</span>%
-                    </data>
-                    <span className={styles.sample}>{numericParts(visits)}</span>
-                  </div>
-                  <div className={styles.track} aria-hidden="true">
-                    <span style={{ inlineSize: `${(rate / axisMaximum) * 100}%` }} />
-                  </div>
+                <dd className={styles.value}>
+                  <data value={rate}>
+                    {approximate && <><span className={styles.approximate} aria-hidden="true">≈</span><span className="sr-only">About </span></>}
+                    <span className={styles.digits}>{rate}</span><span className={styles.percent}>%</span>
+                  </data>
                 </dd>
+                <dd className={styles.sample}>{numericParts(visits)}</dd>
               </div>
             ))}
           </dl>
-          <div className={styles.axis} aria-hidden="true">
-            {[0, axisMaximum / 2, axisMaximum].map((tick) => (
-              <span key={tick}><span className={styles.digits}>{tick}</span>%</span>
-            ))}
-          </div>
           <a className={styles.link} href="https://www.interactly.ai/case-studies/capital-nephrology-no-show-reduction">
             Read the Capital Nephrology story <ArrowUpRight aria-hidden="true" />
           </a>

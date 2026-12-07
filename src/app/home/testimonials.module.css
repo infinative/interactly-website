@@ -1,55 +1,101 @@
 .section {
-  padding-block: clamp(2.75rem, 5vw, 5.5rem);
-  border-block-start: 1px solid var(--border);
-  color: var(--foreground);
-  background: var(--muted);
-}
-
-.layout,
-.stories {
-  display: grid;
-  gap: clamp(1.35rem, 3vw, 3rem);
+  padding-block: clamp(2.75rem, 6vw, 6.5rem);
+  border-block-start: 1px solid var(--home-rule, var(--border));
+  background: var(--home-paper, var(--background));
+  color: var(--home-ink, var(--foreground));
 }
 
 .title {
-  max-inline-size: 12ch;
-  font-size: var(--home-section-title, clamp(2.2rem, 4.4vw, 4.8rem));
-  font-weight: var(--home-heading-weight, 550);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-block-end: clamp(1.25rem, 2.7vw, 2.75rem);
+  font-size: clamp(1.05rem, 1.55vw, 1.375rem);
+  font-weight: var(--home-heading-weight, 600);
+  letter-spacing: -0.025em;
+}
+
+.title::before {
+  content: "";
+  flex: 0 0 clamp(1.1rem, 2vw, 2rem);
+  block-size: 2px;
+  background: var(--home-thread, #bc3d2c);
+}
+
+.stories {
+  display: grid;
+  gap: clamp(1.4rem, 4.5vw, 5rem);
+  align-items: center;
+  border-block: 1px solid var(--home-rule, var(--border));
+  padding-block: clamp(1.4rem, 4.5vw, 4rem);
 }
 
 .story {
-  display: flex;
+  display: grid;
   min-inline-size: 0;
-  flex-direction: column;
-  gap: 1.1rem;
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--border);
+  align-content: start;
+  gap: clamp(0.8rem, 1.7vw, 1.6rem);
+}
+
+.story + .story {
+  border-block-start: 1px solid var(--home-rule, var(--border));
+  padding-block-start: clamp(1.4rem, 4.5vw, 5rem);
 }
 
 .quote {
-  max-inline-size: 36ch;
-  font-size: clamp(1.125rem, 1.8vw, 1.65rem);
+  max-inline-size: 34ch;
+  padding-inline-start: 0.48em;
+  font-size: clamp(1.2rem, 1rem + 1.15vw, 1.9rem);
   font-weight: 450;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  line-height: 1.33;
+  letter-spacing: -0.026em;
+  text-indent: -0.48em;
   text-wrap: pretty;
 }
 
+.story:first-child .quote {
+  max-inline-size: 23ch;
+  font-size: clamp(1.8rem, 1rem + 2.9vw, 3.65rem);
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -0.052em;
+}
+
 .byline {
-  display: grid;
-  justify-items: start;
-  gap: 0.1rem;
-  margin-block-start: auto;
-  color: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  color: color-mix(in srgb, var(--home-ink, var(--foreground)) 73%, var(--home-paper, var(--background)));
   font-size: 0.9375rem;
   line-height: 1.45;
 }
 
+.story + .story .byline {
+  display: grid;
+  justify-items: start;
+}
+
+.speaker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-inline-size: 0;
+}
+
+.portrait {
+  flex: none;
+  inline-size: clamp(3.5rem, 5vw, 4.5rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--home-rule, var(--border));
+  border-radius: 0.2rem;
+  object-fit: cover;
+}
+
 .name {
-  color: var(--foreground);
+  display: block;
+  color: var(--home-ink, var(--foreground));
   font-weight: 600;
 }
 
@@ -57,28 +103,23 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;
-  color: var(--foreground);
+  color: var(--home-ink, var(--foreground));
   font-size: 0.9375rem;
   font-weight: 550;
   text-decoration: underline;
-  text-underline-offset: 0.22em;
+  text-decoration-color: var(--home-thread, #bc3d2c);
+  text-underline-offset: 0.24em;
 }
 
-.story:first-child .quote {
-  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
-  letter-spacing: -.042em;
-  line-height: 1.18;
-}
-
-@container home (min-width: 42rem) {
+@container home (min-width: 50rem) {
   .stories {
-    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   }
-}
 
-@container home (min-width: 67rem) {
-  .layout {
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 2.3fr);
-    align-items: start;
+  .story + .story {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--home-rule, var(--border));
+    padding-block-start: 0;
+    padding-inline-start: clamp(1.4rem, 4.5vw, 5rem);
   }
 }
