@@ -21,20 +21,19 @@ export function CustomersSection() {
                 <Image src={featured.image} alt={featured.name} unoptimized />
               </h3>
             )}
-            <p className={styles.result}>
-              <strong>56%</strong>
-              <span>lower appointment no-show rate after reminder and confirmation calls.</span>
-            </p>
-            <dl className={styles.comparison} aria-label="Appointment no-show rate">
-              <div>
-                <dt>Jan 2026</dt>
-                <dd>About 15%</dd>
-              </div>
-              <div>
-                <dt>Jun 2026</dt>
-                <dd>6.6%</dd>
-              </div>
-            </dl>
+            <figure className={styles.result}>
+              <figcaption>Appointment no-show rate</figcaption>
+              <dl className={styles.comparison}>
+                <div>
+                  <dt>January 2026</dt>
+                  <dd>About 15%</dd>
+                </div>
+                <div>
+                  <dt>June 2026</dt>
+                  <dd>6.6%</dd>
+                </div>
+              </dl>
+            </figure>
             <a href={caseStudy} className={styles.storyLink}>
               Read the Capital Nephrology story
             </a>

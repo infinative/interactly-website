@@ -7,33 +7,25 @@ export const homeCopy = {
   providers: {
     eyebrow: "For providers",
     title: "A patient visit, from referral to follow-up",
-    body: "An intake coordinator checks the referral. A clinician reviews recent notes. After the visit, someone needs to follow up. Where does your team come in?",
-    link: "Explore provider workflows",
+    link: "All provider workflows",
   },
   platform: {
-    eyebrow: "The platform",
-    title: "Workflow design and visit support",
-    body: "Use Workflow Builder to decide how your team handles a request. Open Pulse when you need the patient’s history or your team’s guidance for a visit.",
-    builderBody: "Set a rule for a patient who needs to move a visit. Let an agent update the schedule and route any question about care to a clinician.",
-    pulseBody: "Bring the patient’s recent history into a home visit. Look up your organization’s guidance while you’re there and review your notes afterward.",
+    title: "The platform",
     exampleLink: "Follow an appointment change",
   },
   customers: {
     title: "Healthcare organizations we work with",
   },
   testimonials: {
-    title: "What changed at PromiseCare and Luma Health",
+    title: "Customer stories",
   },
   payers: {
     eyebrow: "For payers",
-    title: "When a member asks about coverage",
-    body: "Which questions can your member services team answer directly? When a specialist steps in, decide what they need from the first conversation.",
-    link: "Explore member services",
+    title: "Member services for health plans",
   },
   demo: {
-    title: "Which workflow would you like to walk through?",
-    body: "Bring a task your team repeats. We’ll map what starts it, who takes each step, and how you know it’s done.",
-    providerLink: "Prepare a provider walkthrough",
-    payerLink: "Prepare a payer walkthrough",
+    title: "Bring a workflow to the demo",
+    providerLink: "Provider walkthrough",
+    payerLink: "Payer walkthrough",
   },
 } as const;

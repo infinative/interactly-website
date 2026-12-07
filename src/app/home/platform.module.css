@@ -10,30 +10,12 @@
   gap: clamp(1.5rem, 3vw, 3rem);
 }
 
-.heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem 5%;
-}
-
-.heading > div {
-  flex: 1.4 1 25rem;
-}
-
-.eyebrow,
 .branches li > span,
 .brief li > span {
   font: 500 0.75rem/1.5 var(--font-geist-mono), monospace;
 }
 
-.eyebrow {
-  color: var(--muted-foreground);
-  margin-block-end: .8rem;
-}
-
-.heading h2,
+.title,
 .description h3 {
   font-weight: 500;
   letter-spacing: -.045em;
@@ -41,17 +23,9 @@
   text-wrap: balance;
 }
 
-.heading h2 {
+.title {
   max-inline-size: 22ch;
   font-size: clamp(2.15rem, 1.5rem + 2vw, 4.25rem);
-}
-
-.deck {
-  flex: 1 1 17rem;
-  max-inline-size: 46ch;
-  color: var(--muted-foreground);
-  line-height: 1.55;
-  font-size: clamp(1rem, .95rem + .25vw, 1.15rem);
 }
 
 .workbench {
@@ -134,12 +108,6 @@
 .description h3 {
   max-inline-size: 17ch;
   font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3.25rem);
-}
-
-.description p {
-  max-inline-size: 46ch;
-  color: var(--muted-foreground);
-  line-height: 1.55;
 }
 
 .productLink {
@@ -280,11 +248,6 @@
   border-block-start: 1px solid var(--ring);
 }
 
-.brief p {
-  color: var(--muted-foreground);
-  font-size: .9rem;
-}
-
 .exampleLink {
   display: inline-flex;
   align-items: center;
@@ -300,7 +263,6 @@
 @container (min-width: 50em) {
   .scene {
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    min-block-size: 24rem;
   }
 
   .canvas,

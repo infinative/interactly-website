@@ -16,8 +16,7 @@
 }
 
 .eyebrow,
-.phase h3,
-.sheetHeader {
+.phase h3 {
   font: 500 0.8rem/1.4 var(--font-geist-mono), monospace;
 }
 
@@ -35,13 +34,8 @@
   text-wrap: balance;
 }
 
-.summary {
-  max-inline-size: 44ch;
-  color: var(--muted-foreground);
-  line-height: 1.55;
-}
-
-.summary .overview {
+.intro .overview {
+  justify-self: start;
   height: auto;
   min-height: 2.75rem;
   margin-block-start: 0.4rem;
@@ -170,7 +164,7 @@
 
 @container provider-section (min-width: 46em) {
   .intro {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: 1fr auto;
   }
 
   .workspace {
@@ -190,11 +184,6 @@
 
   .sheet {
     max-inline-size: 38ch;
-  }
-
-  .sheetHeader {
-    color: var(--muted-foreground);
-    margin-block-end: 1rem;
   }
 
   .sheets {
@@ -218,10 +207,8 @@
     text-wrap: balance;
   }
 
-  .sheetLead {
-    color: var(--muted-foreground);
-    line-height: 1.45;
-    margin-block: 0.65rem 1.15rem;
+  .sheetBody ol {
+    margin-block-start: 1rem;
   }
 
   @media (hover: hover) {

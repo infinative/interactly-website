@@ -33,12 +33,6 @@
   text-wrap: balance;
 }
 
-.body {
-  max-inline-size: 58ch;
-  color: var(--muted-foreground);
-  line-height: 1.55;
-}
-
 .topics a {
   display: inline-flex;
   align-items: center;
@@ -48,10 +42,17 @@
 }
 
 .overview {
-  font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem);
-  font-weight: 550;
-  letter-spacing: -.02em;
+  display: inline-block;
+  min-block-size: 2.75rem;
 }
+
+.overview svg {
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+}
+
+.overview:hover { text-decoration: underline; text-underline-offset: .12em; }
 
 .topics ul {
   display: flex;
@@ -60,7 +61,7 @@
 }
 
 .topics a:hover { text-decoration-thickness: .12em; }
-.topics a:focus-visible { outline: .125rem solid currentColor; outline-offset: .2rem; }
+.section a:focus-visible { outline: .125rem solid currentColor; outline-offset: .2rem; }
 
 @container (max-width: 48em) {
   .layout { grid-template-columns: minmax(0, 1fr); }

@@ -36,9 +36,9 @@ function AppointmentMap() {
 }
 
 const visitSteps = [
-  { time: "Before", title: "Patient history", detail: "Review recent conversations." },
-  { time: "During", title: "Team guidance", detail: "Look up a question in the field." },
-  { time: "After", title: "Visit notes", detail: "Review the record of the visit." },
+  { time: "Before", task: "Review patient history" },
+  { time: "During", task: "Look up team guidance" },
+  { time: "After", task: "Review visit notes" },
 ];
 
 function VisitBrief() {
@@ -47,13 +47,10 @@ function VisitBrief() {
       <figure className={styles.brief}>
         <figcaption>Home visit brief</figcaption>
         <ol role="list">
-          {visitSteps.map(({ time, title, detail }) => (
+          {visitSteps.map(({ time, task }) => (
             <li key={time}>
               <span>{time}</span>
-              <div>
-                <strong>{title}</strong>
-                <p>{detail}</p>
-              </div>
+              <strong>{task}</strong>
             </li>
           ))}
         </ol>
@@ -68,13 +65,7 @@ export function PlatformSection() {
   return (
     <section id="platform" aria-labelledby="platform-title" className={styles.section}>
       <div className={`site-frame ${styles.frame}`}>
-        <header className={styles.heading}>
-          <div>
-            <p className={styles.eyebrow}>{copy.eyebrow}</p>
-            <h2 id="platform-title">{copy.title}</h2>
-          </div>
-          <p className={styles.deck}>{copy.body}</p>
-        </header>
+        <h2 id="platform-title" className={styles.title}>{copy.title}</h2>
 
         <Tabs.Root defaultValue="builder" className={styles.workbench}>
           <Tabs.List className={styles.tabList} aria-label="Explore the platform products" activateOnFocus>
@@ -86,9 +77,11 @@ export function PlatformSection() {
             <Tabs.Panel value="builder" className={styles.scene} keepMounted hidden={false}>
               <div className={styles.description}>
                 <h3>Route an appointment change.</h3>
-                <p>{copy.builderBody}</p>
                 <Link className={buttonVariants({variant: "outline", className: styles.productLink})} href={builder.href}>
                   Explore {builder.title}<ArrowRight data-icon="inline-end" aria-hidden="true" />
+                </Link>
+                <Link className={styles.exampleLink} href={platformFeature.href}>
+                  {copy.exampleLink}<ArrowRight aria-hidden="true" />
                 </Link>
               </div>
               <AppointmentMap />
@@ -96,7 +89,6 @@ export function PlatformSection() {
             <Tabs.Panel value="pulse" className={styles.scene} keepMounted hidden={false}>
               <div className={styles.description}>
                 <h3>Prepare for a home visit.</h3>
-                <p>{copy.pulseBody}</p>
                 <Link className={buttonVariants({variant: "outline", className: styles.productLink})} href={pulse.href}>
                   Explore {pulse.title}<ArrowRight data-icon="inline-end" aria-hidden="true" />
                 </Link>
@@ -105,10 +97,6 @@ export function PlatformSection() {
             </Tabs.Panel>
           </div>
         </Tabs.Root>
-
-        <Link className={styles.exampleLink} href={platformFeature.href}>
-          {copy.exampleLink}<ArrowRight aria-hidden="true" />
-        </Link>
       </div>
     </section>
   );

@@ -57,6 +57,18 @@ export const referralIntake: IllustratedEntry = {
   ],
 };
 
+export const visitPreparation: IllustratedEntry = {
+  title: "Visit preparation",
+  href: "/providers#visit-preparation",
+  detail: "Bring the right patient context into the next visit.",
+  icon: ListChecks,
+  steps: [
+    "Review the referral",
+    "Read recent notes",
+    "Prepare for the visit",
+  ],
+};
+
 export const providerGroups = [
   {
     label: "Before the visit",
@@ -73,17 +85,7 @@ export const providerGroups = [
           "Update the schedule",
         ],
       },
-      {
-        title: "Visit preparation",
-        href: "/providers#visit-preparation",
-        detail: "Bring the right patient context into the next visit.",
-        icon: ListChecks,
-        steps: [
-          "Review the referral",
-          "Read recent notes",
-          "Prepare for the visit",
-        ],
-      },
+      visitPreparation,
     ],
   },
   {
