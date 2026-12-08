@@ -1,26 +1,27 @@
 .experience {
-  --ground: var(--background);
-  --raised: var(--card);
-  --ink: var(--foreground);
+  --ground: light-dark(#f7f7f7, #101010);
+  --raised: light-dark(var(--neutral-100), #202020);
+  --ink: light-dark(#262523, #f5f5f5);
   --line: var(--border);
   --strong-line: var(--input);
-  --action: var(--card);
-  --action-border: var(--input);
-  --portrait-top: light-dark(var(--neutral-99), var(--neutral-25));
-  --portrait-base: light-dark(var(--neutral-93), var(--neutral-29));
-  --portrait-backdrop: linear-gradient(
-    165deg in oklab,
-    color-mix(in oklab, var(--portrait-top) 96%, var(--secondary-65)),
-    color-mix(in oklab, var(--portrait-base) 94%, var(--primary-62))
-  );
+  --action: light-dark(var(--neutral-100), #323232);
+  --action-border: light-dark(#e4e4e7, #454545);
+  --portrait-paper: #f0eeeb;
+  --portrait-backdrop: light-dark(var(--portrait-paper), #2e2e2e);
+  /* A studio photograph carries its own light through a theme change. */
+  --portrait-studio: linear-gradient(180deg, #a59aa2, #ccada3 50%, #df9370);
+  --hero-action-ink: light-dark(var(--neutral-100), #181818);
+  --hero-action-hover: light-dark(#4d4a46, #deddd9);
   --preview-detail: light-dark(var(--secondary-40), var(--secondary-80));
   --preview-tint: color-mix(in oklab, var(--preview-detail) 14%, transparent);
   --preview-alert: var(--destructive);
-  --phone-screen: light-dark(var(--neutral-100), var(--neutral-10));
+  --phone-screen: light-dark(var(--neutral-100), var(--neutral-0));
+  --notification-glass: light-dark(rgb(255 255 255 / 75%), rgb(28 28 30 / 75%));
   --phone-chrome: light-dark(var(--neutral-95), var(--neutral-20));
-  --phone-incoming: light-dark(var(--neutral-90), var(--neutral-28));
-  --phone-link: var(--preview-detail);
-  --phone-outgoing: var(--secondary-45);
+  --phone-incoming: light-dark(#e9e9eb, #26252a);
+  --phone-link: light-dark(#0071ec, #0a84ff);
+  /* Preserve the messaging blue while keeping white bubble text above 4.5:1. */
+  --phone-outgoing: light-dark(#0071ec, #0874e3);
 
   /* Third-party product marks and operating-system controls retain their identity. */
   --messages-mark: linear-gradient(#5bf06b, #08bd28);
@@ -171,8 +172,8 @@
   gap: 10px;
   padding: 10px 18px;
   border-radius: 100px;
-  background: var(--primary);
-  color: var(--primary-foreground) !important;
+  background: var(--ink);
+  color: var(--hero-action-ink) !important;
   font-size: 16px;
   line-height: 20px;
   font-weight: 500;
@@ -182,7 +183,7 @@
     background-color 0.2s;
 }
 .primaryCta:hover {
-  background: var(--primary-fill-hover);
+  background: var(--hero-action-hover);
   transform: translateY(-1px);
 }
 .navCta .primaryCta {
@@ -245,11 +246,10 @@
   left: 0;
   top: 0;
   border-radius: 9px;
-  background: var(--portrait-backdrop);
-  box-shadow:
-    0 1px 3px color-mix(in srgb, var(--shadow-color) 50%, transparent),
-    0 6px 16px -6px color-mix(in srgb, var(--shadow-color) 67%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--shadow-color) 33%, transparent);
+  background: var(--portrait-studio);
+  box-shadow: 0 1px 2px #26252314, 0 6px 18px #26252312;
+  outline: 1px solid #2625230d;
+  outline-offset: -1px;
   overflow: hidden;
   will-change: transform;
   opacity: 0;
@@ -263,6 +263,22 @@
 }
 :is(.heroCard, .portrait) [data-part="headwear"]:not(:empty) {
   filter: var(--portrait-headwear-filter, none);
+}
+/* Studio portraits carry stronger pigment than the small app avatars. */
+.experience [data-portrait-studio] {
+  --portrait-headwear-filter: none;
+}
+.experience [data-portrait-studio] [data-felt] > stop:first-child {
+  stop-color: oklch(from currentColor calc(l + 0.12) calc(c * 1.2) h);
+}
+.experience [data-portrait-studio] [data-felt] > stop:nth-child(2) {
+  stop-color: oklch(from currentColor calc(l - 0.085) calc(c * 1.65) h);
+}
+.experience [data-portrait-studio] [data-felt] > stop:last-child {
+  stop-color: oklch(from currentColor calc(l - 0.24) calc(c * 1.3) h);
+}
+.experience [data-portrait-studio] [data-silhouette] {
+  stroke: color-mix(in oklab, currentColor 48%, var(--neutral-23));
 }
 .heroCard > span {
   position: absolute;
@@ -484,6 +500,9 @@
 .phoneApp[data-active="true"] {
   opacity: 1;
   transform: translateY(0);
+}
+.phoneApp.slack {
+  --phone-screen: light-dark(var(--neutral-100), #1a1d21);
 }
 .phoneStatus {
   height: calc(40 * var(--u));
@@ -711,7 +730,7 @@
   gap: calc(9 * var(--u));
   padding: calc(12 * var(--u));
   border-radius: calc(16 * var(--u));
-  background: color-mix(in oklab, var(--phone-screen) 91%, transparent);
+  background: var(--notification-glass);
   backdrop-filter: blur(20px);
   color: var(--foreground);
   transition:
@@ -949,6 +968,9 @@
   color: var(--preview-detail);
 }
 .orbitScene {
+  --orbit-ambient: #965a46;
+  --orbit-track: light-dark(#e4e4e7, #2e2e2e);
+  --orbit-track-active: light-dark(#d4d4d8, #3d3d3d);
   position: relative;
   height: calc(var(--scene-height) * 8.4);
 }
@@ -998,23 +1020,23 @@
   fill: none;
 }
 .orbitLines circle {
-  stroke: var(--strong-line);
+  stroke: var(--orbit-track-active);
   stroke-dasharray: 3 5;
   stroke-width: 1;
 }
 .orbitLines line {
-  stroke: var(--input);
+  stroke: var(--orbit-track);
   stroke-width: 1;
   stroke-dasharray: 4 4;
   opacity: 0;
   transition: opacity 0.35s;
 }
 .orbitScene[data-team="true"] .orbitLines circle {
-  stroke: var(--line);
+  stroke: var(--orbit-track);
 }
 .orbitScene[data-linked="true"] .orbitLines circle {
   stroke-dasharray: none;
-  stroke: var(--strong-line);
+  stroke: var(--orbit-track-active);
 }
 .orbitCore {
   position: absolute;
@@ -1037,13 +1059,16 @@
 .orbitCoreAgent > .portrait {
   width: 96px;
   height: 96px;
+  box-shadow: 0 20px 48px -16px color-mix(in srgb, var(--orbit-ambient) 24%, transparent);
 }
 .orbitCoreBrand {
   inset: 18px;
   border-radius: 50%;
-  background: var(--raised);
-  color: var(--ink);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--shadow-color) 33%, transparent);
+  background: var(--neutral-100);
+  color: var(--primary-49);
+  box-shadow:
+    0 12px 32px -8px color-mix(in srgb, var(--neutral-19) 12%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--neutral-19) 6%, transparent);
   opacity: 0;
   transform: scale(0.5);
 }
@@ -1066,10 +1091,11 @@
   top: 50%;
   width: 48px;
   height: 48px;
-  border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--raised);
-  box-shadow: 0 3px 14px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+  background: var(--action);
+  box-shadow:
+    0 6px 16px -4px color-mix(in srgb, var(--neutral-19) 10%, transparent),
+    0 2px 5px -2px color-mix(in srgb, var(--neutral-19) 6%, transparent);
   transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy)))
     scale(var(--node-scale, 1));
   transition:
@@ -1101,10 +1127,13 @@
 .orbitCompanion .portrait {
   width: 48px;
   height: 48px;
+  background: var(--portrait-studio);
 }
 .orbitScene[data-team="true"] .orbitNode {
   --node-scale: 1.35;
-  border-color: transparent;
+  box-shadow:
+    0 10px 24px -6px color-mix(in srgb, var(--neutral-19) 16%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--neutral-19) 8%, transparent);
 }
 .orbitScene[data-team="true"] .orbitTool {
   opacity: 0;
@@ -1120,7 +1149,7 @@
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--raised);
-  box-shadow: 0 14px 50px color-mix(in srgb, var(--shadow-color) 58%, transparent);
+  box-shadow: 0 20px 44px -18px color-mix(in srgb, var(--neutral-19) 20%, transparent);
   overflow: hidden;
   z-index: 4;
   transition:
@@ -1388,19 +1417,16 @@
   flex-direction: column;
   min-height: 294px;
   padding: 24px;
-  border: 1px solid var(--line);
+  border: 1px solid light-dark(#edebe7, #2e2e2e);
   border-radius: 20px;
   background: var(--raised);
   opacity: var(--tp);
   transform: translateY(calc((1 - var(--tp)) * 36px))
     scale(calc(0.97 + var(--tp) * 0.03));
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  transition: background-color 0.15s;
 }
 .templateCard:hover {
-  border-color: var(--strong-line);
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--shadow-color) 33%, transparent);
+  background: light-dark(#f5f4f0, #2a2a2a);
 }
 .templateTop {
   display: flex;
@@ -1459,6 +1485,9 @@
   color: var(--muted-foreground);
 }
 .stories {
+  --story-card-surface: light-dark(var(--neutral-100), #191919);
+  --story-card-edge: light-dark(#edebe7, #2e2e2e);
+  --story-card-shadow: light-dark(rgb(38 37 35 / 15%), rgb(0 0 0 / 50%));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1484,14 +1513,12 @@
   height: 300px;
   flex-shrink: 0;
   border-radius: 16px;
-  background: light-dark(var(--neutral-93), var(--neutral-38));
   overflow: hidden;
   display: grid;
   place-items: center;
 }
-.storyPortrait > span {
-  width: 135% !important;
-  max-width: none !important;
+.mobileStoryPortrait {
+  display: none;
 }
 .featuredStory figure {
   flex: 1;
@@ -1564,10 +1591,10 @@
   width: 460px;
   height: 227px;
   padding: 26px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--story-card-edge);
   border-radius: 22px;
-  background: var(--raised);
-  box-shadow: 0 16px 40px -16px var(--shadow-color);
+  background: var(--story-card-surface);
+  box-shadow: 0 16px 40px -16px var(--story-card-shadow);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1578,9 +1605,12 @@
   gap: 12px;
   align-items: center;
 }
-.storyCard figcaption > .portrait {
+.storyCard figcaption > img {
   width: 40px;
   height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 .storyCard figcaption > div {
   display: flex;
@@ -1613,13 +1643,14 @@
   margin-top: auto;
 }
 .closing {
+  --landscape-ink: #262523;
   height: 760px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: clip;
-  background: var(--primary-75);
+  background: var(--landscape-ink);
 }
 .closingArtwork {
   position: absolute;
@@ -1640,7 +1671,7 @@
   left: 0;
   width: 100%;
   height: 345px;
-  background: linear-gradient(transparent, var(--neutral-20) 86%);
+  background: linear-gradient(to bottom, transparent, var(--landscape-ink) 86%);
 }
 .closingCopy {
   position: relative;
@@ -1657,22 +1688,26 @@
   color: var(--neutral-100);
 }
 .closingCopy .primaryCta {
-  background: var(--neutral-20);
+  background: var(--landscape-ink);
   color: var(--neutral-100) !important;
   padding: 15px 30px;
 }
+.closingCopy .primaryCta:hover {
+  background: var(--neutral-33);
+}
 .mountainAgent {
   position: absolute;
-  left: 75.2%;
+  left: 76.5%;
   top: 85.5%;
-  width: 220px;
+  /* Scale with the photograph so the companion rises above the foreground fade. */
+  width: 43%;
   transform: translate(-50%, -78%);
 }
 .mountainAgent > span {
   display: block !important;
   width: 100% !important;
   max-width: none !important;
-  filter: drop-shadow(0 8px 6px var(--shadow-color));
+  filter: brightness(.8) saturate(1.12);
 }
 .footer {
   position: relative;
@@ -2241,6 +2276,14 @@
   .storyPortrait {
     display: none;
   }
+  .mobileStoryPortrait {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 14px;
+    grid-row: span 2;
+  }
   .featuredStory {
     display: block;
   }
@@ -2253,9 +2296,10 @@
     gap: 15px;
   }
   .featuredStory figcaption > div {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 0 14px;
   }
   .featuredStory figcaption > div > span {
     font-size: 16px;
@@ -2292,7 +2336,7 @@
     font-size: 14px;
     line-height: 22px;
   }
-  .storyCard figcaption > .portrait {
+  .storyCard figcaption > img {
     width: 36px;
     height: 36px;
   }
@@ -2811,6 +2855,12 @@
   width: 30px;
   height: 30px;
 }
+.desktopAgentHeader > .portrait,
+.browserAgentCursor .portrait {
+  --portrait-headwear-filter: none;
+  color-scheme: light;
+  background: var(--neutral-100);
+}
 .desktopAgentHeader > div {
   display: flex;
   flex-direction: column;
@@ -2921,7 +2971,7 @@
   align-items: center;
   gap: 6px;
 }
-.fileGrid svg,
+.fileGrid > div > svg,
 .fileGrid img,
 .fileGrid .portrait {
   width: 34px;
@@ -2930,6 +2980,12 @@
 .fileGrid img {
   object-fit: cover;
   border-radius: 5px;
+}
+.fileGrid .portrait {
+  --portrait-headwear-filter: none;
+  color-scheme: light;
+  border-radius: 5px;
+  background: var(--portrait-paper);
 }
 .fileGrid b {
   font-size: 9px;
@@ -2995,7 +3051,7 @@
   height: 220px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: color-mix(in oklab, var(--thread) 14%, transparent);
+  background: color-mix(in srgb, var(--orbit-ambient) 12%, transparent);
   filter: blur(34px);
   transition: opacity 0.6s;
 }
@@ -3082,13 +3138,6 @@
   height: 100%;
   object-fit: cover;
 }
-.storyCard figcaption > img {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 /* The incoming scene carries its own background so the scatter copy remains visible. */
 .phoneScene > .sideScene {
   background: transparent;
@@ -3148,8 +3197,6 @@
   padding: calc(11 * var(--u)) calc(12 * var(--u));
   gap: calc(10 * var(--u));
   border-radius: calc(18 * var(--u));
-  background: color-mix(in oklab, var(--phone-screen) 91%, transparent);
-  backdrop-filter: blur(20px);
   transition:
     transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
     opacity 0.3s ease;
@@ -3159,6 +3206,9 @@
   width: calc(34 * var(--u));
   height: calc(34 * var(--u));
   border-radius: calc(9 * var(--u));
+  --portrait-headwear-filter: none;
+  color-scheme: light;
+  background: var(--portrait-paper);
 }
 .notification strong {
   font-size: calc(12 * var(--u));
@@ -3367,7 +3417,7 @@
   height: 24px;
   margin: 0;
   border-radius: 50%;
-  background: var(--line);
+  background: light-dark(#fafafa, #2e2e2e);
 }
 .templateTools .toolIcon {
   width: 13px;
@@ -3514,10 +3564,10 @@
   width: max-content;
   padding: 6px 14px 6px 6px;
   border-radius: 17px;
-  background: var(--raised);
+  background: var(--action);
   box-shadow:
-    0 6px 16px -6px color-mix(in srgb, var(--shadow-color) 67%, transparent),
-    0 1px 3px -1px color-mix(in srgb, var(--shadow-color) 50%, transparent);
+    0 6px 16px -6px color-mix(in srgb, var(--neutral-19) 8%, transparent),
+    0 1px 3px -1px color-mix(in srgb, var(--neutral-19) 6%, transparent);
   font-size: 12.5px;
   line-height: 17px;
   white-space: nowrap;
@@ -3532,6 +3582,8 @@
 .teamRequest > .portrait {
   width: 24px;
   height: 24px;
+  background: light-dark(#ede9e3, #242424);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neutral-26) 8%, transparent);
 }
 .teamRequest time {
   font-size: 11px;
@@ -4152,20 +4204,28 @@
   gap: 3px;
   transform: rotate(-8deg);
 }
-.browserAgentCursor svg {
+.browserAgentCursor > svg {
   width: 12px;
   height: 17px;
-  fill: var(--preview-detail);
+  fill: var(--cursor-accent);
   stroke: var(--raised);
   stroke-width: 1;
 }
 .browserAgentCursor > span {
-  padding: 2px 5px;
-  background: var(--secondary-42);
-  color: var(--neutral-100);
-  font-size: 8px;
-  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 3px;
+  background: var(--cursor-accent);
+  color: var(--neutral-20);
+  font-size: 10px;
+  font-weight: 500;
+  border-radius: 8px;
   transform: translateY(8px);
+}
+.browserAgentCursor .portrait {
+  width: 20px;
+  height: 20px;
 }
 .previewTitle > span {
   width: auto;
@@ -4308,6 +4368,8 @@
   position: absolute;
   right: 8px;
   top: 10px;
+  width: 18px;
+  height: 18px;
 }
 .smsPreviewHeader {
   display: flex;

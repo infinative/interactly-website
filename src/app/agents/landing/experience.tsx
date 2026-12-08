@@ -40,6 +40,7 @@ import {
   AgentCharacter,
   agents,
   configFor,
+  palettes,
   type AgentId,
   type AgentState,
 } from "@/design-system/agents";
@@ -214,7 +215,7 @@ function Hero() {
       <div className={s.sticky}>
         <div className={s.heroCards} aria-hidden="true">
           {heroRecipes.map((config, i) => (
-            <div key={i} className={s.heroCard} data-hero-card>
+            <div key={i} className={s.heroCard} data-hero-card data-portrait-studio>
               <AgentCharacter config={config} size={64} decorative />
             </div>
           ))}
@@ -714,11 +715,16 @@ function BrowserWindow() {
           ),
         )}
       </div>
-      <div className={s.browserAgentCursor}>
-        <svg viewBox="0 0 16 20">
+      <div
+        className={s.browserAgentCursor}
+        style={{ "--cursor-accent": palettes.sage.color } as CSSProperties}
+      >
+        <svg viewBox="0 0 16 20" aria-hidden="true">
           <path d="M1 1v15l4-4 3 6 3-1-3-6h6Z" />
         </svg>
-        <span>Sage</span>
+        <span>
+          <Portrait agent="sage" size={20} /> Sage
+        </span>
       </div>
     </div>
   );
@@ -1123,7 +1129,7 @@ function Orbit() {
               <span className={s.orbitTool}>
                 <ToolIcon name={n.tool} />
               </span>
-              <span className={s.orbitCompanion}>
+              <span className={s.orbitCompanion} data-portrait-studio>
                 <Portrait
                   agent={ids[i % 6]}
                   state={i % 3 === 0 ? "working" : "idle"}
@@ -1279,6 +1285,13 @@ function Stories() {
           </blockquote>
           <figcaption>
             <div>
+              <Image
+                className={s.mobileStoryPortrait}
+                src={adityaPortrait}
+                alt=""
+                width={64}
+                height={64}
+              />
               <strong>{featured.name}</strong>
               <span>{featured.role}</span>
             </div>
