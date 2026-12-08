@@ -23,6 +23,7 @@ export type AgentCharacterProps = {
   size?: number;
   className?: string;
   decorative?: boolean;
+  fitPortrait?: boolean;
 };
 
 export function AgentCharacter({
@@ -37,6 +38,7 @@ export function AgentCharacter({
   size = 220,
   className,
   decorative = false,
+  fitPortrait = false,
 }: AgentCharacterProps) {
   const id = useId();
   const [initialState] = useState(state);
@@ -57,8 +59,9 @@ export function AgentCharacter({
         id,
         state: initialState,
         detail,
+        fitPortrait,
       }),
-    [agent, config, accessory, tactile, id, initialState, detail],
+    [agent, config, accessory, tactile, id, initialState, detail, fitPortrait],
   );
   useEffect(() => {
     if (!element.current) return;

@@ -60,7 +60,11 @@ export function heroMetrics(width: number, height: number) {
     compact ? fit(fit(width / 2)) : Math.min(width, height) * 0.345,
     Math.max(height / 2 - 120, 150),
   );
-  return { compact, count, radius, size: size(radius) };
+  const cardSize = size(radius);
+  // The short landscape stage is wider than it is tall. Keep the top and
+  // bottom cards inside it through breathing and pointer magnification.
+  const verticalRadius = Math.min(radius, Math.max(0, height / 2 - cardSize * 0.6 - 4) / 1.045);
+  return { compact, count, radius, verticalRadius, size: cardSize };
 }
 export function heroCard(
   index: number,
@@ -69,12 +73,12 @@ export function heroCard(
   seconds: number,
   progress: number,
 ) {
-  const { compact, count, radius, size } = heroMetrics(width, height);
+  const { compact, count, radius, verticalRadius, size } = heroMetrics(width, height);
   const a = (index / count) * Math.PI * 2 - Math.PI / 2 + seconds * 0.085;
   const breath =
     1 + 0.035 * Math.sin(seconds * 1.35) + 0.01 * Math.sin(seconds * 0.45);
   const rx = width / 2 + Math.cos(a) * radius * breath,
-    ry = height / 2 + Math.sin(a) * radius * breath;
+    ry = height / 2 + Math.sin(a) * verticalRadius * breath;
   const target = (compact ? narrow : wide)[index];
   const seed = random(index + 100),
     targetSize = Math.round(
@@ -147,14 +151,14 @@ export function computerState(progress: number, compact: boolean) {
   };
 }
 export const orbitNodes = [
-  { tool: "pulse", seq: 5, x: -150, y: -8 },
-  { tool: "twilio", seq: 4, x: -102, y: -112 },
-  { tool: "eclinicalworks", seq: 3, x: 0, y: -150 },
-  { tool: "athena", seq: 2, x: 102, y: -112 },
-  { tool: "epic", seq: 1, x: 150, y: -8 },
-  { tool: "salesforce", seq: 0, x: 105, y: 95 },
-  { tool: "availity", seq: 6, x: -102, y: 95 },
-  { tool: "more", seq: 7, x: 0, y: 142 },
+  { tool: "pulse", agent: "tess", seq: 5, x: -150, y: -8 },
+  { tool: "twilio", agent: "arlo", seq: 4, x: -102, y: -112 },
+  { tool: "eclinicalworks", agent: "nell", seq: 3, x: 0, y: -150 },
+  { tool: "athena", agent: "juno", seq: 2, x: 102, y: -112 },
+  { tool: "epic", agent: "remy", seq: 1, x: 150, y: -8 },
+  { tool: "salesforce", agent: "otto", seq: 0, x: 105, y: 95 },
+  { tool: "availity", agent: "lux", seq: 6, x: -102, y: 95 },
+  { tool: "more", agent: "fern", seq: 7, x: 0, y: 142 },
 ] as const;
 export const toolOrder = [
   "salesforce",

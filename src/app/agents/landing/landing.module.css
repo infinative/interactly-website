@@ -24,7 +24,6 @@
   --phone-outgoing: light-dark(#0071ec, #0874e3);
 
   /* Third-party product marks and operating-system controls retain their identity. */
-  --messages-mark: linear-gradient(#5bf06b, #08bd28);
   --window-close: #fb5f57;
   --window-minimize: #febc2e;
   --window-zoom: #29c840;
@@ -280,15 +279,6 @@
 .experience [data-portrait-studio] [data-silhouette] {
   stroke: color-mix(in oklab, currentColor 48%, var(--neutral-23));
 }
-.heroCard > span {
-  position: absolute;
-  /* Frame the whole silhouette, including hats and scarves, with room to move. */
-  width: 130% !important;
-  max-width: none !important;
-  left: 50%;
-  top: 47%;
-  transform: translate(-50%, -50%);
-}
 .heroCenter {
   position: absolute;
   left: 50%;
@@ -321,29 +311,22 @@
   object-fit: contain;
   flex: none;
 }
-.messageIcon {
-  display: inline-flex;
-  width: 24px;
-  height: 24px;
-  background: var(--messages-mark);
-  border-radius: 6px;
-  flex: none;
+.appIcon {
+  border-radius: 22%;
 }
-.messageIcon svg {
-  width: 100%;
-  height: 100%;
-}
-.chatOn .toolIcon,
-.chatOn .messageIcon {
+.chatOn .toolIcon {
   width: 20px;
   height: 20px;
 }
-.worksWith {
+.heroFootnotes {
   position: absolute;
-  bottom: 28px;
   right: 32px;
+  bottom: 28px;
+}
+.worksWith {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 14px;
   font-size: 12px;
   color: var(--muted-foreground);
@@ -437,8 +420,7 @@
   gap: 10px;
   margin: 0 0 1px;
 }
-.badges .toolIcon,
-.badges .messageIcon {
+.badges .toolIcon {
   width: 24px;
   height: 24px;
 }
@@ -1128,6 +1110,15 @@
   width: 48px;
   height: 48px;
   background: var(--portrait-studio);
+}
+/* The character fills its card or circle through the fitted SVG viewport. */
+.heroCard > span,
+.orbitCompanion .portrait > span {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
+  transform: none;
 }
 .orbitScene[data-team="true"] .orbitNode {
   --node-scale: 1.35;
@@ -2074,28 +2065,6 @@
     font-size: 14px;
     line-height: 20px;
   }
-  .heroCenter .chatOn {
-    position: absolute;
-    top: calc((var(--scene-height) * 0.5) - 10px);
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font-size: 12px;
-    gap: 10px;
-  }
-  .worksWith {
-    bottom: 18px;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    gap: 10px;
-    font-size: 11px;
-  }
-  .worksWith .toolIcon {
-    width: 16px;
-    height: 16px;
-  }
   .intro {
     font-size: 22px;
     line-height: 30.8px;
@@ -2458,9 +2427,6 @@
 .heroCenter {
   gap: 30px;
 }
-.heroCenter .chatOn {
-  margin-top: -10px;
-}
 .sceneCopy p {
   max-width: 100%;
 }
@@ -2485,8 +2451,7 @@
   line-height: 18px;
   font-weight: 500;
 }
-.badges .toolIcon,
-.badges .messageIcon {
+.badges .toolIcon {
   width: 16px;
   height: 16px;
   opacity: 0.8;
@@ -3070,10 +3035,6 @@
   }
 }
 @media (max-width: 600px) {
-  .heroCenter .chatOn {
-    margin-top: 0;
-    top: calc((var(--scene-height) * 0.5) - 4px);
-  }
   .heroCenter {
     gap: 30px;
   }
@@ -3432,25 +3393,6 @@
     padding: 8px 22px;
     min-width: 203px;
   }
-  .heroCenter .chatOn {
-    top: calc((var(--scene-height) * 0.5) - 40px);
-    font-size: 14px;
-    gap: 12px;
-  }
-  .heroCenter .chatOn .toolIcon,
-  .heroCenter .chatOn .messageIcon {
-    width: 22px;
-    height: 22px;
-  }
-  .worksWith {
-    bottom: 40px;
-    font-size: 13px;
-    gap: 12px;
-  }
-  .worksWith .toolIcon {
-    width: 18px;
-    height: 18px;
-  }
   .toolPreview {
     left: 50%;
     right: auto;
@@ -3469,10 +3411,6 @@
     min-width: 184px;
     padding-inline: 16px;
     font-size: 14px;
-  }
-  .worksWith {
-    gap: 10px;
-    font-size: 11px;
   }
 }
 .desktopNav {
@@ -4101,17 +4039,14 @@
 .mobileChannels {
   display: none;
 }
-.channelIcon {
+.pulseIcon {
   display: inline-grid;
   place-items: center;
   border-radius: 6px;
-  background: var(--secondary-45);
   color: var(--neutral-100);
-}
-.channelIcon[data-channel="pulse"] {
   background: var(--primary-44);
 }
-.channelIcon > svg {
+.pulseIcon > svg {
   width: 66%;
   height: 66%;
   stroke-width: 2;
@@ -4461,30 +4396,31 @@
   .heroCenter .chatOn {
     display: none;
   }
+  .heroFootnotes {
+    inset-inline: 12px;
+    bottom: max(40px, env(safe-area-inset-bottom));
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+  }
   .mobileChannels {
     display: block;
-    position: absolute;
-    bottom: 78px;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
   }
-  .mobileChannels .chatOn {
-    gap: 10px;
-    font-size: 12px;
-  }
+  .mobileChannels .chatOn,
   .worksWith {
-    bottom: 40px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
+    gap: clamp(7px, calc(8vw - 16px), 14px);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: .04em;
     white-space: nowrap;
-    gap: 10px;
-    font-size: 11px;
+  }
+  .mobileChannels .toolIcon {
+    width: 22px;
+    height: 22px;
   }
   .worksWith .toolIcon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
   .intro {
     width: 72%;
@@ -4502,8 +4438,31 @@
     padding: 10px 18px;
     font-size: 14px;
   }
+}
+@media (max-width: 820px) and (max-height: 500px) and (orientation: landscape) {
+  .heroFootnotes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px clamp(12px, 3vw, 24px);
+    bottom: max(clamp(4px, calc(3vw - 8px), 10px), env(safe-area-inset-bottom));
+  }
+  .mobileChannels .chatOn,
   .worksWith {
-    gap: 8px;
+    gap: clamp(4px, calc(4vw - 14px), 14px);
+    font-size: clamp(12px, 2.4vw, 14px);
+  }
+}
+@media (max-width: 820px) and (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    --hero-footer-space: 48px;
+  }
+  .heroCards {
+    bottom: var(--hero-footer-space);
+  }
+  .heroCenter {
+    top: calc((100% - var(--hero-footer-space)) / 2);
   }
 }
 .introAccessible {
@@ -4532,29 +4491,6 @@
   .nav .brand > svg {
     width: 24px;
     height: 24px;
-  }
-  .mobileChannels .chatOn {
-    font-size: 14px;
-    gap: 12px;
-  }
-  .mobileChannels .toolIcon,
-  .mobileChannels .messageIcon {
-    width: 22px;
-    height: 22px;
-  }
-  .worksWith {
-    font-size: 13px;
-    gap: 12px;
-  }
-  .worksWith .toolIcon {
-    width: 18px;
-    height: 18px;
-  }
-}
-@media (max-width: 360px) {
-  .worksWith {
-    gap: 8px;
-    font-size: 11px;
   }
 }
 .experience[data-motion-ready="true"] [data-reveal] {

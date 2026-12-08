@@ -169,6 +169,16 @@ export function poseAttributes(
   };
 }
 
+// Frame the existing artwork using its native silhouette and accessory extents.
+function portraitViewBox(agent: AgentDefinition, wardrobe: AgentDefinition["wardrobe"]) {
+  const headTop = { none: Infinity, cap: 29, beret: 20, beanie: 13, headphones: 40 };
+  const contour = Array.from({ length: 48 }, (_, i) => point(i * Math.PI / 24, agent.shape));
+  const top = Math.min(headTop[wardrobe.head], ...contour.map(([, y]) => y));
+  const bottom = Math.max(wardrobe.neck === "scarf" ? 188 : 0, ...contour.map(([, y]) => y));
+  const halfWidth = Math.max(wardrobe.head === "headphones" ? 60 : 0, ...contour.map(([x]) => Math.abs(x - 100))) + 6;
+  return [100 - halfWidth, top - 8, halfWidth * 2, bottom - top + 16].map(n).join(" ");
+}
+
 export type SvgOptions = {
   agent?: AgentId;
   accessory?: Accessory;
@@ -178,6 +188,7 @@ export type SvgOptions = {
   animated?: boolean;
   config?: CharacterConfig;
   detail?: "full" | "compact";
+  fitPortrait?: boolean;
 };
 export function characterSvg({
   agent: id = "pip",
@@ -188,10 +199,11 @@ export function characterSvg({
   animated = false,
   config,
   detail = "full",
+  fitPortrait = false,
 }: SvgOptions = {}) {
   const agent = resolveCharacter(id, config);
   const textured =
-    (tactile ?? config?.material !== "smooth") && detail === "full";
+    (tactile ?? agent.material === "felt") && detail === "full";
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "") || "interactly-agent";
   const shape = bodyPath(agent.shape);
   const fur = textured ? fibers(agent) : { edge: "", light: "", dark: "" };
@@ -246,7 +258,10 @@ export function characterSvg({
       "attention",
       `<circle cx="156" cy="48" r="10" fill="${agent.accent}"/><path d="M156 43V49M156 53h.01" fill="none" stroke="${agent.light}" stroke-width="2.5" stroke-linecap="round"/>`,
     );
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 200 210" id="${uid}" fill="none" role="img" aria-labelledby="${uid}-title"><title id="${uid}-title">${escape(agent.name)} — ${escape(stateDetails[state].label)}</title><defs><radialGradient data-felt="" color="${agent.color}" id="${uid}-felt" cx="31%" cy="22%" r="88%"><stop stop-color="${agent.light}"/><stop offset=".6" stop-color="${agent.color}"/><stop offset="1" stop-color="${agent.dark}"/></radialGradient><radialGradient id="${uid}-shade" cx="38%" cy="30%" r="74%"><stop offset=".63" stop-color="${agent.dark}" stop-opacity="0"/><stop offset="1" stop-color="${agent.dark}" stop-opacity=".16"/></radialGradient><linearGradient id="${uid}-eye" x2="0" y2="1"><stop stop-color="#3b3545"/><stop offset="1" stop-color="#242130"/></linearGradient><clipPath id="${uid}-clip"><path d="${shape}"/></clipPath></defs>${group("lift", group("turn", group("squash", body + face + group("facewear", accessoryMarkup(wardrobe.face, agent.accent)) + group("headwear", accessoryMarkup(wardrobe.head, agent.accent)) + group("neckwear", accessoryMarkup(wardrobe.neck, agent.accent)) + cues)))}</svg>`;
+  const frame = fitPortrait
+    ? `viewBox="${portraitViewBox(agent, wardrobe)}" preserveAspectRatio="xMidYMax meet"`
+    : 'viewBox="0 0 200 210"';
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" ${frame} id="${uid}" fill="none" role="img" aria-labelledby="${uid}-title"><title id="${uid}-title">${escape(agent.name)} — ${escape(stateDetails[state].label)}</title><defs><radialGradient data-felt="" color="${agent.color}" id="${uid}-felt" cx="31%" cy="22%" r="88%"><stop stop-color="${agent.light}"/><stop offset=".6" stop-color="${agent.color}"/><stop offset="1" stop-color="${agent.dark}"/></radialGradient><radialGradient id="${uid}-shade" cx="38%" cy="30%" r="74%"><stop offset=".63" stop-color="${agent.dark}" stop-opacity="0"/><stop offset="1" stop-color="${agent.dark}" stop-opacity=".16"/></radialGradient><linearGradient id="${uid}-eye" x2="0" y2="1"><stop stop-color="#3b3545"/><stop offset="1" stop-color="#242130"/></linearGradient><clipPath id="${uid}-clip"><path d="${shape}"/></clipPath></defs>${group("lift", group("turn", group("squash", body + face + group("facewear", accessoryMarkup(wardrobe.face, agent.accent)) + group("headwear", accessoryMarkup(wardrobe.head, agent.accent)) + group("neckwear", accessoryMarkup(wardrobe.neck, agent.accent)) + cues)))}</svg>`;
   if (animated)
     svg = addAnimation(svg, state, agent.seed, uid, agent.personality);
   return svg;

@@ -20,6 +20,7 @@ export function mountLanding(root: HTMLElement, surface: HTMLElement = root) {
   const all = <T extends HTMLElement = HTMLElement>(selector: string) =>
     Array.from(root.querySelectorAll<T>(selector));
   const hero = find('[data-scene="hero"]'),
+    heroCards = find("[data-hero-cards]"),
     phone = find('[data-scene="phone"]'),
     computer = find('[data-scene="computer"]'),
     orbit = find('[data-scene="orbit"]');
@@ -42,6 +43,7 @@ export function mountLanding(root: HTMLElement, surface: HTMLElement = root) {
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   let width = 0,
     height = 0,
+    heroHeight = 0,
     frame = 0,
     dirty = true,
     disposed = false,
@@ -77,6 +79,7 @@ export function mountLanding(root: HTMLElement, surface: HTMLElement = root) {
   const measure = () => {
     width = root.clientWidth;
     height = root.clientHeight;
+    heroHeight = heroCards.clientHeight;
     const top = root.getBoundingClientRect().top,
       scroll = root.scrollTop;
     boxes = Object.fromEntries(
@@ -121,11 +124,11 @@ export function mountLanding(root: HTMLElement, surface: HTMLElement = root) {
       scroll < boxes.orbit.top + boxes.orbit.height &&
       scroll + height > boxes.orbit.top;
     if (heroVisible || dirty) {
-      const metrics = heroMetrics(width, height);
+      const metrics = heroMetrics(width, heroHeight);
       cards.forEach((card, i) => {
         card.hidden = i >= metrics.count;
         if (card.hidden) return;
-        const c = heroCard(i, width, height, seconds, reduced ? 0 : hp);
+        const c = heroCard(i, width, heroHeight, seconds, reduced ? 0 : hp);
         const enter = reduced ? 1 : clamp((seconds - 1.15 - i * 0.044) / 0.95);
         const eased =
           1 + 2.1 * Math.pow(enter - 1, 3) + 1.1 * Math.pow(enter - 1, 2);

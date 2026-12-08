@@ -45,6 +45,9 @@ test("opening ring fits narrow screens through a complete rotation", () => {
   for (const [width, height] of [
     [320, 568],
     [390, 844],
+    [320, 164],
+    [667, 259],
+    [812, 259],
     [600, 800],
     [768, 1024],
     [1280, 720],
@@ -57,6 +60,8 @@ test("opening ring fits narrow screens through a complete rotation", () => {
         const p = heroCard(i, width, height, t, 0);
         assert.ok(p.x - (p.size * 0.83) / 2 >= 0, `${width}px left edge`);
         assert.ok(p.x + (p.size * 0.83) / 2 <= width, `${width}px right edge`);
+        assert.ok(p.y - p.size / 2 >= 0, `${height}px top edge`);
+        assert.ok(p.y + p.size / 2 <= height, `${height}px bottom edge`);
       }
   }
 });

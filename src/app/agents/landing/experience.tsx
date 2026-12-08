@@ -33,13 +33,10 @@ import {
   List,
   Grid2X2,
   Maximize2,
-  Phone as PhoneIcon,
-  Mail,
 } from "lucide-react";
 import {
   AgentCharacter,
   agents,
-  configFor,
   palettes,
   type AgentId,
   type AgentState,
@@ -50,29 +47,12 @@ import { orbitNodes, toolOrder, teamRequests } from "./geometry";
 import s from "./landing.module.css";
 
 const Assets = createContext("");
-const ids: AgentId[] = ["pip", "milo", "sage", "cleo", "rue", "sol"];
-const heroRecipes = Array.from({ length: 16 }, (_, i) => ({
-  ...configFor(ids[i % 6]),
-  seed: 12 + i * 17,
-  ...(i > 5
-    ? {
-        palette: (
-          [
-            "mint",
-            "oat",
-            "peach",
-            "rose",
-            "sky",
-            "honey",
-            "sage",
-            "lavender",
-            "mint",
-            "oat",
-          ] as const
-        )[i - 6],
-      }
-    : {}),
-}));
+const notifications = [
+  { agent: "kit", text: "Your morning handoff is ready.", detail: "Today’s next steps, in one place" },
+  { agent: "milo", text: "Three referrals are ready for intake.", detail: "Intake documents organized" },
+  { agent: "sage", text: "Tomorrow’s visit briefs are prepared.", detail: "Three visits, ready for your team" },
+  { agent: "cleo", text: "Follow-up drafts are ready to review.", detail: "Your team approves the next step" },
+] as const;
 const iconFiles: Record<string, string> = {
   epic: "integrations/epic.png",
   athena: "integrations/athena.png",
@@ -89,56 +69,45 @@ const toolLabels: Record<string, string> = {
   twilio: "Twilio",
   availity: "Availity",
   pulse: "Interactly Pulse",
-  sms: "SMS",
-  voice: "Voice",
-  mail: "Email",
+};
+const channelApps: Record<string, string> = {
+  voice: "Phone",
+  mail: "Mail",
+  sms: "Messages",
 };
 function ToolIcon({
   name,
   className = "",
+  decorative = false,
 }: {
   name: string;
   className?: string;
+  decorative?: boolean;
 }) {
   const base = useContext(Assets);
-  if (iconFiles[name])
+  const app = channelApps[name];
+  const file = app ? `channels/${app.toLowerCase()}.png` : iconFiles[name];
+  const label = app ?? toolLabels[name];
+  if (file)
     return (
       <img
-        className={`${s.toolIcon} ${className}`}
-        src={`${base}/${iconFiles[name]}`}
-        alt=""
+        className={`${s.toolIcon} ${app ? s.appIcon : ""} ${className}`}
+        src={`${base}/${file}`}
+        alt={decorative ? "" : label}
         width="24"
         height="24"
-        title={toolLabels[name]}
+        title={decorative ? undefined : label}
       />
     );
-  if (name === "sms")
-    return (
-      <span className={`${s.messageIcon} ${className}`} title="SMS">
-        <svg viewBox="0 0 24 24">
-          <path
-            fill="var(--neutral-100)"
-            d="M12 4C6.5 4 3 7 3 11.2c0 2.5 1.3 4.3 3.3 5.6l-.8 3.1 3.9-1.9c.8.2 1.7.3 2.6.3 5.5 0 9-2.9 9-7.1S17.5 4 12 4Z"
-          />
-        </svg>
-      </span>
-    );
-  const Icon =
-    name === "voice"
-      ? PhoneIcon
-      : name === "mail"
-        ? Mail
-        : name === "pulse"
-          ? Layers2
-          : null;
-  if (Icon)
+  if (name === "pulse")
     return (
       <span
-        className={`${s.channelIcon} ${s.toolIcon} ${className}`}
-        data-channel={name}
-        title={toolLabels[name]}
+        className={`${s.pulseIcon} ${s.toolIcon} ${className}`}
+        role={decorative ? undefined : "img"}
+        aria-label={decorative ? undefined : label}
+        aria-hidden={decorative || undefined}
       >
-        <Icon aria-hidden="true" />
+        <Layers2 aria-hidden="true" />
       </span>
     );
 
@@ -180,15 +149,17 @@ function Portrait({
   state = "idle",
   className = "",
   size = 64,
+  fitPortrait = false,
 }: {
   agent?: AgentId;
   state?: AgentState;
   className?: string;
   size?: number;
+  fitPortrait?: boolean;
 }) {
   return (
     <span className={`${s.portrait} ${className}`}>
-      <AgentCharacter agent={agent} state={state} size={size} decorative />
+      <AgentCharacter agent={agent} state={state} size={size} fitPortrait={fitPortrait} decorative />
     </span>
   );
 }
@@ -206,6 +177,7 @@ function Channels() {
   );
 }
 function Hero() {
+  const base = useContext(Assets);
   return (
     <section
       className={s.hero}
@@ -213,10 +185,10 @@ function Hero() {
       aria-labelledby="agents-title"
     >
       <div className={s.sticky}>
-        <div className={s.heroCards} aria-hidden="true">
-          {heroRecipes.map((config, i) => (
-            <div key={i} className={s.heroCard} data-hero-card data-portrait-studio>
-              <AgentCharacter config={config} size={64} decorative />
+        <div className={s.heroCards} data-hero-cards aria-hidden="true">
+          {agents.map((agent) => (
+            <div key={agent.id} className={s.heroCard} data-hero-card data-portrait-studio>
+              <AgentCharacter agent={agent.id} size={64} fitPortrait decorative />
             </div>
           ))}
         </div>
@@ -243,17 +215,25 @@ function Hero() {
             </Fragment>
           ))}
         </p>
-        <div className={s.mobileChannels} data-hero-footer>
-          <Channels />
-        </div>
-        <div className={s.worksWith} data-hero-footer>
-          <span>Works with</span>
-          {["epic", "athena", "eclinicalworks", "salesforce", "twilio"].map(
-            (name) => (
-              <ToolIcon name={name} key={name} />
-            ),
-          )}
-          <span>+ your tools</span>
+        <div className={s.heroFootnotes} data-hero-footer>
+          <div className={s.mobileChannels}>
+            <Channels />
+          </div>
+          <div className={s.worksWith}>
+            <span>Works with</span>
+            {["epic", "athena", "eclinicalworks", "salesforce", "twilio"].map((name) => (
+              <img
+                key={name}
+                className={s.toolIcon}
+                src={`${base}/integrations/marks/${name}.png`}
+                alt={toolLabels[name]}
+                title={toolLabels[name]}
+                width={20}
+                height={20}
+              />
+            ))}
+            <span>+ more</span>
+          </div>
         </div>
       </div>
     </section>
@@ -291,7 +271,7 @@ function Copy({
             ["mail", "Email"],
           ].map(([name, label]) => (
             <span key={name}>
-              <ToolIcon name={name} />
+              <ToolIcon name={name} decorative />
               {label}
             </span>
           ))}
@@ -537,34 +517,20 @@ function Phone() {
                 ))}
                 <div className={s.lockScreen}>
                   <div className={s.notifications}>
-                    {[
-                      "Your morning handoff is ready.",
-                      "Three referrals are ready for intake.",
-                      "Tomorrow’s visit briefs are prepared.",
-                      "Follow-up drafts are ready to review.",
-                    ].map((text, i) => (
+                    {notifications.map(({ agent, text, detail }, i) => (
                       <div
                         key={text}
                         data-notification={i}
                         className={s.notification}
                       >
-                        <Portrait agent={ids[i]} size={40} />
+                        <Portrait agent={agent} size={40} />
                         <div>
                           <strong>
-                            {agents[i].name}
+                            {agents.find((person) => person.id === agent)?.name}
                             <span>now</span>
                           </strong>
                           <p>{text}</p>
-                          <small>
-                            {
-                              [
-                                "Today’s next steps, in one place",
-                                "Intake documents organized",
-                                "Three visits, ready for your team",
-                                "Your team approves the next step",
-                              ][i]
-                            }
-                          </small>
+                          <small>{detail}</small>
                         </div>
                       </div>
                     ))}
@@ -686,7 +652,7 @@ function BrowserWindow() {
     >
       <div className={s.browserTabs}>
         <span>
-          <ToolIcon name="pulse" />
+          <ToolIcon name="pulse" decorative />
           Pulse <X size={9} />
         </span>
         <span>Referral queue</span>
@@ -860,7 +826,7 @@ function ToolPreview({ tool }: { tool: string }) {
     >
       <div className={s.previewTitle}>
         <span>
-          <ToolIcon name={tool} />
+          <ToolIcon name={tool} decorative />
           {toolLabels[tool]}
         </span>
       </div>
@@ -932,17 +898,15 @@ function ToolPreview({ tool }: { tool: string }) {
                 ))}
               </aside>
               <div>
-                {[
-                  "Follow-up visit",
-                  "New patient intake",
-                  "Care team check-in",
-                ].map((text, i) => (
+                {([
+                  ["Follow-up visit", "9:00–9:30", "cleo"],
+                  ["New patient intake", "10:00–10:45", "milo"],
+                  ["Care team check-in", "11:00–11:15", "sol"],
+                ] as const).map(([text, time, agent]) => (
                   <div key={text}>
                     <strong>{text}</strong>
-                    <span>
-                      {["9:00–9:30", "10:00–10:45", "11:00–11:15"][i]}
-                    </span>
-                    <Portrait agent={ids[i]} size={18} />
+                    <span>{time}</span>
+                    <Portrait agent={agent} size={18} />
                   </div>
                 ))}
               </div>
@@ -1131,9 +1095,10 @@ function Orbit() {
               </span>
               <span className={s.orbitCompanion} data-portrait-studio>
                 <Portrait
-                  agent={ids[i % 6]}
+                  agent={n.agent}
                   state={i % 3 === 0 ? "working" : "idle"}
                   size={48}
+                  fitPortrait
                 />
               </span>
             </div>
@@ -1145,7 +1110,7 @@ function Orbit() {
               data-team-request={i}
               aria-hidden="true"
             >
-              <Portrait agent={ids[(i + 2) % ids.length]} size={24} />
+              <Portrait agent={orbitNodes[request.dot].agent} size={24} />
               <span>{request.text}</span>
               <time>{request.at}</time>
             </div>
@@ -1202,14 +1167,14 @@ const templates = [
     tools: ["availity", "salesforce"],
   },
   {
-    id: "sage",
+    id: "kit",
     name: "Morning handoff",
     description:
       "Bring open questions, updates, and next steps into one clear team summary.",
     tools: ["epic", "pulse"],
   },
   {
-    id: "milo",
+    id: "wren",
     name: "Document coordination",
     description:
       "Organize incoming documents and flag what’s missing before the next handoff.",

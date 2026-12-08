@@ -72,5 +72,48 @@
     "source": "https://cdn.prod.website-files.com/68b01d22dafb7060db875f76/6a48de65088ffb1e4456caf6_Epic.png",
     "catalog": "https://www.interactly.ai/integrations",
     "bytes": 9174
+  },
+  {
+    "file": "channels/phone.png",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/68/84/a36884f9-3c1d-7424-aa64-eb9523b99c33/phoneCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png",
+    "catalog": "https://apps.apple.com/us/app/phone/id1146562108",
+    "bytes": 14395
+  },
+  {
+    "file": "channels/mail.png",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6e/20/b2/6e20b217-8f80-9b20-136f-50ee09e2937c/mailCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png",
+    "catalog": "https://apps.apple.com/us/app/mail/id1108187098",
+    "bytes": 9944
+  },
+  {
+    "file": "channels/messages.png",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fc/8d/32/fc8d32a0-86a7-83d8-7045-57b4b3e71a0b/messagesCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png",
+    "catalog": "https://apps.apple.com/us/app/messages/id1146560473",
+    "bytes": 14650
+  },
+  {
+    "file": "integrations/marks/epic.png",
+    "source": "https://www.epic.com/favicon.ico?favicon.1yp9yjd-_y3-b.ico",
+    "bytes": 1115
+  },
+  {
+    "file": "integrations/marks/athena.png",
+    "source": "https://www.athenahealth.com/resources_ahcom/11cd2d351789a9ff88ca.png",
+    "bytes": 6934
+  },
+  {
+    "file": "integrations/marks/eclinicalworks.png",
+    "source": "https://www.eclinicalworks.com/wp-content/uploads/2024/02/favicon_new.png",
+    "bytes": 747
+  },
+  {
+    "file": "integrations/marks/salesforce.png",
+    "source": "https://www.salesforce.com/c2/public/app/favicon.ico",
+    "bytes": 637
+  },
+  {
+    "file": "integrations/marks/twilio.png",
+    "source": "https://www.twilio.com/content/dam/twilio-com/core-assets/social/favicon-32x32.png",
+    "bytes": 1611
   }
 ]

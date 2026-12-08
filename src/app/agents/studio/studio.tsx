@@ -276,7 +276,7 @@ export function AgentStudio({
             </p>
             <h2 id="cast-title">Meet the companions.</h2>
           </div>
-          <p>Six starting identities. All respond to the selected state.</p>
+          <p>Choose a companion to try it in the studio.</p>
         </div>
         <div className={styles.cast}>
           {agents.map((a) => (
@@ -294,7 +294,6 @@ export function AgentStudio({
                 agent={a.id}
                 state={state}
                 size={140}
-                tactile={tactile}
                 playing={playing}
                 reducedMotion={reduced}
                 decorative

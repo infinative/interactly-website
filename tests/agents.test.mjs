@@ -44,6 +44,35 @@ const {
 const { getPose, blendPose } = require(join(output, "motion.js"));
 const { characterSvg, poseAttributes } = require(join(output, "svg.js"));
 
+test("named companions use distinct Studio recipes and framing preserves the original artwork", () => {
+  assert.equal(agents.length, 16);
+  assert.equal(new Set(agents.map(({id}) => id)).size, agents.length);
+  const identities = new Set();
+  const silhouettesAndColors = new Set();
+  for (const agent of agents) {
+    const recipe = configFor(agent.id);
+    const options = { id: "identity", detail: "compact" };
+    const byName = characterSvg({ agent: agent.id, ...options });
+    const imported = parseCharacterConfig(JSON.parse(JSON.stringify(recipe)));
+    assert.equal(byName, characterSvg({ config: imported, ...options }));
+    identities.add(JSON.stringify([recipe.shape, recipe.palette, recipe.wardrobe]));
+    silhouettesAndColors.add(JSON.stringify([recipe.shape, recipe.palette]));
+    const portrait = characterSvg({ agent: agent.id, ...options, fitPortrait: true });
+    // Only the root viewport may change between a portrait and a Studio export.
+    assert.equal(portrait.slice(portrait.indexOf(">")), byName.slice(byName.indexOf(">")));
+  }
+  assert.equal(identities.size, agents.length);
+  assert.equal(silhouettesAndColors.size, agents.length);
+  assert.deepEqual(agents.slice(0, 6).map(({id}) => {
+    const {shape, palette, seed} = configFor(id);
+    return [id, shape, palette, seed];
+  }), [
+    ["pip", "pebble", "lavender", 12], ["milo", "bean", "sky", 28],
+    ["sage", "cushion", "sage", 46], ["cleo", "pear", "peach", 62],
+    ["rue", "cloud", "rose", 79], ["sol", "bloom", "honey", 91],
+  ]);
+});
+
 test("recipes round-trip; unsupported and malformed imports are rejected", () => {
   for (const agent of agents) {
     const c = configFor(agent.id);
