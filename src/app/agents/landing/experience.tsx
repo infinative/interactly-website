@@ -116,7 +116,7 @@ function ToolIcon({
       <span className={`${s.messageIcon} ${className}`} title="SMS">
         <svg viewBox="0 0 24 24">
           <path
-            fill="white"
+            fill="var(--neutral-100)"
             d="M12 4C6.5 4 3 7 3 11.2c0 2.5 1.3 4.3 3.3 5.6l-.8 3.1 3.9-1.9c.8.2 1.7.3 2.6.3 5.5 0 9-2.9 9-7.1S17.5 4 12 4Z"
           />
         </svg>
@@ -519,19 +519,14 @@ function Phone() {
           </div>
           <div className={s.phoneArt}>
             <div className={s.phoneCanvas}>
-              <picture>
-                <source
-                  srcSet={`${base}/phone-base-dark.webp`}
-                  media="(prefers-color-scheme: dark)"
-                />
-                <img
-                  src={`${base}/phone-base.webp`}
-                  alt=""
-                  width="648"
-                  height="640"
-                  className={s.phoneBase}
-                />
-              </picture>
+              <div
+                aria-hidden="true"
+                className={s.phoneBase}
+                style={{
+                  "--phone-light-image": `url("${base}/phone-base.webp")`,
+                  "--phone-dark-image": `url("${base}/phone-base-dark.webp")`,
+                } as CSSProperties}
+              />
               <div
                 className={s.phoneScreen}
                 aria-label="Example conversation with Milo"
@@ -644,10 +639,10 @@ function FileWindow() {
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path
                   d="M10 4a3 3 0 0 1 3-3h19l13 13v30a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3Z"
-                  fill="#fff"
-                  stroke="#aaa"
+                  fill="var(--card)"
+                  stroke="var(--input)"
                 />
-                <path d="M32 1v10q0 4 4 4h9" fill="none" stroke="#aaa" />
+                <path d="M32 1v10q0 4 4 4h9" fill="none" stroke="var(--input)" />
                 <rect
                   x="1"
                   y="22"
@@ -656,10 +651,10 @@ function FileWindow() {
                   rx="2"
                   fill={
                     f.kind === "PDF"
-                      ? "#d92d20"
+                      ? "var(--secondary-42)"
                       : f.kind === "CSV"
-                        ? "#079455"
-                        : "#475467"
+                        ? "var(--primary-40)"
+                        : "var(--neutral-35)"
                   }
                 />
                 <text
@@ -668,7 +663,7 @@ function FileWindow() {
                   textAnchor="middle"
                   fontSize="13"
                   fontWeight="700"
-                  fill="white"
+                  fill="var(--neutral-100)"
                 >
                   {f.kind}
                 </text>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { SiteNavbar } from "@/components/site-nav/site-navbar";
@@ -28,12 +29,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SiteShell navbar={<SiteNavbar />} footer={<SiteFooter />}>
-          {children}
-        </SiteShell>
+        <ThemeProvider attribute="data-theme" storageKey="interactly-appearance" defaultTheme="system" enableSystem>
+          <SiteShell navbar={<SiteNavbar />} footer={<SiteFooter />}>
+            {children}
+          </SiteShell>
+        </ThemeProvider>
       </body>
     </html>
   );

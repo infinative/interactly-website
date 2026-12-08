@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ColorFoundations } from "@/design-system/colors/color-foundations";
 import { AgentCharacter } from "@/design-system/agents";
 import styles from "@/app/agents/studio/studio.module.css";
 export const metadata: Metadata = {
@@ -24,9 +25,10 @@ export default function DesignSystemPage() {
           and the people behind every task.
         </p>
       </header>
+      <ColorFoundations />
       <Link href="/design-system/agents/" className={styles.libraryCard}>
         <div>
-          <p className={styles.eyebrow}>01 / COMPANIONS</p>
+          <p className={styles.eyebrow}>COMPANIONS</p>
           <h2>A family with personality.</h2>
           <p>
             Shape, color, expression and motion.
@@ -42,9 +44,9 @@ export default function DesignSystemPage() {
         </div>
       </Link>
       <p className={styles.foundationNote}>
-        Interface foundations: semantic color tokens in globals.css, Geist
-        typography, and shadcn/ui components. The companion library extends
-        those foundations with its own identity and motion tokens.
+        Interactly uses Geist typography and shadcn/ui components. The companion
+        library adds character identities and motion. Color roles follow the{" "}
+        <a className="underline underline-offset-4" href="https://vercel.com/geist/colors">Geist color system</a>.
       </p>
     </main>
   );

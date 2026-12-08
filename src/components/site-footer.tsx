@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { ArrowUpRight, Layers2 } from "lucide-react";
 import { demoLink, menuEntries, menus } from "@/components/site-nav/content";
 
@@ -25,6 +26,7 @@ export function SiteFooter() {
               {demoLink.title} <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </div>
+          <ThemeSwitcher />
         </div>
         {menus.map((menu) => (
           <div key={menu.id}>

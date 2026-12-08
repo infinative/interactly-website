@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(var(--neutral-99), var(--neutral-16));
+  --background-subtle: light-dark(var(--neutral-97), var(--neutral-19));
+  --foreground: var(--neutral-text);
+  --card: light-dark(var(--neutral-100), var(--neutral-21));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--primary-fill);
+  --primary-foreground: light-dark(var(--neutral-100), var(--primary-16));
+  --secondary: var(--secondary-surface);
+  --secondary-foreground: var(--secondary-text);
+  --thread: var(--secondary-text-muted);
+  --muted: var(--neutral-surface);
+  --muted-foreground: var(--neutral-text-muted);
+  --accent: var(--neutral-surface-hover);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--secondary-text-muted);
+
+  --border: var(--neutral-border);
+  --input: var(--neutral-border-active);
+  --ring: light-dark(var(--primary-48), var(--primary-77));
+  --shadow-color: light-dark(color-mix(in srgb, var(--neutral-0) 12%, transparent), color-mix(in srgb, var(--neutral-0) 40%, transparent));
+  --scrim: color-mix(in srgb, var(--neutral-0) 50%, transparent);
+
+  --chart-1: var(--primary-fill);
+  --chart-2: var(--secondary-fill);
+  --chart-3: var(--neutral-fill);
+  --chart-4: var(--primary-border-active);
+  --chart-5: var(--secondary-border-active);
+  --sidebar: var(--background-subtle);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

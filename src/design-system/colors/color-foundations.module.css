@@ -1,0 +1,77 @@
+.section {
+  container: color-foundations / inline-size;
+  margin-block: clamp(2.5rem, 5vw, 5rem);
+  color: var(--foreground);
+}
+.section h2, .roles caption { font-weight: 550; letter-spacing: -.035em; }
+.section h2 { font-size: clamp(2rem, 3vw, 3rem); }
+.section > p, .roles small { color: var(--muted-foreground); }
+.scales { margin-block: 1.5rem 2.5rem; border-top: 1px solid var(--border); }
+.scale {
+  display: grid;
+  grid-template-columns: minmax(5rem, .6fr) minmax(0, 3fr) minmax(11rem, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.scale input {
+  width: 100%;
+  height: 2.75rem;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  cursor: pointer;
+}
+.scale input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.15rem; height: 1.75rem;
+  border: 3px solid var(--neutral-100);
+  border-radius: .25rem;
+  background: transparent;
+  box-shadow: 0 0 0 1px var(--neutral-12), inset 0 0 0 1px var(--neutral-12);
+}
+.scale input::-moz-range-thumb {
+  width: .85rem; height: 1.45rem;
+  border: 3px solid var(--neutral-100);
+  border-radius: .25rem;
+  background: transparent;
+  box-shadow: 0 0 0 1px var(--neutral-12), inset 0 0 0 1px var(--neutral-12);
+}
+.scale input:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.scale label, .roles th { font-weight: 550; }
+.scale output { display: flex; gap: .6rem; align-items: center; font-size: .875rem; }
+.scale output small { display: block; color: var(--muted-foreground); font-size: .75rem; }
+.scale output i, .roles i { display: block; width: 1.4rem; height: 1.4rem; border-radius: .2rem; }
+.scale output i { border: 1px solid var(--border); }
+.roles { width: 100%; text-align: left; table-layout: fixed; }
+.roles caption { text-align: left; font-size: 1.5rem; margin-bottom: .75rem; }
+.roles th:first-child { width: 40%; }
+.roles td, .roles th { border-bottom: 1px solid var(--border); padding: .7rem .25rem .7rem 0; }
+.roles thead { color: var(--muted-foreground); font-size: .8rem; }
+.roles small { display: block; font-weight: 400; }
+.roles td > div { display: flex; gap: .15rem; }
+.roles i { flex: 0 1 1.4rem; }
+@media (max-width: 38rem) {
+  .scale { grid-template-columns: 1fr auto; gap: .5rem; }
+  .scale input { grid-row: 2; grid-column: 1 / -1; }
+  .scale output { grid-column: 2; grid-row: 1; }
+  .roles { font-size: .875rem; }
+  .roles th:first-child { width: 32%; }
+}
+
+@container color-foundations (max-width: 19rem) {
+  .scale { grid-template-columns: minmax(0, 1fr); }
+  .scale input, .scale output { grid-column: 1; grid-row: auto; }
+  .scale output { overflow-wrap: anywhere; }
+  .scale output i { flex-shrink: 0; }
+}
+@container color-foundations (max-width: 16rem) {
+  .roles, .roles tbody, .roles tr { display: block; }
+  .roles caption { display: block; }
+  .roles thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .roles th:first-child { display: block; width: auto; }
+  .roles td { display: flex; justify-content: space-between; gap: .4rem; }
+  .roles td::before { content: attr(data-family); }
+  .roles td > div { width: 30%; justify-content: end; }
+}

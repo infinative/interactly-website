@@ -1,7 +1,7 @@
 .section {
-  border-block-start: 1px solid var(--home-rule, var(--border));
-  background: color-mix(in srgb, var(--home-paper, var(--background)) 97%, var(--home-ink, var(--foreground)));
-  color: var(--home-ink, var(--foreground));
+  border-block-start: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--foreground);
 }
 
 .layout {
@@ -32,7 +32,7 @@
   position: relative;
   flex: 0 1 clamp(2rem, 20vw, 7.5rem);
   block-size: 2.5rem;
-  color: var(--home-thread, #bc3d2c);
+  color: var(--thread);
 }
 
 .thread::before,
@@ -68,21 +68,21 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   padding-inline: clamp(0.8rem, 2vw, 1.35rem);
-  border-color: var(--home-thread, #bc3d2c);
+  border-color: var(--thread);
   border-radius: 0.3rem;
-  background: var(--home-paper, var(--background));
-  color: var(--home-ink, var(--foreground));
+  background: var(--background);
+  color: var(--foreground);
   font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
   font-weight: 600;
   transition: background-color 150ms ease;
 }
 
 .actionLane .action:hover {
-  background: color-mix(in srgb, var(--home-paper, var(--background)) 92%, var(--home-thread, #bc3d2c));
+  background: color-mix(in srgb, var(--background) 92%, var(--thread));
 }
 
 .action svg {
-  color: var(--home-thread, #bc3d2c);
+  color: var(--thread);
 }
 
 @container home (min-width: 47rem) {

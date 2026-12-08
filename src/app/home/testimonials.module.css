@@ -1,8 +1,8 @@
 .section {
   padding-block: clamp(2.75rem, 6vw, 6.5rem);
-  border-block-start: 1px solid var(--home-rule, var(--border));
-  background: var(--home-paper, var(--background));
-  color: var(--home-ink, var(--foreground));
+  border-block-start: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
 }
 
 .title {
@@ -19,14 +19,14 @@
   content: "";
   flex: 0 0 clamp(1.1rem, 2vw, 2rem);
   block-size: 2px;
-  background: var(--home-thread, #bc3d2c);
+  background: var(--thread);
 }
 
 .stories {
   display: grid;
   gap: clamp(1.4rem, 4.5vw, 5rem);
   align-items: center;
-  border-block: 1px solid var(--home-rule, var(--border));
+  border-block: 1px solid var(--border);
   padding-block: clamp(1.4rem, 4.5vw, 4rem);
 }
 
@@ -38,7 +38,7 @@
 }
 
 .story + .story {
-  border-block-start: 1px solid var(--home-rule, var(--border));
+  border-block-start: 1px solid var(--border);
   padding-block-start: clamp(1.4rem, 4.5vw, 5rem);
 }
 
@@ -66,7 +66,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 1.4rem;
-  color: color-mix(in srgb, var(--home-ink, var(--foreground)) 73%, var(--home-paper, var(--background)));
+  color: var(--muted-foreground);
   font-size: 0.9375rem;
   line-height: 1.45;
 }
@@ -88,14 +88,14 @@
   inline-size: clamp(3.5rem, 5vw, 4.5rem);
   block-size: auto;
   aspect-ratio: 1;
-  border: 1px solid var(--home-rule, var(--border));
+  border: 1px solid var(--border);
   border-radius: 0.2rem;
   object-fit: cover;
 }
 
 .name {
   display: block;
-  color: var(--home-ink, var(--foreground));
+  color: var(--foreground);
   font-weight: 600;
 }
 
@@ -103,11 +103,11 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;
-  color: var(--home-ink, var(--foreground));
+  color: var(--foreground);
   font-size: 0.9375rem;
   font-weight: 550;
   text-decoration: underline;
-  text-decoration-color: var(--home-thread, #bc3d2c);
+  text-decoration-color: var(--thread);
   text-underline-offset: 0.24em;
 }
 
@@ -118,7 +118,7 @@
 
   .story + .story {
     border-block-start: 0;
-    border-inline-start: 1px solid var(--home-rule, var(--border));
+    border-inline-start: 1px solid var(--border);
     padding-block-start: 0;
     padding-inline-start: clamp(1.4rem, 4.5vw, 5rem);
   }

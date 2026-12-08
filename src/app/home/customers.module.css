@@ -3,7 +3,12 @@
 .section h2 { color: var(--muted-foreground); max-width: 11ch; font-size: 1rem; line-height: 1.35; font-weight: 500; }
 .logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 1.1rem 3.5%; }
 .logos li { display: grid; place-items: center; }
-.logos img { inline-size: min(92%, 8rem); block-size: 2.1rem; object-fit: contain; filter: grayscale(1); }
+.logos img { inline-size: min(92%, 8rem); block-size: 2.1rem; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; }
+/* Screen blends inverted white image mattes into the dark logo strip. */
+:global(html[data-theme="dark"]) .logos img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .logos img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+}
 @container home (max-width: 45em) {
   .section > div { display: block; }
   .section h2 { max-width: none; margin-bottom: 1.2rem; }

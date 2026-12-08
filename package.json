@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "serve out",
     "lint": "eslint",
-    "test:agents": "node --test tests/agents*.test.mjs"
+    "test:agents": "node --test tests/agents*.test.mjs",
+    "colors:generate": "node scripts/generate-colors.mjs",
+    "prebuild": "node scripts/generate-colors.mjs --check"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -20,6 +22,7 @@
     "gsap": "^3.15.1",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
+    "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "serve": "14.2.8",

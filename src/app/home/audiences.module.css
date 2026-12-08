@@ -1,12 +1,7 @@
 .providers,
 .payers {
-  --case-paper: var(--home-paper, #faf9f5);
-  --case-ink: var(--home-ink, #24231f);
-  --case-muted: #57554e;
-  --case-rule: #d5d2c8;
-  --case-accent: var(--home-thread, #ae3c25);
-  background: var(--case-paper);
-  color: var(--case-ink);
+  background: var(--background);
+  color: var(--foreground);
 }
 
 .providers {
@@ -44,7 +39,7 @@
 
 .body {
   max-inline-size: 41ch;
-  color: var(--case-muted);
+  color: var(--muted-foreground);
   font-size: var(--home-copy, 1.0625rem);
   line-height: 1.5;
 }
@@ -59,17 +54,17 @@
   gap: .5rem;
   max-inline-size: 100%;
   min-block-size: 2.75rem;
-  color: var(--case-ink);
+  color: var(--foreground);
   font-size: .9375rem;
   font-weight: 580;
   line-height: 1.35;
   text-decoration: underline;
-  text-decoration-color: #a39f92;
+  text-decoration-color: var(--muted-foreground);
   text-underline-offset: .24em;
 }
 
 .link:hover {
-  color: var(--case-accent);
+  color: var(--thread);
   text-decoration-color: currentColor;
 }
 
@@ -82,7 +77,7 @@
 .outcome {
   container: case-result / inline-size;
   min-inline-size: 0;
-  border-block-start: 1px solid var(--case-ink);
+  border-block-start: 1px solid var(--foreground);
 }
 
 .outcome figcaption {
@@ -95,7 +90,7 @@
   gap: clamp(.5rem, 3.5cqi, 2rem);
   margin-block-end: .65rem;
   padding-block-end: clamp(1rem, 3cqi, 1.75rem);
-  border-block-end: 1px solid var(--case-rule);
+  border-block-end: 1px solid var(--border);
 }
 
 .measurement {
@@ -128,12 +123,12 @@
 .measurement:first-child .value::after {
   content: "→" / "";
   margin-inline: .15em;
-  color: var(--case-accent);
+  color: var(--thread);
   font-size: .31em;
 }
 
 .measurement:last-child .value {
-  color: var(--case-accent);
+  color: var(--thread);
 }
 
 .percent {
@@ -153,7 +148,7 @@
 
 .sample {
   margin-block-start: .2rem;
-  color: var(--case-muted);
+  color: var(--muted-foreground);
   font-size: .875rem;
   line-height: 1.45;
 }
@@ -164,7 +159,7 @@
 }
 
 .payers {
-  border-block: 1px solid var(--case-rule);
+  border-block: 1px solid var(--border);
   padding-block: clamp(1.5rem, 3.25vw, 3.25rem);
 }
 

@@ -1,12 +1,9 @@
 .studio {
-  --studio-ink: #222329;
-  --studio-muted: #666973;
-  --studio-line: #e6e7eb;
   width: 90%;
   max-width: 1400px;
   margin: 0 auto;
   padding: 64px 0 80px;
-  color: var(--studio-ink);
+  color: var(--foreground);
 }
 .heading {
   display: flex;
@@ -20,7 +17,7 @@
   font-weight: 550;
   letter-spacing: 0.12em;
   line-height: 1.5;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin: 0 0 14px;
 }
 .heading h1 {
@@ -33,13 +30,13 @@
 .intro {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin: 0 0 4px;
 }
 .workbench {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
-  border: 1px solid var(--studio-line);
+  border: 1px solid var(--border);
   border-radius: 24px;
   overflow: hidden;
 }
@@ -52,28 +49,29 @@
     background 0.25s,
     color 0.25s;
 }
+/* The preview backdrops are chosen by the author, independently of the site theme. */
 .dark {
-  background: #1c2024;
-  color: #f6f5fa;
+  background: var(--neutral-20);
+  color: var(--neutral-96);
 }
 .light {
-  background: #f1f1f4;
-  color: #24242c;
+  background: var(--neutral-95);
+  color: var(--neutral-20);
 }
 .checker {
-  background-color: #f6f6f7;
+  background-color: var(--neutral-96);
   background-image:
-    linear-gradient(45deg, #e8e9ed 25%, transparent 25%),
-    linear-gradient(-45deg, #e8e9ed 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #e8e9ed 75%),
-    linear-gradient(-45deg, transparent 75%, #e8e9ed 75%);
+    linear-gradient(45deg, var(--neutral-90) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--neutral-90) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--neutral-90) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--neutral-90) 75%);
   background-size: 24px 24px;
   background-position:
     0 0,
     0 12px,
     12px -12px,
     -12px 0;
-  color: #24242c;
+  color: var(--neutral-20);
 }
 .stageTop {
   display: flex;
@@ -121,7 +119,7 @@
 .backgrounds button {
   width: 25px;
   height: 25px;
-  border: 2px solid #93949a;
+  border: 2px solid var(--neutral-60);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -130,17 +128,18 @@
   outline-offset: 3px;
 }
 .darkSwatch {
-  background: #202429;
+  background: var(--neutral-20);
 }
 .lightSwatch {
-  background: #fff;
+  background: var(--neutral-95);
 }
 .checkerSwatch {
-  background: conic-gradient(#ddd 25%, #fff 0 50%, #ddd 0 75%, #fff 0);
+  background: conic-gradient(var(--neutral-90) 25%, var(--neutral-96) 0 50%, var(--neutral-90) 0 75%, var(--neutral-96) 0);
   background-size: 10px 10px;
 }
 .controls {
-  background: #fff;
+  background: var(--card);
+  color: var(--card-foreground);
   padding: 30px;
   display: flex;
   flex-direction: column;
@@ -154,7 +153,7 @@
 }
 .controlTitle p {
   font-size: 14px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin: 0;
 }
 .states {
@@ -172,22 +171,22 @@
 .settings select,
 .exports button {
   font-size: 13px;
-  border: 1px solid var(--studio-line);
+  border: 1px solid var(--input);
   border-radius: 8px;
   padding: 9px 8px;
-  background: #fff;
-  color: var(--studio-ink);
+  background: var(--card);
+  color: var(--foreground);
   cursor: pointer;
 }
 .states button[aria-pressed="true"] {
-  background: #282b31;
-  border-color: #282b31;
-  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
 }
 .motionDescription {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   min-height: 42px;
   margin: 0;
 }
@@ -195,7 +194,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border-top: 1px solid var(--studio-line);
+  border-top: 1px solid var(--border);
   padding-top: 18px;
 }
 .transport button {
@@ -209,7 +208,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   font-size: 13px;
 }
 .transport select {
@@ -227,7 +226,7 @@
   align-items: center;
 }
 .settings input {
-  accent-color: #2b2d33;
+  accent-color: var(--primary);
   width: 15px;
   height: 15px;
 }
@@ -243,8 +242,8 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  background: #282b31;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-size: 14px;
   border: 0;
   border-radius: 9px;
@@ -254,7 +253,7 @@
 }
 .demoNote {
   font-size: 12px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin: -10px 0 0;
   text-align: center;
 }
@@ -278,7 +277,7 @@
 }
 .sectionHeading > p {
   font-size: 14px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin: 0;
 }
 .castSection,
@@ -297,15 +296,16 @@
   padding: 10px 6px 20px;
   border: 1px solid transparent;
   border-radius: 16px;
-  background: #f7f7f8;
+  background: var(--muted);
   cursor: pointer;
   transition:
     background 0.18s,
     border-color 0.18s;
 }
 .castItem[aria-pressed="true"] {
-  border-color: #9992b0;
-  background: #f0edf7;
+  border-color: var(--ring);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 .castName {
   font-size: 16px;
@@ -315,7 +315,7 @@
 .castRole {
   font-size: 12px;
   line-height: 1.5;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin-top: 3px;
 }
 .stateGrid {
@@ -328,14 +328,15 @@
   flex-direction: column;
   align-items: center;
   padding: 12px 10px 26px;
-  background: #f6f6f8;
+  background: var(--muted);
   border: 1px solid transparent;
   border-radius: 16px;
   cursor: pointer;
 }
 .stateCard[aria-pressed="true"] {
-  border-color: #9992b0;
-  background: #f0edf7;
+  border-color: var(--ring);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 .stateName {
   font-size: 16px;
@@ -344,7 +345,7 @@
 }
 .stateMeaning {
   font-size: 13px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   line-height: 1.5;
   margin-top: 6px;
   text-align: center;
@@ -355,12 +356,12 @@
   align-items: center;
   gap: 32px;
   margin-top: 64px;
-  border-top: 1px solid var(--studio-line);
+  border-top: 1px solid var(--border);
   padding-top: 40px;
 }
 .exportSection p:not(.eyebrow) {
   font-size: 14px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   line-height: 1.7;
   margin: 14px 0 0;
 }
@@ -381,9 +382,14 @@
 }
 .studio button:focus-visible,
 .studio select:focus-visible,
-.studio input:focus-visible {
-  outline: 3px solid #8b77cc;
+.studio input:focus-visible,
+.studio textarea:focus-visible,
+.studio summary:focus-visible {
+  outline: 3px solid var(--ring);
   outline-offset: 4px;
+}
+.stage .backgrounds button:focus-visible {
+  outline-color: currentColor;
 }
 @media (min-width: 1500px) {
   .heroCharacter {
@@ -563,7 +569,7 @@
 .backLink {
   display: inline-block;
   font-size: 13px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin-bottom: 32px;
   text-decoration: none;
 }
@@ -582,7 +588,7 @@
 }
 .identityPanel,
 .usagePanel {
-  border: 1px solid var(--studio-line);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 28px;
   min-width: 0;
@@ -616,13 +622,13 @@
 .field textarea {
   width: 100%;
   min-width: 0;
-  background: #fff;
-  border: 1px solid #dfe1e5;
+  background: var(--card);
+  border: 1px solid var(--input);
   border-radius: 8px;
   padding: 10px 12px;
   font: inherit;
   font-weight: 400;
-  color: var(--studio-ink);
+  color: var(--foreground);
 }
 .field textarea {
   font-family: monospace;
@@ -647,15 +653,15 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1px solid #0000000d;
+  border: 1px solid var(--input);
 }
 .paletteGrid button[aria-pressed="true"] > span {
-  outline: 2px solid #514573;
+  outline: 2px solid var(--ring);
   outline-offset: 4px;
 }
 .paletteGrid small {
   font-size: 10px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
 }
 .shapeGrid {
   display: grid;
@@ -670,15 +676,16 @@
   min-width: 0;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #f7f7f8;
+  background: var(--muted);
   padding: 0 0 10px;
   cursor: pointer;
   font-size: 11px;
 }
 .shapeGrid button[aria-pressed="true"],
 .personalityStrip button[aria-pressed="true"] {
-  border-color: #a89bbf;
-  background: #f0edf6;
+  border-color: var(--ring);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 .wardrobeGrid {
   display: grid;
@@ -688,13 +695,13 @@
 .smallNote {
   font-size: 12px;
   line-height: 1.7;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin: 0;
 }
 .personalityNote {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin: -12px 0 0;
   min-height: 44px;
 }
@@ -713,15 +720,15 @@
   margin-top: -12px;
 }
 .recipe {
-  border-top: 1px solid var(--studio-line);
+  border-top: 1px solid var(--border);
   margin-top: 24px;
   padding-top: 20px;
   font-size: 13px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
 }
 .recipe summary {
   cursor: pointer;
-  color: var(--studio-ink);
+  color: var(--foreground);
   font-weight: 500;
 }
 .recipe > p {
@@ -730,10 +737,10 @@
 .recipe > button,
 .copyButton {
   padding: 10px 14px;
-  border: 1px solid var(--studio-line);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: white;
-  color: var(--studio-ink);
+  background: var(--card);
+  color: var(--foreground);
   cursor: pointer;
   font-size: 13px;
 }
@@ -746,7 +753,7 @@
   gap: 18px;
 }
 .presenceList > div + div {
-  border-top: 1px solid var(--studio-line);
+  border-top: 1px solid var(--border);
   padding-top: 16px;
 }
 .sizeStrip {
@@ -763,7 +770,7 @@
   align-items: center;
   font-size: 11px;
   gap: 12px;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   min-width: 0;
 }
 .principles {
@@ -772,12 +779,12 @@
   gap: 28px;
 }
 .principles article {
-  border-top: 1px solid var(--studio-line);
+  border-top: 1px solid var(--border);
   padding-top: 20px;
 }
 .principles article > span {
   font-size: 12px;
-  color: #8d859b;
+  color: var(--muted-foreground);
 }
 .principles h3 {
   font-size: 18px;
@@ -789,7 +796,7 @@
 .contract p {
   font-size: 13px;
   line-height: 1.8;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
 }
 .contract {
   display: grid;
@@ -798,14 +805,14 @@
   padding-top: 12px;
 }
 .contract strong {
-  color: var(--studio-ink);
+  color: var(--foreground);
   font-weight: 500;
 }
 .code {
   padding: 26px;
-  background: #1c2024;
+  background: var(--muted);
   border-radius: 16px;
-  color: #e7e5ed;
+  color: var(--foreground);
   overflow: auto;
   font-size: 12px;
   line-height: 1.7;
@@ -815,10 +822,10 @@
 .referenceNote {
   margin-top: 64px;
   padding-top: 24px;
-  border-top: 1px solid var(--studio-line);
+  border-top: 1px solid var(--border);
   font-size: 12px;
   line-height: 1.8;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
 }
 .referenceNote p {
   margin: 0 0 8px;
@@ -833,8 +840,8 @@
   align-items: center;
   gap: 32px;
   padding: 42px;
-  background: #f1f0f5;
-  border: 1px solid #e3e0eb;
+  background: var(--muted);
+  border: 1px solid var(--border);
   border-radius: 24px;
   color: inherit;
   text-decoration: none;
@@ -846,7 +853,7 @@
   font-weight: 500;
 }
 .libraryCard p:not(.eyebrow) {
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   font-size: 15px;
   line-height: 1.7;
   margin: 16px 0 28px;
@@ -863,7 +870,7 @@
   max-width: 650px;
   font-size: 13px;
   line-height: 1.8;
-  color: var(--studio-muted);
+  color: var(--muted-foreground);
   margin-top: 24px;
 }
 @media (max-width: 1100px) {

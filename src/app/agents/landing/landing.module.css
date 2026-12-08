@@ -1,12 +1,26 @@
 .experience {
-  --ground: #f7f7f7;
-  --raised: #fff;
-  --ink: #262523;
-  --muted: #71717a;
-  --line: #e4e4e7;
-  --strong-line: #d4d4d8;
-  --action: #fff;
-  --action-border: #e4e4e7;
+  --ground: var(--background);
+  --raised: var(--card);
+  --ink: var(--foreground);
+  --line: var(--border);
+  --strong-line: var(--input);
+  --action: var(--card);
+  --action-border: var(--input);
+  --portrait-surface: light-dark(var(--neutral-90), var(--neutral-75));
+  --preview-detail: light-dark(var(--primary-40), var(--primary-80));
+  --preview-tint: color-mix(in oklab, var(--preview-detail) 14%, transparent);
+  --preview-alert: var(--thread);
+  --phone-screen: light-dark(var(--neutral-100), var(--neutral-10));
+  --phone-chrome: light-dark(var(--neutral-95), var(--neutral-20));
+  --phone-incoming: light-dark(var(--neutral-90), var(--neutral-28));
+  --phone-link: var(--preview-detail);
+  --phone-outgoing: var(--primary-45);
+
+  /* Third-party product marks and operating-system controls retain their identity. */
+  --messages-mark: linear-gradient(#5bf06b, #08bd28);
+  --window-close: #fb5f57;
+  --window-minimize: #febc2e;
+  --window-zoom: #29c840;
   --gutter: 16px;
   --scene-height: calc(100svh - var(--site-header-height));
   position: relative;
@@ -55,7 +69,7 @@
 .experience a:focus-visible,
 .experience button:focus-visible,
 .storyCarousel:focus-visible {
-  outline: 2px solid #9d8ee2;
+  outline: 2px solid var(--ring);
   outline-offset: 6px;
 }
 .experience main {
@@ -69,8 +83,8 @@
   top: 12px;
   left: 16px;
   padding: 12px 20px;
-  background: var(--ink);
-  color: var(--ground) !important;
+  background: var(--primary);
+  color: var(--primary-foreground) !important;
   border-radius: 30px;
   z-index: 100;
   transform: translateY(-150%);
@@ -151,8 +165,8 @@
   gap: 10px;
   padding: 10px 18px;
   border-radius: 100px;
-  background: var(--ink);
-  color: var(--ground) !important;
+  background: var(--primary);
+  color: var(--primary-foreground) !important;
   font-size: 16px;
   line-height: 20px;
   font-weight: 500;
@@ -225,11 +239,11 @@
   left: 0;
   top: 0;
   border-radius: 9px;
-  background: #e4ded7;
+  background: var(--portrait-surface);
   box-shadow:
-    0 1px 3px #2625230f,
-    0 6px 16px -6px #26252314,
-    inset 0 0 0 1px #2625230a;
+    0 1px 3px color-mix(in srgb, var(--shadow-color) 50%, transparent),
+    0 6px 16px -6px color-mix(in srgb, var(--shadow-color) 67%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--shadow-color) 33%, transparent);
   overflow: hidden;
   will-change: transform;
   opacity: 0;
@@ -266,7 +280,7 @@
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-top: 0;
 }
 .toolIcon {
@@ -279,7 +293,7 @@
   display: inline-flex;
   width: 24px;
   height: 24px;
-  background: linear-gradient(#5bf06b, #08bd28);
+  background: var(--messages-mark);
   border-radius: 6px;
   flex: none;
 }
@@ -300,7 +314,7 @@
   align-items: center;
   gap: 14px;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .worksWith .toolIcon {
   width: 20px;
@@ -380,7 +394,7 @@
 .sceneCopy p {
   font-size: 16px;
   line-height: 25px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   max-width: 430px;
 }
 .sceneCopy .smallCta {
@@ -411,7 +425,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  background: center / contain no-repeat var(--phone-light-image);
+}
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .phoneBase {
+    background-image: var(--phone-dark-image);
+  }
+}
+:global(html[data-theme="dark"]) .phoneBase {
+  background-image: var(--phone-dark-image);
 }
 .phoneScreen {
   position: absolute;
@@ -427,8 +449,8 @@
 .phoneApp {
   position: absolute;
   inset: 0;
-  background: #fff;
-  color: #171717;
+  background: var(--phone-screen);
+  color: var(--ink);
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -455,8 +477,8 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  background: #f9f9f9;
-  border-bottom: 1px solid #ddd;
+  background: var(--phone-screen);
+  border-bottom: 1px solid var(--border);
   gap: calc(3 * var(--u));
 }
 .messageHeader > svg {
@@ -464,7 +486,7 @@
   left: calc(13 * var(--u));
   top: calc(20 * var(--u));
   width: calc(21 * var(--u));
-  color: #007aff;
+  color: var(--phone-link);
 }
 .messageHeader .portrait {
   width: calc(38 * var(--u));
@@ -483,7 +505,7 @@
   height: 40px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #e9e5dd;
+  background: var(--portrait-surface);
   overflow: hidden;
   vertical-align: middle;
 }
@@ -505,7 +527,7 @@
 .phoneConversation > small {
   text-align: center;
   font-size: calc(8 * var(--u));
-  color: #8d8d92;
+  color: var(--muted-foreground);
   margin-bottom: calc(3 * var(--u));
 }
 .phoneMessage {
@@ -525,13 +547,13 @@
   border-radius: calc(16 * var(--u));
 }
 .imessage .outgoing {
-  background: #007aff;
-  color: white;
+  background: var(--phone-outgoing);
+  color: var(--neutral-100);
   align-self: flex-end;
   border-bottom-right-radius: calc(5 * var(--u));
 }
 .imessage .incoming {
-  background: #e9e9eb;
+  background: var(--phone-incoming);
   align-self: flex-start;
   border-bottom-left-radius: calc(5 * var(--u));
 }
@@ -541,8 +563,8 @@
   gap: calc(7 * var(--u));
   padding: calc(8 * var(--u));
   margin-top: calc(9 * var(--u));
-  background: #ffffff80;
-  border: 1px solid #00000008;
+  background: color-mix(in oklab, var(--phone-screen) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--neutral-0) 3%, transparent);
   border-radius: calc(7 * var(--u));
   font-size: calc(9 * var(--u));
   line-height: 1.5;
@@ -563,12 +585,12 @@
   display: flex;
   gap: calc(10 * var(--u));
   align-items: center;
-  color: #96969b;
-  background: #fff;
+  color: var(--muted-foreground);
+  background: var(--phone-screen);
   padding-top: calc(8 * var(--u));
 }
 .phoneInput > span {
-  border: 1px solid #d8d8da;
+  border: 1px solid var(--border);
   border-radius: 100px;
   flex: 1;
   padding: calc(6 * var(--u)) calc(12 * var(--u));
@@ -582,7 +604,7 @@
   left: 33%;
   width: 34%;
   height: calc(4 * var(--u));
-  background: #111;
+  background: var(--foreground);
   border-radius: 10px;
 }
 .slackHeader {
@@ -591,7 +613,7 @@
   gap: calc(8 * var(--u));
   height: calc(55 * var(--u));
   padding: 0 calc(16 * var(--u));
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
 }
 .slackHeader .portrait {
   width: calc(26 * var(--u));
@@ -610,15 +632,15 @@
 }
 .slack .miniAttachment {
   margin-left: calc(30 * var(--u));
-  background: #f7f7f7;
+  background: var(--card);
 }
 .mailHeader {
   display: flex;
   align-items: center;
-  color: #3478f5;
+  color: var(--primary-45);
   padding: calc(12 * var(--u));
   gap: calc(5 * var(--u));
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
 }
 .mailHeader > svg:last-child {
   margin-left: auto;
@@ -634,20 +656,20 @@
 }
 .mail .phoneConversation > h3 > span {
   font-size: calc(8 * var(--u));
-  background: #eee;
+  background: var(--border);
   padding: calc(2 * var(--u)) calc(4 * var(--u));
   vertical-align: middle;
   border-radius: calc(3 * var(--u));
 }
 .mail .phoneMessage {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
   padding-bottom: calc(10 * var(--u));
 }
 .lockScreen {
   position: absolute;
   inset: 0;
   padding-top: calc(54 * var(--u));
-  color: #fff;
+  color: var(--neutral-100);
   opacity: 0;
   transition: opacity 0.5s;
   pointer-events: none;
@@ -666,9 +688,9 @@
   gap: calc(9 * var(--u));
   padding: calc(12 * var(--u));
   border-radius: calc(16 * var(--u));
-  background: #e6ddd6d6;
+  background: color-mix(in oklab, var(--phone-screen) 91%, transparent);
   backdrop-filter: blur(20px);
-  color: #25201e;
+  color: var(--foreground);
   transition:
     opacity 0.35s,
     transform 0.35s;
@@ -692,7 +714,7 @@
 .notification strong > span {
   font-size: calc(9 * var(--u));
   font-weight: 400;
-  opacity: 0.6;
+  color: var(--muted-foreground);
 }
 .notification p {
   font-size: calc(10 * var(--u));
@@ -728,7 +750,7 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--raised);
-  box-shadow: 0 18px 54px #0000000d;
+  box-shadow: 0 18px 54px color-mix(in srgb, var(--shadow-color) 42%, transparent);
   min-height: 298px;
   padding-bottom: 65px;
   overflow: hidden;
@@ -744,7 +766,7 @@
   padding: 0 16px;
   border-bottom: 1px solid var(--line);
   font-size: 11px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   gap: 10px;
 }
 .windowBar > span:nth-child(2) {
@@ -760,13 +782,13 @@
   width: 7px;
   height: 7px;
   border-radius: 100%;
-  background: #fb5f57;
+  background: var(--window-close);
 }
 .traffic i:nth-child(2) {
-  background: #febc2e;
+  background: var(--window-minimize);
 }
 .traffic i:nth-child(3) {
-  background: #29c840;
+  background: var(--window-zoom);
 }
 .desktopUser {
   align-self: flex-end;
@@ -780,7 +802,7 @@
   border: 1px solid var(--line);
   background: var(--raised);
   border-radius: 13px;
-  box-shadow: 0 18px 50px #00000016;
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--shadow-color) 75%, transparent);
   overflow: hidden;
   transition:
     opacity 0.5s,
@@ -822,7 +844,7 @@
   padding: 5px;
   background: var(--ground);
   font-size: 9px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   border-radius: 5px;
 }
 .browserBody {
@@ -835,7 +857,7 @@
 }
 .browserBody > p {
   font-size: 10px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin: 6px 0 13px;
 }
 .browserBody > div {
@@ -846,7 +868,7 @@
   font-size: 10px;
 }
 .browserBody svg {
-  color: #7da889;
+  color: var(--preview-detail);
 }
 .terminalWindow {
   width: 320px;
@@ -863,10 +885,10 @@
   margin-bottom: 5px;
 }
 .terminalCode > p > span {
-  color: #b2a0ed;
+  color: var(--preview-detail);
 }
 .codeMuted {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .cursor {
   animation: workPulse 1s infinite;
@@ -884,7 +906,7 @@
 .memoryBody > span {
   font-size: 8px;
   letter-spacing: 0.12em;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .memoryBody h4 {
   font-size: 12px;
@@ -893,7 +915,7 @@
   margin: 7px 0;
 }
 .memoryBody > p {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .memoryBody > div {
   display: flex;
@@ -901,7 +923,7 @@
   gap: 5px;
   font-size: 9px;
   margin-top: 8px;
-  color: #82a990;
+  color: var(--preview-detail);
 }
 .orbitScene {
   position: relative;
@@ -958,7 +980,7 @@
   stroke-width: 1;
 }
 .orbitLines line {
-  stroke: #aaa;
+  stroke: var(--input);
   stroke-width: 1;
   stroke-dasharray: 4 4;
   opacity: 0;
@@ -996,9 +1018,9 @@
 .orbitCoreBrand {
   inset: 18px;
   border-radius: 50%;
-  background: #fff;
-  color: #262523;
-  box-shadow: 0 2px 6px #2625230a;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--shadow-color) 33%, transparent);
   opacity: 0;
   transform: scale(0.5);
 }
@@ -1024,7 +1046,7 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--raised);
-  box-shadow: 0 3px 14px #00000008;
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--shadow-color) 25%, transparent);
   transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy)))
     scale(var(--node-scale, 1));
   transition:
@@ -1075,7 +1097,7 @@
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--raised);
-  box-shadow: 0 14px 50px #00000012;
+  box-shadow: 0 14px 50px color-mix(in srgb, var(--shadow-color) 58%, transparent);
   overflow: hidden;
   z-index: 4;
   transition:
@@ -1135,7 +1157,7 @@
   flex: 1;
 }
 .previewTitle > svg {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .taskRow {
   display: flex;
@@ -1171,7 +1193,7 @@
   margin: 10px 0 4px;
 }
 .githubPreview p {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 10px;
 }
 .githubPreview > div {
@@ -1181,10 +1203,10 @@
   margin: 10px 0;
 }
 .githubPreview > div > span:first-child {
-  color: #69ad83;
+  color: var(--preview-detail);
 }
 .githubPreview > div > span:last-child {
-  color: #d28c85;
+  color: var(--preview-alert);
 }
 .githubPreview code {
   display: block;
@@ -1193,7 +1215,7 @@
   background: var(--ground);
   font-size: 9px;
   line-height: 18px;
-  color: #7cb68e;
+  color: var(--preview-detail);
 }
 .figmaPreview {
   position: relative;
@@ -1205,7 +1227,7 @@
   right: 18px;
   bottom: 14px;
   background: #a285d5;
-  color: white;
+  color: var(--neutral-100);
   font-size: 9px;
   padding: 3px 7px;
 }
@@ -1222,7 +1244,7 @@
 }
 .notionPreview p {
   font-size: 10px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-bottom: 14px;
 }
 .notionPreview > div {
@@ -1233,7 +1255,7 @@
   line-height: 25px;
 }
 .notionPreview svg {
-  color: #a99bcb;
+  color: var(--preview-detail);
 }
 .pulsePreview {
   display: flex;
@@ -1253,7 +1275,7 @@
   font-size: 11px;
 }
 .pulsePreview strong > small {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 8px;
   font-weight: 400;
   margin-left: 5px;
@@ -1272,7 +1294,7 @@
 }
 .pulsePreview > div > small {
   display: block;
-  color: #91a6cd;
+  color: var(--preview-detail);
   font-size: 8px;
   margin-top: 9px;
 }
@@ -1291,12 +1313,12 @@
   border: 0;
 }
 .drivePreview svg {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .drivePreview small {
   margin-left: auto;
   font-size: 9px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .templates {
   padding-top: 160px;
@@ -1326,7 +1348,7 @@
 .templatesHeader p {
   font-size: 18px;
   line-height: 28px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .templatesHeader .smallCta {
   flex-shrink: 0;
@@ -1355,7 +1377,7 @@
 }
 .templateCard:hover {
   border-color: var(--strong-line);
-  box-shadow: 0 12px 24px #0000000a;
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--shadow-color) 33%, transparent);
 }
 .templateTop {
   display: flex;
@@ -1370,7 +1392,7 @@
 }
 .templateTop > span:not(.portrait) {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .templateTop > svg {
   margin-left: auto;
@@ -1392,7 +1414,7 @@
 .templateCard > p {
   font-size: 13px;
   line-height: 21px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-bottom: 26px;
 }
 .templateTools {
@@ -1411,7 +1433,7 @@
   gap: 4px;
   margin-left: auto;
   font-size: 10px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .stories {
   position: relative;
@@ -1439,7 +1461,7 @@
   height: 300px;
   flex-shrink: 0;
   border-radius: 16px;
-  background: #d3c5b6;
+  background: var(--portrait-surface);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -1478,7 +1500,7 @@
   font-weight: 500;
 }
 .featuredStory figcaption > div > span {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 16px;
 }
 .customerWordmark {
@@ -1495,7 +1517,7 @@
   align-items: center;
   gap: 8px;
   font-size: 16px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .storyCarousel {
   width: 100%;
@@ -1522,7 +1544,7 @@
   border: 1px solid var(--line);
   border-radius: 22px;
   background: var(--raised);
-  box-shadow: 0 16px 40px -16px #26252326;
+  box-shadow: 0 16px 40px -16px var(--shadow-color);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1548,11 +1570,11 @@
 }
 .storyCard figcaption > div > span {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .storyCard figcaption > svg {
   margin-left: auto;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .storyCard blockquote {
   font-size: 15px;
@@ -1563,7 +1585,7 @@
   display: flex;
   gap: 7px;
   align-items: center;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 10px;
   margin-top: auto;
 }
@@ -1574,7 +1596,7 @@
   align-items: center;
   justify-content: center;
   overflow: clip;
-  background: #c19cb3;
+  background: var(--secondary-75);
 }
 .closingArtwork {
   position: absolute;
@@ -1595,7 +1617,7 @@
   left: 0;
   width: 100%;
   height: 345px;
-  background: linear-gradient(transparent, #232323 86%);
+  background: linear-gradient(transparent, var(--neutral-20) 86%);
 }
 .closingCopy {
   position: relative;
@@ -1609,11 +1631,11 @@
   font-size: 116px;
   line-height: 96px;
   letter-spacing: -3px;
-  color: white;
+  color: var(--neutral-100);
 }
 .closingCopy .primaryCta {
-  background: #262523;
-  color: #fff !important;
+  background: var(--neutral-20);
+  color: var(--neutral-100) !important;
   padding: 15px 30px;
 }
 .mountainAgent {
@@ -1627,12 +1649,12 @@
   display: block !important;
   width: 100% !important;
   max-width: none !important;
-  filter: drop-shadow(0 8px 6px #63324933);
+  filter: drop-shadow(0 8px 6px var(--shadow-color));
 }
 .footer {
   position: relative;
-  background: #232323;
-  color: #f4f3f1;
+  background: var(--neutral-20);
+  color: var(--neutral-95);
   padding: 64px 30px 56px;
   display: flex;
   flex-direction: column;
@@ -1661,13 +1683,13 @@
 .footerBrand p {
   font-size: 14px;
   line-height: 22px;
-  color: #bcbaba;
+  color: var(--neutral-80);
 }
 .footerSocial {
   display: flex;
   align-items: center;
   gap: 18px;
-  color: #c6c6c6;
+  color: var(--neutral-80);
 }
 .footerColumns {
   display: flex;
@@ -1686,7 +1708,7 @@
   line-height: 16px;
   font-weight: 500;
   letter-spacing: 0.96px;
-  color: #8f8f8f;
+  color: var(--neutral-70);
   margin-bottom: 4px;
 }
 .footerColumns a {
@@ -1694,7 +1716,7 @@
   line-height: 20px;
 }
 .footerColumns a:hover {
-  color: #aaa;
+  color: var(--input);
 }
 .footerWordmark {
   font-family: var(--agents-display);
@@ -1716,7 +1738,7 @@
   align-items: center;
   gap: 30px;
   justify-content: space-between;
-  color: #8f8f8f;
+  color: var(--neutral-70);
   font-size: 12px;
 }
 @keyframes workPulse {
@@ -1731,39 +1753,6 @@
 @keyframes storyMarquee {
   to {
     transform: translateX(-50%);
-  }
-}
-@media (prefers-color-scheme: dark) {
-  .experience {
-    --ground: #101010;
-    --raised: #202020;
-    --ink: #f5f5f5;
-    --muted: #acacac;
-    --line: #2e2e2e;
-    --strong-line: #3d3d3d;
-    --action: #323232;
-    --action-border: #454545;
-    color-scheme: dark;
-  }
-  .heroCard {
-    background: #d5cdc1;
-  }
-  .desktopNav {
-    border-color: #252525;
-  }
-  .toolIcon[src$="notion.svg"] {
-    filter: invert(1);
-  }
-  .chatWindow,
-  .floatingWindow,
-  .toolPreview {
-    box-shadow: 0 18px 50px #00000040;
-  }
-  .phoneApp {
-    color-scheme: light;
-  }
-  .storyCard {
-    box-shadow: 0 16px 40px -16px #00000080;
   }
 }
 @media (min-width: 600px) {
@@ -1882,7 +1871,7 @@
     border: 1px solid var(--line);
     border-radius: 18px;
     background: var(--raised);
-    box-shadow: 0 20px 60px #00000035;
+    box-shadow: 0 20px 60px var(--shadow-color);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -1964,7 +1953,7 @@
     width: 100%;
   }
   .footerColumns h3 {
-    color: #c9c9c9;
+    color: var(--neutral-80);
   }
   .footerWordmark {
     font-size: 23vw;
@@ -2424,7 +2413,7 @@
   border: 1px solid var(--action-border);
   border-radius: 100px;
   background: var(--action);
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 12px;
   line-height: 18px;
   font-weight: 500;
@@ -2455,7 +2444,7 @@
   align-items: flex-start;
   padding: calc(14 * var(--u));
   border: 0;
-  background: #fff;
+  background: var(--phone-screen);
 }
 .messageHeader > div {
   position: absolute;
@@ -2484,13 +2473,13 @@
   width: calc(38 * var(--u));
   height: calc(38 * var(--u));
   border-radius: 50%;
-  background: #f1f1f3;
+  background: var(--phone-chrome);
   flex-shrink: 0;
 }
 .phoneRound > svg {
   width: calc(19 * var(--u));
   height: calc(19 * var(--u));
-  color: #0a84ff;
+  color: var(--phone-link);
 }
 .phoneConversation {
   padding: calc(13 * var(--u)) calc(14 * var(--u));
@@ -2527,14 +2516,14 @@
   border-radius: 0 0 100% 0;
 }
 .imessage .outgoing {
-  background: #007aff;
+  background: var(--phone-outgoing);
 }
 .imessage .outgoing > small {
   position: absolute;
   right: calc(5 * var(--u));
   top: calc(100% + 3 * var(--u));
   font-size: calc(10 * var(--u));
-  color: #98989e;
+  color: var(--muted-foreground);
   white-space: nowrap;
 }
 .imessage .typingBubble {
@@ -2548,7 +2537,7 @@
   width: calc(7 * var(--u));
   height: calc(7 * var(--u));
   border-radius: 50%;
-  background: #8e8e93;
+  background: var(--muted-foreground);
   animation: workPulse 1.6s infinite;
 }
 .typingBubble i:nth-child(2) {
@@ -2582,7 +2571,7 @@
   display: flex;
   align-items: center;
   gap: calc(6 * var(--u));
-  background: #f5f5f5;
+  background: var(--phone-chrome);
   border-radius: 100px;
   padding: calc(7 * var(--u)) calc(10 * var(--u));
   height: calc(38 * var(--u));
@@ -2601,14 +2590,14 @@
   font-size: calc(10 * var(--u));
   line-height: 1.2;
   margin-top: calc(2 * var(--u));
-  color: #ababad;
+  color: var(--muted-foreground);
   white-space: nowrap;
 }
 .slackHeader > span:last-child {
   display: flex;
   gap: calc(12 * var(--u));
   align-items: center;
-  background: #f5f5f5;
+  background: var(--phone-chrome);
   border-radius: 100px;
   height: calc(38 * var(--u));
   padding: 0 calc(12 * var(--u));
@@ -2643,11 +2632,11 @@
 .slackConversation time {
   font-size: calc(10 * var(--u));
   font-weight: 400;
-  color: #ababad;
+  color: var(--muted-foreground);
 }
 .slackConversation b {
   font-size: calc(8 * var(--u));
-  background: #dddddd50;
+  background: var(--phone-chrome);
   line-height: 1;
   padding: calc(2 * var(--u)) calc(3 * var(--u));
   font-weight: 400;
@@ -2667,8 +2656,8 @@
   font-size: calc(10 * var(--u));
   padding: calc(3 * var(--u)) calc(7 * var(--u));
   border-radius: 100px;
-  background: #e7f2fc;
-  color: #2475ae;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
 }
 .mailHeader {
   padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u));
@@ -2709,12 +2698,12 @@
 .mailAuthor time {
   font-size: calc(12 * var(--u));
   line-height: 1.33;
-  color: #98989e;
+  color: var(--muted-foreground);
 }
 .mailConversation > hr {
   border: 0;
   height: 1px;
-  background: #e5e5ea;
+  background: var(--border);
   margin: calc(12 * var(--u)) 0;
 }
 .mail .phoneMessage {
@@ -2744,7 +2733,7 @@
   padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u))
     calc(9 * var(--u));
   margin-top: calc(12 * var(--u));
-  border: 1px solid #e5e5ea;
+  border: 1px solid var(--border);
   border-radius: calc(10 * var(--u));
   font-size: calc(12 * var(--u));
   line-height: 1.33;
@@ -2755,7 +2744,7 @@
   font-size: calc(11 * var(--u));
   line-height: 1.27;
   margin-top: calc(1 * var(--u));
-  color: #98989e;
+  color: var(--muted-foreground);
   opacity: 1;
 }
 .pdfIcon {
@@ -2765,8 +2754,8 @@
   width: calc(26 * var(--u));
   height: calc(32 * var(--u));
   border-radius: calc(4 * var(--u));
-  background: #fa3e3e;
-  color: white;
+  background: var(--secondary-42);
+  color: var(--neutral-100);
   padding-bottom: calc(4 * var(--u));
   font-size: calc(7 * var(--u));
   font-weight: 500;
@@ -2785,8 +2774,8 @@
   flex-direction: column;
   gap: 16px;
   box-shadow:
-    0 24px 60px -24px #18181b24,
-    0 2px 8px #18181b0a;
+    0 24px 60px -24px var(--shadow-color),
+    0 2px 8px color-mix(in srgb, var(--shadow-color) 33%, transparent);
 }
 .desktopAgentHeader {
   display: flex;
@@ -2811,7 +2800,7 @@
 .desktopAgentHeader > div > span {
   font-size: 12px;
   line-height: 15px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .desktopThreads {
   display: grid;
@@ -2844,7 +2833,7 @@
 .desktopThread > p {
   font-size: 14px;
   line-height: 21px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   max-width: 360px;
   transition:
     opacity 0.35s,
@@ -2863,7 +2852,7 @@
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  background: #fbfaf9;
+  background: var(--card);
   padding: 7px 9px 0 8px;
 }
 .fileTabs > span {
@@ -2875,17 +2864,17 @@
   white-space: nowrap;
   padding: 6px 10px;
   border-radius: 8px 8px 0 0;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .fileTabs > span:first-child {
   background: var(--raised);
   color: var(--ink);
 }
 .fileTabs > span > svg {
-  color: #e8c08a;
+  color: var(--secondary-75);
 }
 .fileTabs > span:nth-child(2) > svg {
-  color: #a1a1aa;
+  color: var(--muted-foreground);
   opacity: 0.45;
 }
 .fileTabs > div {
@@ -2894,7 +2883,7 @@
   align-items: center;
   gap: 9px;
   padding-bottom: 5px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .fileGrid {
   display: grid;
@@ -2928,7 +2917,7 @@
 .fileGrid small {
   font-size: 8px;
   line-height: 10px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .folderIcon {
   position: relative;
@@ -2943,7 +2932,7 @@
   top: 1px;
   width: 16px;
   height: 8px;
-  background: #7faaf0;
+  background: var(--primary-45);
   border-radius: 2px 5px 0 0;
 }
 .folderIcon::after {
@@ -2953,8 +2942,8 @@
   top: 5px;
   width: 34px;
   height: 24px;
-  border-top: 3px solid #8ab4f8;
-  background: #a7c7fa;
+  border-top: 3px solid var(--primary-65);
+  background: var(--primary-80);
   border-radius: 5px;
 }
 .memoryWindow {
@@ -2983,7 +2972,7 @@
   height: 220px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #965a461f;
+  background: color-mix(in oklab, var(--thread) 14%, transparent);
   filter: blur(34px);
   transition: opacity 0.6s;
 }
@@ -2995,65 +2984,6 @@
 }
 .orbitScene[data-team="true"] .orbitCanvas {
   margin-top: 8px;
-}
-@media (prefers-color-scheme: dark) {
-  .phoneApp,
-  .messageHeader {
-    background: #000;
-    color: #f5f5f5;
-    color-scheme: dark;
-  }
-  .phoneRound {
-    background: #1c1c1eeb;
-  }
-  .imessage .outgoing {
-    background: #0a84ff;
-  }
-  .imessage .incoming {
-    background: #26252a;
-    color: #f5f5f5;
-  }
-  .typingBubble i {
-    background: #6b6a6f;
-  }
-  .phoneInput > span {
-    border-color: #2c2c2e;
-  }
-  .slack {
-    background: #1a1d21;
-    color: #d1d2d3;
-  }
-  .slackHeader > div,
-  .slackHeader > span:last-child,
-  .slack .phoneRound {
-    background: #25282ceb;
-  }
-  .slackHeader .phoneRound > svg {
-    color: #d1d2d3;
-  }
-  .reactions > span {
-    background: #1b3449;
-    color: #b8d5ec;
-  }
-  .reactions > span + span {
-    background: #2c2f34;
-    color: #d1d2d3;
-  }
-  .mailHeader {
-    border-color: #2c2c2e;
-  }
-  .mailConversation > hr {
-    background: #2c2c2e;
-  }
-  .mailConversation p {
-    color: #d6d6da;
-  }
-  .mailConversation .miniAttachment {
-    border-color: #2c2c2e;
-  }
-  .fileTabs {
-    background: #191919;
-  }
 }
 @media (min-width: 601px) and (max-width: 1279.98px) {
   .computerArt .floatingWindow {
@@ -3195,7 +3125,7 @@
   padding: calc(11 * var(--u)) calc(12 * var(--u));
   gap: calc(10 * var(--u));
   border-radius: calc(18 * var(--u));
-  background: #ffffffbf;
+  background: color-mix(in oklab, var(--phone-screen) 91%, transparent);
   backdrop-filter: blur(20px);
   transition:
     transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -3256,7 +3186,7 @@
   gap: 7px;
   font-size: 8px;
   line-height: 12px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   border-right: 1px solid var(--line);
 }
 .figmaPreview aside > span,
@@ -3265,8 +3195,8 @@
   font-weight: 400;
 }
 .figmaPreview aside > b {
-  background: #2e618b24;
-  color: #96bfe2;
+  background: var(--preview-tint);
+  color: var(--preview-detail);
 }
 .figmaPreview aside > span:first-child {
   font-size: 7px;
@@ -3288,21 +3218,21 @@
   display: block;
   font-size: 7px;
   line-height: 12px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-bottom: 3px;
 }
 .figmaPoster {
   height: 122px;
   position: relative;
   overflow: hidden;
-  border: 1px solid #8f859b;
+  border: 1px solid var(--preview-detail);
   border-radius: 3px;
   padding: 5px;
   background: linear-gradient(#8087a2, #dac0c4);
-  color: #fff;
+  color: var(--neutral-100);
 }
 .figmaFrames > div:first-child .figmaPoster {
-  outline: 1px solid #74acff;
+  outline: 1px solid var(--ring);
   outline-offset: 2px;
 }
 .figmaFrames > div:nth-child(2) .figmaPoster {
@@ -3351,7 +3281,7 @@
   padding: 8px 12px;
   border-top: 1px solid var(--line);
   font-size: 9px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .previewFooter > .portrait {
   width: 17px;
@@ -3367,7 +3297,7 @@
   gap: 14px;
   border-radius: 18px;
   transform: translateY(calc((1 - var(--tp)) * 26px));
-  box-shadow: 0 12px 30px -16px #2625231f;
+  box-shadow: 0 12px 30px -16px var(--shadow-color);
 }
 .templateTop {
   justify-content: space-between;
@@ -3400,7 +3330,7 @@
 .templateDescription > p {
   font-size: 14px;
   line-height: 20px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .templateTools {
   margin-top: auto;
@@ -3419,18 +3349,6 @@
 .templateTools .toolIcon {
   width: 13px;
   height: 13px;
-}
-@media (prefers-color-scheme: dark) {
-  .notification {
-    background: #1c1c1ebf;
-    color: #f5f5f5;
-  }
-  .notification small {
-    color: #d6d6da;
-  }
-  .notification strong > span {
-    color: #98989e;
-  }
 }
 @media (max-width: 600px) {
   .heroCenter {
@@ -3517,7 +3435,7 @@
   border-radius: 12px;
   background: color-mix(in srgb, var(--raised) 78%, transparent);
   backdrop-filter: blur(32px);
-  box-shadow: 0 16px 36px #00000030;
+  box-shadow: 0 16px 36px var(--shadow-color);
 }
 .menuPanel[data-menu="solutions"] {
   left: min(calc(50% - 130px), calc(100% - 770px));
@@ -3531,7 +3449,7 @@
   font-weight: 500;
   line-height: 16px;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin: 0 0 12px;
 }
 .menuPanel a {
@@ -3545,7 +3463,7 @@
   white-space: nowrap;
 }
 .menuPanel a:hover {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .menuPanel a > i {
   display: inline-block;
@@ -3575,8 +3493,8 @@
   border-radius: 17px;
   background: var(--raised);
   box-shadow:
-    0 6px 16px -6px #18181b14,
-    0 1px 3px -1px #18181b0f;
+    0 6px 16px -6px color-mix(in srgb, var(--shadow-color) 67%, transparent),
+    0 1px 3px -1px color-mix(in srgb, var(--shadow-color) 50%, transparent);
   font-size: 12.5px;
   line-height: 17px;
   white-space: nowrap;
@@ -3594,7 +3512,7 @@
 }
 .teamRequest time {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 991px) {
@@ -3674,7 +3592,7 @@
 }
 .asanaHeading > span {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .asanaTasks {
   padding: 6px 0 4px;
@@ -3691,16 +3609,16 @@
   height: 15px;
 }
 .taskRow[data-complete="true"] > .taskCheck {
-  background: #bde2ce33;
-  border-color: #5da283;
-  color: #5da283;
+  background: var(--preview-tint);
+  border-color: var(--preview-detail);
+  color: var(--preview-detail);
 }
 .taskRow > span:nth-child(2) {
   flex: 1;
 }
 .taskRow[data-complete="true"] > span:nth-child(2) {
   text-decoration: line-through;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .taskRow > .portrait {
   width: 16px;
@@ -3714,10 +3632,10 @@
   padding: 9px 14px;
   font-size: 11px;
   line-height: 15px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .asanaFooter > svg {
-  color: #5da283;
+  color: var(--preview-detail);
 }
 .githubPreview {
   display: flex;
@@ -3731,7 +3649,7 @@
   margin: 0;
 }
 .githubPreview h4 > span {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-weight: 400;
 }
 .githubPreview > .pullRequest {
@@ -3742,7 +3660,7 @@
 }
 .pullRequest > span {
   background: #1f883d;
-  color: white;
+  color: var(--neutral-100);
   white-space: nowrap;
   font-size: 11px;
   line-height: 15px;
@@ -3752,16 +3670,16 @@
 .pullRequest > p {
   font-size: 11px;
   line-height: 16px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .pullRequest code {
   display: inline;
-  background: #3c6eab22;
+  background: var(--preview-tint);
   border-radius: 3px;
   font-size: 10px;
   line-height: 14px;
   padding: 1px 4px;
-  color: #8baed7;
+  color: var(--preview-detail);
 }
 .githubPreview > .passedChecks {
   display: flex;
@@ -3775,7 +3693,7 @@
   line-height: 15px;
 }
 .passedChecks > svg {
-  color: #84b69c;
+  color: var(--preview-detail);
 }
 .passedChecks strong {
   font-size: 12px;
@@ -3784,11 +3702,11 @@
   flex: 1;
 }
 .passedChecks > span {
-  color: #84b69c;
+  color: var(--preview-detail);
 }
 .passedChecks > b {
   font-weight: 400;
-  color: #ff7b72;
+  color: var(--preview-alert);
 }
 .githubPreview > .previewFooter {
   margin: 0;
@@ -3817,7 +3735,7 @@
   padding: 1px 5px;
   border-radius: 2px;
   background: #0d99ff;
-  color: white;
+  color: var(--neutral-100);
   font-size: 9px;
   line-height: 12px;
 }
@@ -3836,7 +3754,7 @@
 .notionPreview > .notionCrumb {
   font-size: 11px;
   line-height: 15px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-bottom: 3px;
 }
 .notionCrumb > span {
@@ -3865,13 +3783,13 @@
   place-items: center;
 }
 .notionTask[data-complete="true"] {
-  color: var(--muted);
+  color: var(--muted-foreground);
   text-decoration: line-through;
 }
 .notionTask[data-complete="true"] > span {
   background: #2383e2;
   border-color: #2383e2;
-  color: #fff;
+  color: var(--neutral-100);
 }
 .notionTask > span > svg {
   color: inherit;
@@ -3890,7 +3808,7 @@
   padding: 9px 14px;
   font-size: 12px;
   line-height: 16px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .composeTo > span {
   display: flex;
@@ -3907,7 +3825,7 @@
   height: 16px;
   background: #7b1fa2;
   border-radius: 50%;
-  color: white;
+  color: var(--neutral-100);
   font-size: 9px;
   font-style: normal;
 }
@@ -3925,7 +3843,7 @@
   padding: 12px 14px;
   font-size: 12px;
   line-height: 17px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .composeBody > p:last-child {
   opacity: 0.6;
@@ -3941,7 +3859,7 @@
   border-radius: 100px;
   background: #0b57d0;
   padding: 6px 18px;
-  color: white;
+  color: var(--neutral-100);
   font-size: 12px;
   line-height: 16px;
 }
@@ -4005,7 +3923,7 @@
   padding: 8px;
   font-size: 10px;
   line-height: 14px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .driveCrumb {
   display: flex;
@@ -4022,7 +3940,7 @@
   border-bottom: 1px solid var(--line);
   font-size: 10px;
   line-height: 14px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .driveTableHead > span:first-child {
   flex: 1;
@@ -4044,7 +3962,7 @@
   gap: 10px;
 }
 .drivePreview > div:first-child {
-  background: #426aaf15;
+  background: var(--preview-tint);
 }
 .drivePreview > div > span:not(.portrait) {
   flex: 1;
@@ -4076,11 +3994,6 @@
 .preview_pulse[data-active="false"],
 .preview_availity[data-active="false"] {
   translate: 14px 0;
-}
-@media (prefers-color-scheme: dark) {
-  .previewTitle {
-    background: #191919;
-  }
 }
 @media (max-width: 600px) {
   .toolPreview {
@@ -4117,14 +4030,11 @@
   display: inline-grid;
   place-items: center;
   border-radius: 6px;
-  background: #478be8;
-  color: white;
-}
-.channelIcon[data-channel="voice"] {
-  background: #39b763;
+  background: var(--primary-45);
+  color: var(--neutral-100);
 }
 .channelIcon[data-channel="pulse"] {
-  background: #d48368;
+  background: var(--secondary-44);
 }
 .channelIcon > svg {
   width: 66%;
@@ -4139,7 +4049,7 @@
   padding: 5px 8px 0;
   background: var(--ground);
   font-size: 9px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .browserTabs > span {
   display: flex;
@@ -4175,7 +4085,7 @@
   border-radius: 4px;
   background: var(--ground);
   padding: 4px 8px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 8px;
   line-height: 10px;
 }
@@ -4191,7 +4101,7 @@
 }
 .browserBody > strong > span {
   font-size: 8px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-weight: 400;
 }
 .browserBody > div {
@@ -4202,13 +4112,13 @@
 .browserBody small {
   margin-left: auto;
   font-size: 7px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .queueDot {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #8eb399;
+  background: var(--preview-detail);
 }
 .browserAgentCursor {
   position: absolute;
@@ -4222,14 +4132,14 @@
 .browserAgentCursor svg {
   width: 12px;
   height: 17px;
-  fill: #8eac93;
+  fill: var(--preview-detail);
   stroke: var(--raised);
   stroke-width: 1;
 }
 .browserAgentCursor > span {
   padding: 2px 5px;
-  background: #8eac93;
-  color: white;
+  background: var(--primary-42);
+  color: var(--neutral-100);
   font-size: 8px;
   border-radius: 3px;
   transform: translateY(8px);
@@ -4251,13 +4161,13 @@
   font-weight: 500;
 }
 .carePreviewHeading small {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 11px;
 }
 .previewStatus {
   width: 12px;
   height: 12px;
-  background: #67a9d8;
+  background: var(--preview-detail);
   border-radius: 4px;
 }
 .careTaskList {
@@ -4271,7 +4181,7 @@
   align-items: center;
   gap: 5px;
   font-size: 10px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-bottom: 8px;
 }
 .recordPreview h4 {
@@ -4281,13 +4191,13 @@
   margin-bottom: 8px;
 }
 .recordPreview h4 > span {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-weight: 400;
 }
 .recordPreview > p {
   font-size: 12px;
   line-height: 17px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .recordChecks {
   display: grid;
@@ -4301,7 +4211,7 @@
   font-size: 11px;
 }
 .recordChecks svg {
-  color: #70a184;
+  color: var(--preview-detail);
 }
 .recordPreview .taskRow {
   padding: 2px 0;
@@ -4327,7 +4237,7 @@
   gap: 5px;
   align-items: center;
   font-size: 10px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .scheduleColumns {
   display: flex;
@@ -4336,7 +4246,7 @@
 .scheduleColumns aside {
   display: grid;
   width: 30px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 8px;
 }
 .scheduleColumns > div {
@@ -4347,17 +4257,17 @@
 .scheduleColumns > div > div {
   position: relative;
   padding: 4px 9px;
-  border-left: 2px solid #9cb185;
-  background: #92b88a18;
+  border-left: 2px solid var(--preview-detail);
+  background: var(--preview-tint);
   border-radius: 3px;
 }
 .scheduleColumns > div > div:nth-child(2) {
-  border-color: #9f92c1;
-  background: #a396c218;
+  border-color: var(--secondary);
+  background: color-mix(in oklab, var(--secondary) 40%, transparent);
 }
 .scheduleColumns > div > div:nth-child(3) {
-  border-color: #c6997d;
-  background: #d1ac9118;
+  border-color: var(--preview-alert);
+  background: color-mix(in oklab, var(--preview-alert) 14%, transparent);
 }
 .scheduleColumns strong {
   display: block;
@@ -4369,7 +4279,7 @@
   display: block;
   line-height: 10px;
   font-size: 9px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .scheduleColumns .portrait {
   position: absolute;
@@ -4388,7 +4298,7 @@
 }
 .smsPreviewHeader > span {
   font-size: 9px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .smsPreviewBody {
   padding: 12px 14px;
@@ -4398,7 +4308,7 @@
 .smsPreviewBody > div {
   padding: 9px 11px;
   border-radius: 10px 10px 3px 10px;
-  background: #6289af1c;
+  background: var(--preview-tint);
   margin-left: 35px;
 }
 .smsPreviewBody > small {
@@ -4406,7 +4316,7 @@
   margin: 5px 0 8px;
   text-align: right;
   font-size: 9px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .smsPreviewBody > div:last-child {
   background: var(--ground);
@@ -4431,10 +4341,10 @@
   border-bottom: 1px solid var(--line);
 }
 .coverageDetails dt {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .coverageDetails dd {
-  color: #70957e;
+  color: var(--preview-detail);
 }
 .coverageDetails > div:last-child dd {
   color: var(--ink);

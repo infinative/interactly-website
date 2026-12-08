@@ -46,11 +46,15 @@
 a.nav-control {
   padding-inline: 1.125rem;
 }
-.nav-control[aria-current="page"],
 .nav-control:hover,
-.nav-control[data-state="open"],
 .nav-toggle:hover {
-  background: var(--accent);
+  background: var(--neutral-surface-hover);
+}
+.nav-control[aria-current="page"],
+.nav-control[data-state="open"],
+.nav-control:active,
+.nav-toggle:active {
+  background: var(--neutral-surface-active);
 }
 .nav-control svg {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -78,8 +82,8 @@ a.nav-control {
   background: var(--background);
   box-shadow:
     inset 0 -1px 0 var(--border),
-    0 2px 5px rgb(16 25 36 / 0.1),
-    0 5px 20px rgb(16 25 36 / 0.1);
+    0 2px 5px var(--shadow-color),
+    0 5px 20px var(--shadow-color);
   transition: height 0.26s cubic-bezier(0.22, 0.68, 0.16, 1);
 }
 .nav-menu-content {
@@ -143,7 +147,7 @@ a.nav-control {
 }
 @media (hover: hover) {
   .nav-dim-group:has(> a:hover) > a:not(:hover) {
-    opacity: 0.5;
+    opacity: 0.88;
   }
 }
 .nav-provider-list,
@@ -177,7 +181,7 @@ a.nav-control {
   overflow: hidden;
   position: relative;
   border-radius: 0.6rem;
-  background: var(--secondary);
+  background: var(--primary-surface);
   color: var(--foreground);
 }
 .nav-image-stage {
@@ -257,7 +261,7 @@ a.nav-control {
   text-underline-offset: 3px;
 }
 .nav-dim-group:has(> a:focus-visible) > a:not(:focus-visible) {
-  opacity: 0.5;
+  opacity: 0.88;
 }
 .nav-mobile-bar {
   display: flex;
@@ -273,7 +277,7 @@ a.nav-control {
   position: fixed;
   inset: 0;
   z-index: 45;
-  background: rgb(0 0 0 / 0.35);
+  background: var(--scrim);
 }
 .nav-sheet-overlay[data-state="open"] {
   animation: nav-fade-in 0.1s ease;
@@ -475,9 +479,9 @@ a.nav-control {
 }
 @media (hover: hover) {
   .nav-provider-list:has(a:hover) a:not(:hover) {
-    opacity: 0.5;
+    opacity: 0.88;
   }
 }
 .nav-provider-list:has(a:focus-visible) a:not(:focus-visible) {
-  opacity: 0.5;
+  opacity: 0.88;
 }
