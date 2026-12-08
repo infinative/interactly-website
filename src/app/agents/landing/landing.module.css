@@ -6,14 +6,12 @@
   --strong-line: var(--input);
   --action: var(--card);
   --action-border: var(--input);
-  --portrait-indigo: light-dark(var(--secondary-78), var(--secondary-55));
-  --portrait-paper: light-dark(var(--neutral-87), var(--neutral-58));
-  --portrait-persimmon: light-dark(var(--primary-79), var(--primary-69));
+  --portrait-top: light-dark(var(--neutral-99), var(--neutral-25));
+  --portrait-base: light-dark(var(--neutral-93), var(--neutral-29));
   --portrait-backdrop: linear-gradient(
-    180deg in oklab,
-    color-mix(in oklab, var(--portrait-indigo) 48%, var(--portrait-paper)) 0%,
-    color-mix(in oklab, var(--portrait-persimmon) 14%, var(--portrait-paper)) 47%,
-    color-mix(in oklab, var(--portrait-persimmon) 77%, var(--portrait-paper)) 100%
+    165deg in oklab,
+    color-mix(in oklab, var(--portrait-top) 96%, var(--secondary-65)),
+    color-mix(in oklab, var(--portrait-base) 94%, var(--primary-62))
   );
   --preview-detail: light-dark(var(--secondary-40), var(--secondary-80));
   --preview-tint: color-mix(in oklab, var(--preview-detail) 14%, transparent);
@@ -256,6 +254,16 @@
   will-change: transform;
   opacity: 0;
 }
+/* Pale felt needs a fine edge on paper. Each silhouette supplies its own shadow hue. */
+:is(.heroCard, .portrait) [data-silhouette] {
+  stroke: light-dark(color-mix(in oklab, currentColor 45%, var(--neutral-50)), transparent);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+:is(.heroCard, .portrait) [data-part="headwear"]:not(:empty) {
+  filter: var(--portrait-headwear-filter, none);
+}
 .heroCard > span {
   position: absolute;
   /* Frame the whole silhouette, including hats and scarves, with room to move. */
@@ -435,7 +443,14 @@
   height: 100%;
   background: center / contain no-repeat var(--phone-light-image);
 }
+/* Bring out dark hats and headset bands against charcoal. */
+:global(html[data-theme="dark"]) .experience {
+  --portrait-headwear-filter: brightness(1.5);
+}
 @media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .experience {
+    --portrait-headwear-filter: brightness(1.5);
+  }
   :global(html:not([data-theme="light"])) .phoneBase {
     background-image: var(--phone-dark-image);
   }

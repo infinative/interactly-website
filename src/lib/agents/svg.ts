@@ -225,7 +225,7 @@ export function characterSvg({
         '<path d="M97 124Q100 127 103 124" fill="none" stroke="#262534" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>',
       ),
   );
-  const body = `<g data-part="body">${textured ? `<path d="${fur.edge}" fill="none" stroke="${agent.color}" stroke-opacity=".72" stroke-width=".75" stroke-linecap="round"/>` : ""}<path d="${shape}" fill="url(#${uid}-felt)"/><path d="${shape}" fill="url(#${uid}-shade)"/>${textured ? `<g clip-path="url(#${uid}-clip)" fill="none" stroke-linecap="round"><path d="${fur.dark}" stroke="${agent.dark}" stroke-opacity=".15" stroke-width=".45"/><path d="${fur.light}" stroke="${agent.light}" stroke-opacity=".38" stroke-width=".5"/></g>` : ""}</g>`;
+  const body = `<g data-part="body">${textured ? `<path d="${fur.edge}" fill="none" stroke="${agent.color}" stroke-opacity=".72" stroke-width=".75" stroke-linecap="round"/>` : ""}<path data-silhouette="" color="${agent.dark}" d="${shape}" fill="url(#${uid}-felt)"/><path d="${shape}" fill="url(#${uid}-shade)"/>${textured ? `<g clip-path="url(#${uid}-clip)" fill="none" stroke-linecap="round"><path d="${fur.dark}" stroke="${agent.dark}" stroke-opacity=".15" stroke-width=".45"/><path d="${fur.light}" stroke="${agent.light}" stroke-opacity=".38" stroke-width=".5"/></g>` : ""}</g>`;
   const cues =
     group(
       "thoughts",
