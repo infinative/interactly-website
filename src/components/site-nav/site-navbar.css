@@ -181,7 +181,7 @@ a.nav-control {
   overflow: hidden;
   position: relative;
   border-radius: 0.6rem;
-  background: var(--primary-surface);
+  background: var(--secondary-surface);
   color: var(--foreground);
 }
 .nav-image-stage {
@@ -356,6 +356,9 @@ a.nav-control {
   margin-top: 1.5rem;
   color: var(--primary-foreground);
   background: var(--primary);
+}
+.nav-sheet-links > .nav-demo:hover {
+  background: var(--primary-fill-hover);
 }
 .nav-sheet-links > .nav-demo svg {
   display: none;

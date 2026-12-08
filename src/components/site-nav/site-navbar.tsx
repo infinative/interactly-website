@@ -34,7 +34,7 @@ function Brand({ onClick }: { onClick?: () => void }) {
 
 function DemoLink({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <Link href={demoLink.href} className={cn(buttonVariants({ size: "marketing", className: "nav-demo" }))} onNavigate={onNavigate}>
+    <Link href={demoLink.href} className={cn(buttonVariants({ variant: "outline", size: "marketing", className: "nav-demo" }))} onNavigate={onNavigate}>
       {demoLink.title} <ChevronRight size={16} aria-hidden="true" />
     </Link>
   );

@@ -40,6 +40,7 @@
 }
 .scale input:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .scale label, .roles th { font-weight: 550; }
+.scale label small { display: block; color: var(--muted-foreground); font-size: .8125rem; font-weight: 400; }
 .scale output { display: flex; gap: .6rem; align-items: center; font-size: .875rem; }
 .scale output small { display: block; color: var(--muted-foreground); font-size: .75rem; }
 .scale output i, .roles i { display: block; width: 1.4rem; height: 1.4rem; border-radius: .2rem; }

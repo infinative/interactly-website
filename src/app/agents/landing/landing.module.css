@@ -6,15 +6,15 @@
   --strong-line: var(--input);
   --action: var(--card);
   --action-border: var(--input);
-  --portrait-surface: light-dark(var(--neutral-90), var(--neutral-75));
-  --preview-detail: light-dark(var(--primary-40), var(--primary-80));
+  --portrait-surface: light-dark(var(--neutral-93), var(--neutral-38));
+  --preview-detail: light-dark(var(--secondary-40), var(--secondary-80));
   --preview-tint: color-mix(in oklab, var(--preview-detail) 14%, transparent);
-  --preview-alert: var(--thread);
+  --preview-alert: var(--destructive);
   --phone-screen: light-dark(var(--neutral-100), var(--neutral-10));
   --phone-chrome: light-dark(var(--neutral-95), var(--neutral-20));
   --phone-incoming: light-dark(var(--neutral-90), var(--neutral-28));
   --phone-link: var(--preview-detail);
-  --phone-outgoing: var(--primary-45);
+  --phone-outgoing: var(--secondary-45);
 
   /* Third-party product marks and operating-system controls retain their identity. */
   --messages-mark: linear-gradient(#5bf06b, #08bd28);
@@ -173,10 +173,10 @@
   white-space: nowrap;
   transition:
     transform 0.2s,
-    opacity 0.2s;
+    background-color 0.2s;
 }
 .primaryCta:hover {
-  opacity: 0.85;
+  background: var(--primary-fill-hover);
   transform: translateY(-1px);
 }
 .navCta .primaryCta {
@@ -637,7 +637,7 @@
 .mailHeader {
   display: flex;
   align-items: center;
-  color: var(--primary-45);
+  color: var(--phone-link);
   padding: calc(12 * var(--u));
   gap: calc(5 * var(--u));
   border-bottom: 1px solid var(--border);
@@ -1596,7 +1596,7 @@
   align-items: center;
   justify-content: center;
   overflow: clip;
-  background: var(--secondary-75);
+  background: var(--primary-75);
 }
 .closingArtwork {
   position: absolute;
@@ -2754,7 +2754,7 @@
   width: calc(26 * var(--u));
   height: calc(32 * var(--u));
   border-radius: calc(4 * var(--u));
-  background: var(--secondary-42);
+  background: var(--primary-42);
   color: var(--neutral-100);
   padding-bottom: calc(4 * var(--u));
   font-size: calc(7 * var(--u));
@@ -2871,7 +2871,7 @@
   color: var(--ink);
 }
 .fileTabs > span > svg {
-  color: var(--secondary-75);
+  color: var(--primary-75);
 }
 .fileTabs > span:nth-child(2) > svg {
   color: var(--muted-foreground);
@@ -2932,7 +2932,7 @@
   top: 1px;
   width: 16px;
   height: 8px;
-  background: var(--primary-45);
+  background: var(--secondary-45);
   border-radius: 2px 5px 0 0;
 }
 .folderIcon::after {
@@ -2942,8 +2942,8 @@
   top: 5px;
   width: 34px;
   height: 24px;
-  border-top: 3px solid var(--primary-65);
-  background: var(--primary-80);
+  border-top: 3px solid var(--secondary-65);
+  background: var(--secondary-80);
   border-radius: 5px;
 }
 .memoryWindow {
@@ -4030,11 +4030,11 @@
   display: inline-grid;
   place-items: center;
   border-radius: 6px;
-  background: var(--primary-45);
+  background: var(--secondary-45);
   color: var(--neutral-100);
 }
 .channelIcon[data-channel="pulse"] {
-  background: var(--secondary-44);
+  background: var(--primary-44);
 }
 .channelIcon > svg {
   width: 66%;
@@ -4138,7 +4138,7 @@
 }
 .browserAgentCursor > span {
   padding: 2px 5px;
-  background: var(--primary-42);
+  background: var(--secondary-42);
   color: var(--neutral-100);
   font-size: 8px;
   border-radius: 3px;

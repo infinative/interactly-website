@@ -651,9 +651,9 @@ function FileWindow() {
                   rx="2"
                   fill={
                     f.kind === "PDF"
-                      ? "var(--secondary-42)"
+                      ? "var(--primary-42)"
                       : f.kind === "CSV"
-                        ? "var(--primary-40)"
+                        ? "var(--secondary-40)"
                         : "var(--neutral-35)"
                   }
                 />

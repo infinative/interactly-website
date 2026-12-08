@@ -36,7 +36,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: light-dark(transparent, color-mix(in srgb, var(--primary-12) 15%, transparent));
+  background: light-dark(transparent, color-mix(in srgb, var(--secondary-12) 15%, transparent));
 }
 .illustration img { display: block; width: 100%; height: auto; }
 .stop { position: relative; display: grid; height: 100%; padding-block-start: 100%; color: inherit; }
@@ -103,7 +103,7 @@
   /* These labels sit on the light paper in the photograph. */
   .stop {
     --caption-ink: var(--neutral-22);
-    --caption-accent: var(--secondary-42);
+    --caption-accent: var(--primary-42);
     display: flex;
     align-items: center;
     justify-content: end;

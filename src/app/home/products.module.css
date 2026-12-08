@@ -1,9 +1,9 @@
 .section {
-  --blueprint: light-dark(var(--primary-31), var(--primary-22));
+  --blueprint: light-dark(var(--secondary-31), var(--secondary-22));
   --blueprint-ink: var(--neutral-97);
-  --blueprint-muted: var(--primary-90);
-  --blueprint-rule: var(--primary-66);
-  --blueprint-branch: var(--secondary-81);
+  --blueprint-muted: var(--secondary-90);
+  --blueprint-rule: var(--secondary-66);
+  --blueprint-branch: var(--primary-81);
   padding-block: clamp(4rem, 6vw, 6.5rem);
   background: var(--blueprint);
   color: var(--blueprint-ink);
@@ -21,7 +21,7 @@
 .artifact { align-self: start; min-width: 0; }
 .exampleLabel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-bottom: .75rem; border-bottom: 1px solid var(--blueprint-rule); font-size: .8rem; font-weight: 600; }
 .exampleLabel span { color: var(--blueprint-muted); font-weight: 400; }
-.trigger { display: inline-block; margin-top: 1.3rem; padding: .8rem 1rem; border: 1px solid var(--primary-83); color: var(--blueprint-ink); font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 600; }
+.trigger { display: inline-block; margin-top: 1.3rem; padding: .8rem 1rem; border: 1px solid var(--secondary-83); color: var(--blueprint-ink); font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 600; }
 .rules { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); padding-top: 2.4rem; }
 .rules::before { position: absolute; top: 0; left: 1.25rem; height: 1.2rem; border-left: 2px solid var(--blueprint-branch); content: ""; }
 .rules::after { position: absolute; top: 1.2rem; left: 1.25rem; right: calc(25% - .4rem); height: 1.2rem; border: 2px solid var(--blueprint-branch); border-left: 0; border-bottom: 0; content: ""; }
@@ -29,8 +29,8 @@
 .rules > div:first-child::before { position: absolute; top: -1.2rem; left: 1.2rem; height: 1.2rem; border-left: 2px solid var(--blueprint-branch); content: ""; }
 .rules > div > span { color: var(--blueprint-muted); font-size: .9rem; }
 .rules strong { font-size: clamp(1.05rem, 1.4vw, 1.3rem); font-weight: 600; }
-.brief { --note-paper: light-dark(var(--neutral-95), var(--neutral-85)); position: relative; max-width: 38rem; margin: 1.5rem auto 0; padding: clamp(1.3rem, 2.5vw, 2rem); background: var(--note-paper); color: var(--neutral-22); box-shadow: 0 8px 0 var(--primary-16); }
-.brief::before { position: absolute; top: -.35rem; left: 1.4rem; width: 2.5rem; height: .6rem; background: var(--secondary-73); content: ""; }
+.brief { --note-paper: light-dark(var(--neutral-95), var(--neutral-85)); position: relative; max-width: 38rem; margin: 1.5rem auto 0; padding: clamp(1.3rem, 2.5vw, 2rem); background: var(--note-paper); color: var(--neutral-22); box-shadow: 0 8px 0 var(--secondary-16); }
+.brief::before { position: absolute; top: -.35rem; left: 1.4rem; width: 2.5rem; height: .6rem; background: var(--primary-73); content: ""; }
 .brief > div { display: grid; grid-template-columns: minmax(8rem, .8fr) minmax(0, 1.2fr); gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--neutral-72); font-size: .95rem; line-height: 1.4; }
 .brief > div:last-child { border: 0; }
 .brief dt { color: var(--neutral-40); }

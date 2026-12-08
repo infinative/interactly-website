@@ -14,7 +14,7 @@ export function DemoSection() {
           <span className={styles.thread} aria-hidden="true" />
           <Link
             href={demoLink.href}
-            className={buttonVariants({ size: "marketing", variant: "outline", className: styles.action })}
+            className={buttonVariants({ size: "marketing", className: styles.action })}
           >
             {homeCopy.demo.link} <ArrowRight aria-hidden="true" />
           </Link>

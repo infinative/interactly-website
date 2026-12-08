@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { colorAt } from "./scales.mjs";
+import { colorAt, palettes } from "./scales.mjs";
 import styles from "./color-foundations.module.css";
 
 const families = [
-  { name: "Primary", key: "primary", initial: 38 },
-  { name: "Secondary", key: "secondary", initial: 49 },
-  { name: "Neutral", key: "neutral", initial: 24 },
+  { name: "Primary", key: "primary" },
+  { name: "Secondary", key: "secondary" },
+  { name: "Neutral", key: "neutral" },
 ] as const;
 
 const groups = [
@@ -18,18 +18,18 @@ const groups = [
 ] as const;
 
 function ToneScale({ family }: { family: (typeof families)[number] }) {
-  const [tone, setTone] = useState<number>(family.initial);
+  const [tone, setTone] = useState<number>(palettes[family.key].keyTone);
   const token = `--${family.key}-${tone}`;
   const id = `tone-${family.key}`;
   const colors = Array.from({ length: 101 }, (_, i) => `var(--${family.key}-${i})`);
 
   return (
     <div className={styles.scale}>
-      <label htmlFor={id}>{family.name}</label>
+      <label htmlFor={id}>{family.name}<small id={`${id}-name`} aria-hidden="true">{palettes[family.key].name}</small></label>
       <input
         type="range" min={0} max={100} step={1} id={id}
         value={tone} onChange={(event) => setTone(event.currentTarget.valueAsNumber)}
-        aria-valuetext={`${family.name} ${tone}`}
+        aria-describedby={`${id}-name`} aria-valuetext={`${family.name} ${tone}`}
         style={{ backgroundImage: `linear-gradient(to right, ${colors.join(", ")})` }}
       />
       <output htmlFor={id}>
