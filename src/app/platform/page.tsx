@@ -23,6 +23,15 @@ export default function Page() {
           link: { href: "/platform/pulse", label: "Explore Pulse" },
         },
         {
+          id: "agents-of-care",
+          title: "Agents of Care",
+          body: "Meet the agents that coordinate referrals, prepare for visits, and follow up with patients, with your team in control.",
+          link: {
+            href: "/platform/agents-of-care",
+            label: "Explore Agents of Care",
+          },
+        },
+        {
           id: "appointment-request",
           title: "Inside an appointment workflow",
           body: "A patient asks to move a visit. A routine change can go to scheduling. If the patient also raises a care question, that part goes to clinical staff.",
@@ -45,7 +54,8 @@ export default function Page() {
       ]}
     >
       Workflow Builder is where you design the work. Pulse is where care teams
-      prepare, find answers, and document visits.
+      prepare, find answers, and document visits. Agents of Care brings the agents
+      working alongside your team into view.
     </SitemapPage>
   );
 }

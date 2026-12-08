@@ -3,6 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { SiteNavbar } from "@/components/site-nav/site-navbar";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 
 const headline = "Build the systems your care team runs on.";
@@ -30,9 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SiteNavbar />
-        {children}
-        <SiteFooter />
+        <SiteShell navbar={<SiteNavbar />} footer={<SiteFooter />}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   );

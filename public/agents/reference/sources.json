@@ -1,0 +1,76 @@
+[
+  {
+    "source": "https://www.skydive.com/fonts/aeonik-regular.woff2",
+    "file": "aeonik-regular.woff2",
+    "bytes": 50160
+  },
+  {
+    "source": "https://www.skydive.com/fonts/aeonik-medium.woff2",
+    "file": "aeonik-medium.woff2",
+    "bytes": 52052
+  },
+  {
+    "source": "https://www.skydive.com/assets/inter-latin-400-normal-C38fXH4l.woff2",
+    "file": "inter-latin-400-normal-C38fXH4l.woff2",
+    "bytes": 23664
+  },
+  {
+    "source": "https://www.skydive.com/assets/inter-latin-500-normal-Cerq10X2.woff2",
+    "file": "inter-latin-500-normal-Cerq10X2.woff2",
+    "bytes": 24272
+  },
+  {
+    "source": "https://www.skydive.com/images/marketing/home/phone/phone-base.webp",
+    "file": "phone-base.webp",
+    "bytes": 71442
+  },
+  {
+    "source": "https://www.skydive.com/images/marketing/home/phone/phone-base-dark.webp",
+    "file": "phone-base-dark.webp",
+    "bytes": 536842
+  },
+  {
+    "file": "mountains-clean.png",
+    "source": "https://www.skydive.com/images/marketing/home/cta/mountains.webp",
+    "method": "imagegen edit",
+    "purpose": "Remove the original humanoid; overlay the original Interactly vector companion.",
+    "prompt": "Remove only the purple-haired humanoid character, clothing, bag, body and feet. Preserve the landscape, sunset, clouds, foreground rock and framing. Inpaint the removed figure with the landscape behind it. No new subjects or text.",
+    "bytes": 1662436
+  },
+  {
+    "file": "integrations/eclinicalworks.png",
+    "source": "https://cdn.prod.website-files.com/68b01d22dafb7060db875f76/6a48df18f200933aba63ae51_eclinicalworks.png",
+    "catalog": "https://www.interactly.ai/integrations",
+    "bytes": 13049
+  },
+  {
+    "file": "integrations/salesforce.png",
+    "source": "https://cdn.prod.website-files.com/68b01d22dafb7060db875f76/6a48e0b7f45c1dd84b1f7da4_Salesforce%20Health%20Cloud.png",
+    "catalog": "https://www.interactly.ai/integrations",
+    "bytes": 59555
+  },
+  {
+    "file": "integrations/availity.png",
+    "source": "https://cdn.prod.website-files.com/68b01d22dafb7060db875f76/6a48dfe5a18802c43c1569ed_Availity.png",
+    "catalog": "https://www.interactly.ai/integrations",
+    "bytes": 116621
+  },
+  {
+    "file": "integrations/twilio.png",
+    "source": "https://cdn.prod.website-files.com/68b01d22dafb7060db875f76/6a48df56be53daa1c77b67d6_Twilio.png",
+    "catalog": "https://www.interactly.ai/integrations",
+    "bytes": 10556
+  },
+  {
+    "file": "integrations/athena.png",
+    "source": "https://cdn.prod.website-files.com/68b01d22dafb7060db875f76/6a48e2080b17a51efe7649cc_Athena%20health.png",
+    "catalog": "https://www.interactly.ai/integrations",
+    "bytes": 13574
+  },
+  {
+    "file": "integrations/epic.png",
+    "source": "https://cdn.prod.website-files.com/68b01d22dafb7060db875f76/6a48de65088ffb1e4456caf6_Epic.png",
+    "catalog": "https://www.interactly.ai/integrations",
+    "bytes": 9174
+  }
+]

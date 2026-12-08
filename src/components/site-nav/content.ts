@@ -191,6 +191,13 @@ export const platformProducts = [
     icon: Activity,
     example: "Before a home visit, review the patient’s history. During the visit, look up your team’s guidance. Afterward, review and document the notes.",
   },
+  {
+    title: "Agents of Care",
+    href: "/platform/agents-of-care",
+    detail: "Meet the agents working alongside your care team.",
+    icon: HeartHandshake,
+    example: "Coordinate referrals, prepare for visits, and follow up with patients, with your team in control.",
+  },
 ] satisfies (NavEntry & { example: string })[];
 
 export const platformGroups = [

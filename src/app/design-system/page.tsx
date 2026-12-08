@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AgentCharacter } from "@/design-system/agents";
+import styles from "@/app/agents/studio/studio.module.css";
+export const metadata: Metadata = {
+  title: "Design system · Interactly",
+  robots: { index: false, follow: false },
+};
+export default function DesignSystemPage() {
+  return (
+    <main className={styles.studio}>
+      <header className={styles.heading}>
+        <div>
+          <p className={styles.eyebrow}>INTERACTLY / DESIGN SYSTEM</p>
+          <h1>
+            Made to feel
+            <br />
+            like Interactly.
+          </h1>
+        </div>
+        <p className={styles.intro}>
+          Reusable foundations for the product
+          <br />
+          and the people behind every task.
+        </p>
+      </header>
+      <Link href="/design-system/agents/" className={styles.libraryCard}>
+        <div>
+          <p className={styles.eyebrow}>01 / COMPANIONS</p>
+          <h2>A family with personality.</h2>
+          <p>
+            Shape, color, expression and motion.
+            <br />
+            Explore, customize and export an agent.
+          </p>
+          <span>Open the companion system →</span>
+        </div>
+        <div className={styles.libraryCast}>
+          <AgentCharacter agent="milo" size={160} decorative />
+          <AgentCharacter agent="sol" state="thinking" size={160} decorative />
+          <AgentCharacter agent="rue" size={160} decorative />
+        </div>
+      </Link>
+      <p className={styles.foundationNote}>
+        Interface foundations: semantic color tokens in globals.css, Geist
+        typography, and shadcn/ui components. The companion library extends
+        those foundations with its own identity and motion tokens.
+      </p>
+    </main>
+  );
+}
