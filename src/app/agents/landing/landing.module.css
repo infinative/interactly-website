@@ -1,17 +1,15 @@
 .experience {
-  --ground: light-dark(#f7f7f7, #101010);
-  --raised: light-dark(var(--neutral-100), #202020);
-  --ink: light-dark(#262523, #f5f5f5);
+  --ground: var(--background);
+  --raised: var(--card);
+  --ink: var(--foreground);
+  --heading: light-dark(var(--secondary-28), var(--secondary-96));
+  --copy: light-dark(var(--secondary-40), var(--secondary-83));
   --line: var(--border);
   --strong-line: var(--input);
-  --action: light-dark(var(--neutral-100), #323232);
-  --action-border: light-dark(#e4e4e7, #454545);
-  --portrait-paper: #f0eeeb;
-  --portrait-backdrop: light-dark(var(--portrait-paper), #2e2e2e);
-  /* A studio photograph carries its own light through a theme change. */
-  --portrait-studio: linear-gradient(180deg, #a59aa2, #ccada3 50%, #df9370);
-  --hero-action-ink: light-dark(var(--neutral-100), #181818);
-  --hero-action-hover: light-dark(#4d4a46, #deddd9);
+  --action: light-dark(var(--card), var(--neutral-30));
+  --action-border: var(--border);
+  --portrait-paper: var(--neutral-94);
+  --portrait-backdrop: light-dark(var(--portrait-paper), var(--neutral-29));
   --preview-detail: light-dark(var(--secondary-40), var(--secondary-80));
   --preview-tint: color-mix(in oklab, var(--preview-detail) 14%, transparent);
   --preview-alert: var(--destructive);
@@ -60,6 +58,7 @@
 .experience h1,
 .experience h2,
 .experience h3 {
+  color: var(--heading);
   font-family: var(--agents-display), Arial, sans-serif;
   font-weight: 500;
 }
@@ -164,15 +163,15 @@
 .login {
   font-size: 14px;
 }
-.primaryCta {
+.experience .primaryCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 10px 18px;
   border-radius: 100px;
-  background: var(--ink);
-  color: var(--hero-action-ink) !important;
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-size: 16px;
   line-height: 20px;
   font-weight: 500;
@@ -181,15 +180,15 @@
     transform 0.2s,
     background-color 0.2s;
 }
-.primaryCta:hover {
-  background: var(--hero-action-hover);
+.experience .primaryCta:hover {
+  background: var(--primary-fill-hover);
   transform: translateY(-1px);
 }
 .navCta .primaryCta {
   font-size: 14px;
   padding: 10px 28px;
 }
-.smallCta {
+.experience .smallCta {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
@@ -197,9 +196,10 @@
   gap: 12px;
   min-height: 36px;
   padding: 9px 16px;
-  border: 1px solid var(--action-border);
+  border: 1px solid var(--primary-border);
   border-radius: 100px;
-  background: var(--action);
+  background: var(--primary-surface);
+  color: var(--primary-text-muted);
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.08em;
@@ -210,8 +210,9 @@
     background 0.2s,
     transform 0.2s;
 }
-.smallCta:hover {
-  background: var(--line);
+.experience .smallCta:hover {
+  background: var(--primary-surface-hover);
+  border-color: var(--primary-border-hover);
   transform: translateY(-1px);
 }
 .menuButton {
@@ -245,9 +246,8 @@
   left: 0;
   top: 0;
   border-radius: 9px;
-  background: var(--portrait-studio);
-  box-shadow: 0 1px 2px #26252314, 0 6px 18px #26252312;
-  outline: 1px solid #2625230d;
+  box-shadow: 0 1px 2px var(--shadow-color), 0 6px 16px -5px var(--shadow-color);
+  outline: 1px solid color-mix(in oklab, var(--secondary-32) 10%, transparent);
   outline-offset: -1px;
   overflow: hidden;
   will-change: transform;
@@ -263,21 +263,31 @@
 :is(.heroCard, .portrait) [data-part="headwear"]:not(:empty) {
   filter: var(--portrait-headwear-filter, none);
 }
-/* Studio portraits carry stronger pigment than the small app avatars. */
+/* Pair cool felt with apricot light, warm felt with periwinkle.
+   Keep the same studio lighting across themes and frame shapes. */
 .experience [data-portrait-studio] {
   --portrait-headwear-filter: none;
+  background: linear-gradient(155deg, var(--primary-94), var(--primary-76));
+}
+.experience :is(
+  [data-portrait-studio="peach"],
+  [data-portrait-studio="rose"],
+  [data-portrait-studio="honey"],
+  [data-portrait-studio="oat"]
+) {
+  background: linear-gradient(155deg, var(--secondary-94), var(--secondary-70));
 }
 .experience [data-portrait-studio] [data-felt] > stop:first-child {
   stop-color: oklch(from currentColor calc(l + 0.12) calc(c * 1.2) h);
 }
 .experience [data-portrait-studio] [data-felt] > stop:nth-child(2) {
-  stop-color: oklch(from currentColor calc(l - 0.085) calc(c * 1.65) h);
+  stop-color: oklch(from currentColor calc(l - 0.05) calc(c * 1.9) h);
 }
 .experience [data-portrait-studio] [data-felt] > stop:last-child {
-  stop-color: oklch(from currentColor calc(l - 0.24) calc(c * 1.3) h);
+  stop-color: oklch(from currentColor calc(l - 0.225) calc(c * 1.55) h);
 }
 .experience [data-portrait-studio] [data-silhouette] {
-  stroke: color-mix(in oklab, currentColor 48%, var(--neutral-23));
+  stroke: color-mix(in oklab, currentColor 60%, var(--secondary-25));
 }
 .heroCenter {
   position: absolute;
@@ -302,7 +312,7 @@
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: var(--muted-foreground);
+  color: var(--copy);
   margin-top: 0;
 }
 .toolIcon {
@@ -329,13 +339,14 @@
   justify-content: center;
   gap: 14px;
   font-size: 12px;
-  color: var(--muted-foreground);
+  color: var(--copy);
 }
 .worksWith .toolIcon {
   width: 20px;
   height: 20px;
 }
 .intro {
+  color: var(--heading);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -409,7 +420,7 @@
 .sceneCopy p {
   font-size: 16px;
   line-height: 25px;
-  color: var(--muted-foreground);
+  color: var(--copy);
   max-width: 430px;
 }
 .sceneCopy .smallCta {
@@ -948,9 +959,9 @@
   color: var(--preview-detail);
 }
 .orbitScene {
-  --orbit-ambient: #965a46;
-  --orbit-track: light-dark(#e4e4e7, #2e2e2e);
-  --orbit-track-active: light-dark(#d4d4d8, #3d3d3d);
+  --orbit-ambient: var(--primary);
+  --orbit-track: var(--secondary-border-hover);
+  --orbit-track-active: var(--secondary-border-active);
   position: relative;
   height: calc(var(--scene-height) * 8.4);
 }
@@ -1072,7 +1083,8 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--action);
+  /* The dark vendor marks need a light base in either theme. */
+  background: var(--neutral-100);
   box-shadow:
     0 6px 16px -4px color-mix(in srgb, var(--neutral-19) 10%, transparent),
     0 2px 5px -2px color-mix(in srgb, var(--neutral-19) 6%, transparent);
@@ -1107,7 +1119,6 @@
 .orbitCompanion .portrait {
   width: 48px;
   height: 48px;
-  background: var(--portrait-studio);
 }
 .orbitScene[data-team="true"] .orbitNode {
   --node-scale: 1.35;
@@ -1380,7 +1391,7 @@
 .templatesHeader p {
   font-size: 18px;
   line-height: 28px;
-  color: var(--muted-foreground);
+  color: var(--copy);
 }
 .templatesHeader .smallCta {
   flex-shrink: 0;
@@ -1397,7 +1408,7 @@
   flex-direction: column;
   min-height: 294px;
   padding: 24px;
-  border: 1px solid light-dark(#edebe7, #2e2e2e);
+  border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--raised);
   opacity: var(--tp);
@@ -1406,7 +1417,8 @@
   transition: background-color 0.15s;
 }
 .templateCard:hover {
-  background: light-dark(#f5f4f0, #2a2a2a);
+  background: var(--secondary-surface-hover);
+  border-color: var(--secondary-border-hover);
 }
 .templateTop {
   display: flex;
@@ -1465,8 +1477,8 @@
   color: var(--muted-foreground);
 }
 .stories {
-  --story-card-surface: light-dark(var(--neutral-100), #191919);
-  --story-card-edge: light-dark(#edebe7, #2e2e2e);
+  --story-card-surface: var(--raised);
+  --story-card-edge: var(--line);
   --story-card-shadow: light-dark(rgb(38 37 35 / 15%), rgb(0 0 0 / 50%));
   position: relative;
   display: flex;
@@ -1547,7 +1559,7 @@
   align-items: center;
   gap: 8px;
   font-size: 16px;
-  color: var(--muted-foreground);
+  color: var(--primary-text-muted);
 }
 .storyCarousel {
   width: 100%;
@@ -1618,12 +1630,12 @@
   display: flex;
   gap: 7px;
   align-items: center;
-  color: var(--muted-foreground);
+  color: var(--primary-text-muted);
   font-size: 10px;
   margin-top: auto;
 }
 .closing {
-  --landscape-ink: #262523;
+  --landscape-ink: light-dark(var(--secondary-22), var(--ground));
   height: 760px;
   position: relative;
   display: flex;
@@ -1647,11 +1659,18 @@
 }
 .closingGradient {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 345px;
-  background: linear-gradient(to bottom, transparent, var(--landscape-ink) 86%);
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse max(60%, 420px) 240px at 50% 43%,
+      color-mix(in srgb, var(--secondary-16) 30%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(100% - 345px),
+      var(--landscape-ink) calc(100% - 48px)
+    );
 }
 .closingCopy {
   position: relative;
@@ -1666,14 +1685,10 @@
   line-height: 96px;
   letter-spacing: -3px;
   color: var(--neutral-100);
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--secondary-16) 24%, transparent);
 }
 .closingCopy .primaryCta {
-  background: var(--landscape-ink);
-  color: var(--neutral-100) !important;
   padding: 15px 30px;
-}
-.closingCopy .primaryCta:hover {
-  background: var(--neutral-33);
 }
 .mountainAgent {
   position: absolute;
@@ -3337,7 +3352,8 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  color: var(--ink);
+  color: var(--primary-text-muted);
+  background: var(--primary-surface);
   border-radius: 50%;
 }
 .templateDescription {
@@ -3353,7 +3369,7 @@
 .templateDescription > p {
   font-size: 14px;
   line-height: 20px;
-  color: var(--muted-foreground);
+  color: var(--copy);
 }
 .templateTools {
   margin-top: auto;
@@ -3367,7 +3383,7 @@
   height: 24px;
   margin: 0;
   border-radius: 50%;
-  background: light-dark(#fafafa, #2e2e2e);
+  background: var(--neutral-96);
 }
 .templateTools .toolIcon {
   width: 13px;

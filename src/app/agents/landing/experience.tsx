@@ -37,6 +37,7 @@ import {
 import {
   AgentCharacter,
   agents,
+  configFor,
   palettes,
   type AgentId,
   type AgentState,
@@ -150,15 +151,20 @@ function Portrait({
   className = "",
   size = 64,
   frame = "circle",
+  studio = false,
 }: {
   agent?: AgentId;
   state?: AgentState;
   className?: string;
   size?: number;
   frame?: "circle" | "square";
+  studio?: boolean;
 }) {
   return (
-    <span className={`${s.portrait} ${className}`}>
+    <span
+      className={`${s.portrait} ${className}`}
+      data-portrait-studio={studio ? configFor(agent).palette : undefined}
+    >
       <AgentCharacter
         agent={agent}
         state={state}
@@ -193,7 +199,12 @@ function Hero() {
       <div className={s.sticky}>
         <div className={s.heroCards} data-hero-cards aria-hidden="true">
           {agents.map((agent) => (
-            <div key={agent.id} className={s.heroCard} data-hero-card data-portrait-studio>
+            <div
+              key={agent.id}
+              className={s.heroCard}
+              data-hero-card
+              data-portrait-studio={agent.palette}
+            >
               <AgentCharacter agent={agent.id} size={64} fitPortrait="card" decorative />
             </div>
           ))}
@@ -1081,7 +1092,7 @@ function Orbit() {
           </svg>
           <div className={s.orbitCore}>
             <div className={s.orbitCoreAgent}>
-              <Portrait agent="pip" state="thinking" size={96} />
+              <Portrait agent="pip" state="thinking" size={96} studio />
             </div>
             <div className={s.orbitCoreBrand}>
               <Brand word={false} />
@@ -1099,11 +1110,12 @@ function Orbit() {
               <span className={s.orbitTool}>
                 <ToolIcon name={n.tool} />
               </span>
-              <span className={s.orbitCompanion} data-portrait-studio>
+              <span className={s.orbitCompanion}>
                 <Portrait
                   agent={n.agent}
                   state={i % 3 === 0 ? "working" : "idle"}
                   size={48}
+                  studio
                 />
               </span>
             </div>
@@ -1209,7 +1221,7 @@ function Templates() {
               data-template={i}
             >
               <div className={s.templateTop}>
-                <Portrait agent={t.id} size={42} frame="square" />
+                <Portrait agent={t.id} size={42} frame="square" studio />
                 <span className={s.templateAdd}>
                   <Plus size={13} />
                 </span>
