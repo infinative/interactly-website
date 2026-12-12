@@ -1,6 +1,7 @@
 import {
   configFor,
   resolveCharacter,
+  shapes,
   wardrobeFor,
   stateDetails,
   type Accessory,
@@ -9,6 +10,7 @@ import {
   type AgentState,
   type CharacterConfig,
   type Personality,
+  type Shape,
 } from "./model";
 import { blendPose, getPose, type Pose } from "./motion";
 
@@ -62,10 +64,13 @@ function point(angle: number, shape: number, fraction = 1) {
       Math.sign(y) * Math.abs(y) ** exponent * radii[1] * contour * fraction,
   ];
 }
-function bodyPath(shape: number) {
-  const points = Array.from({ length: 80 }, (_, i) =>
+const contours = shapes.map((_, shape) =>
+  Array.from({ length: 80 }, (_, i) =>
     point((i * Math.PI * 2) / 80, shape),
-  );
+  ),
+);
+function bodyPath(shape: number) {
+  const points = contours[shape];
   return (
     points
       .map(([x, y], i) => {
@@ -169,14 +174,83 @@ export function poseAttributes(
   };
 }
 
-// Frame the existing artwork using its native silhouette and accessory extents.
-function portraitViewBox(agent: AgentDefinition, wardrobe: AgentDefinition["wardrobe"]) {
-  const headTop = { none: Infinity, cap: 29, beret: 20, beanie: 13, headphones: 40 };
-  const contour = Array.from({ length: 48 }, (_, i) => point(i * Math.PI / 24, agent.shape));
-  const top = Math.min(headTop[wardrobe.head], ...contour.map(([, y]) => y));
-  const bottom = Math.max(wardrobe.neck === "scarf" ? 188 : 0, ...contour.map(([, y]) => y));
-  const halfWidth = Math.max(wardrobe.head === "headphones" ? 60 : 0, ...contour.map(([x]) => Math.abs(x - 100))) + 6;
-  return [100 - halfWidth, top - 8, halfWidth * 2, bottom - top + 16].map(n).join(" ");
+// Optical centers and crop widths in the original SVG coordinates. A full
+// cushion needs more side space than a bloom with its scalloped edges.
+const portraitBodies = {
+  pebble:  { x: 100, y: 110, width: 121 },
+  bean:    { x: 101, y: 110, width: 140 },
+  cushion: { x: 101, y: 111, width: 129 },
+  pear:    { x: 100, y: 112, width: 122 },
+  cloud:   { x: 100, y: 111, width: 140 },
+  bloom:   { x: 100, y: 112, width: 128 },
+} satisfies Record<Shape, { x: number; y: number; width: number }>;
+
+// Include the edges that can reach a circular mask, e.g. the tip of a
+// tilted brim and the lower outside corner of a scarf.
+const headwearBounds = {
+  none: { minWidth: 0, edges: [] },
+  cap: { minWidth: 132, edges: [[95, 29], [149, 55], [63, 51]] },
+  beanie: { minWidth: 0, edges: [[101, 13], [58, 55], [142, 55], [75, 32], [125, 32]] },
+  beret: { minWidth: 140, edges: [[97, 19], [57, 48], [136, 29], [148, 46]] },
+  headphones: { minWidth: 134, edges: [[100, 38], [41, 97], [159, 97], [45, 81], [155, 81]] },
+};
+const neckwearBounds = {
+  none: [],
+  bowtie: [[76, 166], [124, 166]],
+  scarf: [[64, 162], [129, 189], [141, 186]],
+};
+type PortraitFrame = "card" | "circle" | "square";
+
+function portraitViewBox(
+  agent: AgentDefinition,
+  { head, face, neck }: AgentDefinition["wardrobe"],
+  frame: PortraitFrame,
+  state: AgentState,
+) {
+  const body = portraitBodies[shapes[agent.shape]];
+  const hat = headwearBounds[head];
+  const outline = [...contours[agent.shape], ...hat.edges, ...neckwearBounds[neck]];
+  const top = Math.min(...outline.map(([, y]) => y));
+  const bottom = Math.max(...outline.map(([, y]) => y));
+  // Balance the visible body with the full outfit. Glasses sit inside the
+  // silhouette, while a scarf needs room below and to the right.
+  const focus = body.y - (face === "none" ? 0 : 1);
+  const middle = (top + bottom) / 2;
+  const opticalY =
+    head === "none" && neck === "none" ? focus : middle * 0.8 + focus * 0.2;
+
+  if (frame === "circle") {
+    let cx = body.x;
+    let cy = opticalY;
+    if (neck === "scarf") {
+      cx += 2;
+      cy = middle + (head === "none" ? 1 : 3);
+    } else if (head === "beanie") {
+      cy = middle + 1;
+    }
+    if (state === "thinking") {
+      // Leave room for the moving thought dots above the face.
+      cx += 5;
+      cy -= 7;
+      outline.push([158, 34]);
+    }
+    const radius =
+      Math.max(...outline.map(([x, y]) => Math.hypot(x - cx, y - cy))) + 7;
+    return [cx - radius, cy - radius, 2 * radius, 2 * radius].map(n).join(" ");
+  }
+
+  // Keep clearance through a nod or tilt, even for a tall hat plus scarf.
+  const padding = 8;
+  const width = Math.max(body.width, hat.minWidth);
+  const height = Math.max(
+    bottom - top + 2 * padding,
+    width / (frame === "card" ? 0.83 : 1),
+  );
+  const cy = Math.max(
+    bottom + padding - height / 2,
+    Math.min(top - padding + height / 2, opticalY),
+  );
+  return [body.x - width / 2, cy - height / 2, width, height].map(n).join(" ");
 }
 
 export type SvgOptions = {
@@ -188,7 +262,8 @@ export type SvgOptions = {
   animated?: boolean;
   config?: CharacterConfig;
   detail?: "full" | "compact";
-  fitPortrait?: boolean;
+  /** True retains the default card crop. Omit for the full Studio canvas. */
+  fitPortrait?: boolean | PortraitFrame;
 };
 export function characterSvg({
   agent: id = "pip",
@@ -259,7 +334,7 @@ export function characterSvg({
       `<circle cx="156" cy="48" r="10" fill="${agent.accent}"/><path d="M156 43V49M156 53h.01" fill="none" stroke="${agent.light}" stroke-width="2.5" stroke-linecap="round"/>`,
     );
   const frame = fitPortrait
-    ? `viewBox="${portraitViewBox(agent, wardrobe)}" preserveAspectRatio="xMidYMax meet"`
+    ? `viewBox="${portraitViewBox(agent, wardrobe, fitPortrait === true ? "card" : fitPortrait, state)}" preserveAspectRatio="xMidYMid meet"`
     : 'viewBox="0 0 200 210"';
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" ${frame} id="${uid}" fill="none" role="img" aria-labelledby="${uid}-title"><title id="${uid}-title">${escape(agent.name)} — ${escape(stateDetails[state].label)}</title><defs><radialGradient data-felt="" color="${agent.color}" id="${uid}-felt" cx="31%" cy="22%" r="88%"><stop stop-color="${agent.light}"/><stop offset=".6" stop-color="${agent.color}"/><stop offset="1" stop-color="${agent.dark}"/></radialGradient><radialGradient id="${uid}-shade" cx="38%" cy="30%" r="74%"><stop offset=".63" stop-color="${agent.dark}" stop-opacity="0"/><stop offset="1" stop-color="${agent.dark}" stop-opacity=".16"/></radialGradient><linearGradient id="${uid}-eye" x2="0" y2="1"><stop stop-color="#3b3545"/><stop offset="1" stop-color="#242130"/></linearGradient><clipPath id="${uid}-clip"><path d="${shape}"/></clipPath></defs>${group("lift", group("turn", group("squash", body + face + group("facewear", accessoryMarkup(wardrobe.face, agent.accent)) + group("headwear", accessoryMarkup(wardrobe.head, agent.accent)) + group("neckwear", accessoryMarkup(wardrobe.neck, agent.accent)) + cues)))}</svg>`;
   if (animated)

@@ -57,9 +57,11 @@ test("named companions use distinct Studio recipes and framing preserves the ori
     assert.equal(byName, characterSvg({ config: imported, ...options }));
     identities.add(JSON.stringify([recipe.shape, recipe.palette, recipe.wardrobe]));
     silhouettesAndColors.add(JSON.stringify([recipe.shape, recipe.palette]));
-    const portrait = characterSvg({ agent: agent.id, ...options, fitPortrait: true });
-    // Only the root viewport may change between a portrait and a Studio export.
-    assert.equal(portrait.slice(portrait.indexOf(">")), byName.slice(byName.indexOf(">")));
+    for (const fitPortrait of ["card", "circle", "square"]) {
+      const portrait = characterSvg({ agent: agent.id, ...options, fitPortrait });
+      // Only the root viewport may change between a portrait and a Studio export.
+      assert.equal(portrait.slice(portrait.indexOf(">")), byName.slice(byName.indexOf(">")));
+    }
   }
   assert.equal(identities.size, agents.length);
   assert.equal(silhouettesAndColors.size, agents.length);
@@ -71,6 +73,30 @@ test("named companions use distinct Studio recipes and framing preserves the ori
     ["sage", "cushion", "sage", 46], ["cleo", "pear", "peach", 62],
     ["rue", "cloud", "rose", 79], ["sol", "bloom", "honey", 91],
   ]);
+});
+
+test("portrait crops balance short bodies and protect the outer edges of accessories", () => {
+  function frame(agent, fitPortrait) {
+    const svg = characterSvg({ agent, fitPortrait, detail: "compact" });
+    const [x, y, width, height] = svg.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number);
+    const scale = Math.max(width / (fitPortrait === "card" ? 0.83 : 1), height);
+    return (px, py) => [(px - x - width / 2) / scale, (py - y - height / 2) / scale];
+  }
+  for (const id of ["milo", "fern", "remy"]) {
+    // These short silhouettes used to sit at the bottom of taller cards.
+    const [, center] = frame(id, "card")(100, 111);
+    assert.ok(Math.abs(center) < 0.04, id);
+  }
+  // Sample the pompom, scarf fringe, bow tie, and headset in artwork space.
+  for (const [id, x, y] of [
+    ["kit", 101, 13], ["lux", 101, 13], ["rue", 141, 186],
+    ["wren", 141, 186], ["otto", 141, 186], ["remy", 76, 166],
+    ["cleo", 159, 109], ["arlo", 41, 109],
+  ]) {
+    const distance = Math.hypot(...frame(id, "circle")(x, y));
+    assert.ok(distance < 0.48, `${id} reaches the circular mask`);
+    assert.ok(distance > 0.34, `${id} lost too much size`);
+  }
 });
 
 test("recipes round-trip; unsupported and malformed imports are rejected", () => {

@@ -8,7 +8,7 @@ import {
   type AgentState,
   type CharacterConfig,
 } from "@/lib/agents/model";
-import { characterSvg } from "@/lib/agents/svg";
+import { characterSvg, type SvgOptions } from "@/lib/agents/svg";
 import { mountAgentRig } from "@/lib/agents/rig";
 
 export type AgentCharacterProps = {
@@ -23,7 +23,7 @@ export type AgentCharacterProps = {
   size?: number;
   className?: string;
   decorative?: boolean;
-  fitPortrait?: boolean;
+  fitPortrait?: SvgOptions["fitPortrait"];
 };
 
 export function AgentCharacter({

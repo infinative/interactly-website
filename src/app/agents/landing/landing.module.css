@@ -533,14 +533,12 @@
   overflow: hidden;
   vertical-align: middle;
 }
+.heroCard > span,
 .portrait > span {
   position: absolute;
-  /* Circular crops need extra space for accessory corners during animation. */
-  top: 46%;
-  left: 50%;
-  width: 120% !important;
-  max-width: none !important;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
 }
 .phoneConversation {
   padding: calc(15 * var(--u)) calc(16 * var(--u));
@@ -1110,15 +1108,6 @@
   width: 48px;
   height: 48px;
   background: var(--portrait-studio);
-}
-/* The character fills its card or circle through the fitted SVG viewport. */
-.heroCard > span,
-.orbitCompanion .portrait > span {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100%;
-  transform: none;
 }
 .orbitScene[data-team="true"] .orbitNode {
   --node-scale: 1.35;

@@ -149,17 +149,23 @@ function Portrait({
   state = "idle",
   className = "",
   size = 64,
-  fitPortrait = false,
+  frame = "circle",
 }: {
   agent?: AgentId;
   state?: AgentState;
   className?: string;
   size?: number;
-  fitPortrait?: boolean;
+  frame?: "circle" | "square";
 }) {
   return (
     <span className={`${s.portrait} ${className}`}>
-      <AgentCharacter agent={agent} state={state} size={size} fitPortrait={fitPortrait} decorative />
+      <AgentCharacter
+        agent={agent}
+        state={state}
+        size={size}
+        fitPortrait={frame}
+        decorative
+      />
     </span>
   );
 }
@@ -188,7 +194,7 @@ function Hero() {
         <div className={s.heroCards} data-hero-cards aria-hidden="true">
           {agents.map((agent) => (
             <div key={agent.id} className={s.heroCard} data-hero-card data-portrait-studio>
-              <AgentCharacter agent={agent.id} size={64} fitPortrait decorative />
+              <AgentCharacter agent={agent.id} size={64} fitPortrait="card" decorative />
             </div>
           ))}
         </div>
@@ -384,7 +390,7 @@ function PhoneApp({ app }: { app: string }) {
           </div>
           <div className={s.slackConversation}>
             <div data-phone-message="0" className={s.phoneMessage}>
-              <Portrait agent="milo" />
+              <Portrait agent="milo" frame="square" />
               <div>
                 <strong>
                   Milo <b>APP</b>
@@ -401,7 +407,7 @@ function PhoneApp({ app }: { app: string }) {
               </div>
             </div>
             <div data-phone-message="1" className={s.phoneMessage}>
-              <Portrait agent="sage" />
+              <Portrait agent="sage" frame="square" />
               <div>
                 <strong>
                   Sage <time>9:42 AM</time>
@@ -523,7 +529,7 @@ function Phone() {
                         data-notification={i}
                         className={s.notification}
                       >
-                        <Portrait agent={agent} size={40} />
+                        <Portrait agent={agent} size={40} frame="square" />
                         <div>
                           <strong>
                             {agents.find((person) => person.id === agent)?.name}
@@ -601,7 +607,7 @@ function FileWindow() {
                 height="34"
               />
             ) : f.kind === "agent" ? (
-              <Portrait agent="pip" size={34} />
+              <Portrait agent="pip" size={34} frame="square" />
             ) : (
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path
@@ -964,7 +970,7 @@ function ToolPreview({ tool }: { tool: string }) {
             Care coordination <ChevronDownIcon />
           </div>
           <div className={s.pulsePreview}>
-            <Portrait agent="sol" size={28} />
+            <Portrait agent="sol" size={28} frame="square" />
             <div>
               <strong>
                 Sol <b>AGENT</b>
@@ -1098,7 +1104,6 @@ function Orbit() {
                   agent={n.agent}
                   state={i % 3 === 0 ? "working" : "idle"}
                   size={48}
-                  fitPortrait
                 />
               </span>
             </div>
@@ -1204,7 +1209,7 @@ function Templates() {
               data-template={i}
             >
               <div className={s.templateTop}>
-                <Portrait agent={t.id} size={42} />
+                <Portrait agent={t.id} size={42} frame="square" />
                 <span className={s.templateAdd}>
                   <Plus size={13} />
                 </span>
