@@ -1662,7 +1662,7 @@
   inset: 0;
   background:
     radial-gradient(
-      ellipse max(60%, 420px) 240px at 50% 43%,
+      ellipse 680px 240px at 50% 43%,
       color-mix(in srgb, var(--secondary-16) 30%, transparent),
       transparent
     ),
